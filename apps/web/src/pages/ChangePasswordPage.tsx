@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "../api.ts";
 import { useAuth } from "../auth.tsx";
-import { BrandLockup } from "../components/Brand.tsx";
+import { AuthShell } from "../components/AuthShell.tsx";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { PasswordField } from "../components/PasswordField.tsx";
-import { buttonPrimary, card, friendlyError } from "../ui.ts";
+import { buttonPrimary, friendlyError } from "../ui.ts";
 
 const MIN_PASSWORD_LENGTH = 12;
 
@@ -78,9 +78,8 @@ export function ChangePasswordPage({
   const greeting = user?.username ? `Hola ${user.username}. ` : "";
 
   return (
-    <main className="flex min-h-dvh flex-col overflow-y-auto p-6">
-      <form className={`${card} m-auto w-full max-w-[420px] gap-4`} onSubmit={submit} aria-label="Cambiar contraseña">
-        <BrandLockup size={32} subtitle={false} />
+    <AuthShell>
+      <form className="flex w-full flex-col gap-4" onSubmit={submit} aria-label="Cambiar contraseña">
         <PageHeader
           title="Cambia tu contraseña inicial"
           description={`${greeting}Antes de continuar, define una contraseña de al menos ${MIN_PASSWORD_LENGTH} caracteres.`}
@@ -136,6 +135,6 @@ export function ChangePasswordPage({
           {mutation.isPending ? "Guardando…" : "Guardar y continuar"}
         </button>
       </form>
-    </main>
+    </AuthShell>
   );
 }

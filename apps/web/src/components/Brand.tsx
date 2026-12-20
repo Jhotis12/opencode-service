@@ -28,12 +28,12 @@ export function BrandMark({
       />
       <path
         d="M9.4 9.2L13.2 12L9.4 14.8"
-        stroke="var(--color-accent, #38BDF8)"
+        stroke="var(--color-accent, #ff8a4c)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="19" cy="7" r="2.3" fill="var(--color-accent, #38BDF8)" />
+      <circle cx="19" cy="7" r="2.3" fill="var(--color-accent, #ff8a4c)" />
     </svg>
   );
 }
@@ -63,7 +63,7 @@ export function BrandLockup({
       {!compact && (
         <span className={`min-w-0 overflow-hidden ${wordmarkClassName}`}>
           <Wordmark
-            className={`block truncate text-slate-100 ${
+            className={`block truncate tracking-[-0.01em] text-slate-100 ${
               prominent ? "text-xl font-semibold" : "text-xs font-semibold"
             }`}
             title="Agentic Platform"
@@ -72,7 +72,7 @@ export function BrandLockup({
           </Wordmark>
           {subtitle && (
             <small
-              className={`block truncate text-muted ${
+              className={`block truncate font-mono text-muted ${
                 prominent ? "text-xs" : "text-[11px]"
               }`}
               title={subtitle}
@@ -89,7 +89,7 @@ export function BrandLockup({
     return (
       <Link
         to={to}
-        className={`flex min-w-0 items-center gap-3 rounded-lg text-slate-100 transition hover:text-accent ${className}`}
+        className={`flex min-w-0 items-center gap-2.5 rounded-md text-slate-100 transition hover:text-accent ${className}`}
         aria-label={compact ? "Agentic Platform, ir a proyectos" : undefined}
       >
         {content}
@@ -99,7 +99,7 @@ export function BrandLockup({
 
   return (
     <div
-      className={`flex min-w-0 items-center gap-3 ${className}`}
+      className={`flex min-w-0 items-center gap-2.5 ${className}`}
       aria-label={compact ? "Agentic Platform" : undefined}
     >
       {content}

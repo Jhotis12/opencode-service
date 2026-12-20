@@ -68,7 +68,7 @@ const ROOT_CLASS = `${field} min-w-0`;
 const TRIGGER_CLASS = `${input} flex items-center justify-between gap-2 text-left disabled:cursor-not-allowed disabled:opacity-45`;
 const VALUE_CLASS = "min-w-0 truncate";
 const PLACEHOLDER_CLASS = "min-w-0 truncate text-slate-500";
-const CHEVRON_CLASS = "h-4 w-4 shrink-0 text-muted";
+const CHEVRON_CLASS = "select-chevron h-4 w-4 shrink-0 text-muted";
 
 /** True when the picker renders as a sheet; share this with anything that mirrors the picker surface. */
 export function useIsPickerSheet(): boolean {

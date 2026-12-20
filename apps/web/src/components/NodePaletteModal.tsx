@@ -73,14 +73,16 @@ export function NodePaletteModal({
         </label>
 
         {groups.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-sm text-muted">
+          <p className="rounded-md border border-dashed border-line-strong px-4 py-6 text-center text-sm text-muted">
             No hay nodos que coincidan con “{search}”.
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
             {groups.map((group) => (
               <section key={group.label} className="flex flex-col gap-2">
-                <h3 className="text-[11px] uppercase tracking-wider text-muted">{group.label}</h3>
+                <h3 className="border-b border-line pb-1 font-mono text-micro font-medium uppercase tracking-[0.1em] text-faint">
+                  {group.label}
+                </h3>
                 <div className="flex flex-col gap-1.5">
                   {group.types.map((type) => {
                     const meta = NODE_META[type];
@@ -91,7 +93,7 @@ export function NodePaletteModal({
                         type="button"
                         disabled={disabled}
                         title={disabled ? "Este flujo ya tiene un trigger." : undefined}
-                        className="flex min-w-0 items-center gap-2.5 rounded-lg border border-line bg-well p-2.5 text-left text-slate-200 transition hover:border-[var(--node-color)] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="flex min-w-0 items-center gap-2.5 rounded-md border border-line bg-well p-2.5 text-left text-slate-200 transition-colors hover:border-[var(--node-color)] hover:bg-panel-2 disabled:cursor-not-allowed disabled:opacity-45"
                         style={{ "--node-color": meta.color } as CSSProperties}
                         onClick={() => onAdd(type)}
                       >

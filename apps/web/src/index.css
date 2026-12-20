@@ -1,30 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #070b14;
-  --color-panel: #0d1424;
-  --color-panel-2: #111a2e;
-  --color-line: #1e293b;
-  --color-muted: #94a3b8;
-  --color-accent: #38bdf8;
-  --color-violet: #a78bfa;
-  --color-ok: #22c55e;
-  --color-warn: #f59e0b;
-  --color-danger: #fb7185;
-  --color-well: #0a1120;
-  --color-code: #050a13;
-  --color-line-strong: #334155;
-  --color-faint: #64748b;
-  --color-text: #e2e8f0;
-  --color-selection: #f8fafc;
-  --color-accent-strong: #0ea5e9;
-  --color-node-input: #fbbf24;
-  --color-node-action: #22d3ee;
-  --color-node-logic: #2dd4bf;
-  --color-node-ai: #a78bfa;
-  --color-node-human: #f472b6;
-  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Signal-console palette: deep ink, warm bone text, copper signal accent. */
+  --color-ink: #080c11;
+  --color-panel: #0f151d;
+  --color-panel-2: #16202b;
+  --color-line: #223140;
+  --color-muted: #98a6b3;
+  --color-accent: #ff8a4c;
+  --color-violet: #b59cff;
+  --color-ok: #4ed6a3;
+  --color-warn: #f6c453;
+  --color-danger: #ff5d7a;
+  --color-well: #070b10;
+  --color-code: #04080c;
+  --color-line-strong: #365068;
+  --color-faint: #657585;
+  --color-text: #f0ece2;
+  --color-selection: #f0ece2;
+  --color-accent-strong: #ffa26e;
+  --color-node-input: #f7c948;
+  --color-node-action: #5fd8e8;
+  --color-node-logic: #7fe3c0;
+  --color-node-ai: #b59cff;
+  --color-node-human: #ff8fb8;
+
+  /* Warm neutral scale for the existing slate utilities. */
+  --color-slate-50: #fbf9f3;
+  --color-slate-100: #f2efe6;
+  --color-slate-200: #e3ded2;
+  --color-slate-300: #c9c2b4;
+  --color-slate-400: #a29b8d;
+  --color-slate-500: #8b867b;
+  --color-slate-600: #5f5b53;
+  --color-slate-700: #45423c;
+  --color-slate-800: #2b2925;
+  --color-slate-900: #181714;
+  --color-slate-950: #0b0a09;
+
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --text-micro: 0.6875rem;
   --text-micro--line-height: 0.875rem;
   --text-label: 0.75rem;
@@ -54,40 +69,189 @@
 @layer base {
   html {
     color-scheme: dark;
+    scrollbar-color: var(--color-line-strong) var(--color-ink);
   }
 
   body {
     @apply min-h-screen bg-ink font-sans text-slate-200 antialiased;
+    background-color: var(--color-ink);
     background-image:
-      radial-gradient(1100px 600px at 10% -10%, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--color-violet) 8%, transparent), transparent 55%);
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      radial-gradient(950px 560px at 88% -12%, color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 62%),
+      radial-gradient(760px 440px at -10% 8%, color-mix(in srgb, var(--color-violet) 7%, transparent), transparent 60%);
+    background-size:
+      32px 32px,
+      32px 32px,
+      auto,
+      auto;
     background-attachment: fixed;
+    accent-color: var(--color-accent);
   }
 
-  input,
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 38%, transparent);
+    color: var(--color-slate-50);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
   textarea,
   select {
-    @apply w-full rounded-lg border border-line bg-well px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+    @apply w-full rounded-md border border-line bg-well px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 transition-colors hover:border-line-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-45;
+    caret-color: var(--color-accent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
 
   textarea {
     @apply resize-y;
   }
 
+  input[type="number"] {
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="time"] {
+    color-scheme: dark;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="file"] {
+    @apply w-full rounded-md border border-dashed border-line bg-well text-micro text-muted transition-colors hover:border-line-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+    font-family: var(--font-mono);
+    padding: 0.3rem;
+  }
+
+  input[type="file"]::file-selector-button {
+    appearance: none;
+    margin-right: 0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 4px;
+    background: var(--color-panel-2);
+    padding: 0.35rem 0.65rem;
+    color: var(--color-slate-200);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-ease-out),
+      border-color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  input[type="file"]::file-selector-button:hover {
+    border-color: var(--color-accent);
+    background: var(--color-panel);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-well);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-ease-out),
+      border-color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  input[type="checkbox"] {
+    border-radius: 4px;
+  }
+
+  input[type="radio"] {
+    border-radius: 999px;
+  }
+
+  input[type="checkbox"]::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    transform: scale(0);
+    background: var(--color-ink);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  input[type="radio"]::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    transform: scale(0);
+    background: var(--color-ink);
+    transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  input[type="checkbox"]:checked,
+  input[type="radio"]:checked {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  input[type="checkbox"]:checked::before,
+  input[type="radio"]:checked::before {
+    transform: scale(1);
+  }
+
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"]:disabled,
+  input[type="radio"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):user-invalid,
+  textarea:user-invalid,
+  input[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
   label {
-    @apply flex flex-col gap-1.5 text-xs text-muted;
+    @apply flex flex-col gap-1.5 text-muted;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
   }
 
   button {
     @apply cursor-pointer;
+    font-family: var(--font-mono);
   }
 
   code {
     @apply rounded border border-line bg-well px-1.5 py-0.5 text-[0.85em];
+    font-family: var(--font-mono);
   }
 
   pre {
-    @apply overflow-auto rounded-lg border border-line bg-code p-3 text-xs;
+    @apply overflow-auto rounded-lg border border-line-strong bg-code p-3 text-xs;
+    font-family: var(--font-mono);
   }
 
   ::-webkit-scrollbar {
@@ -96,12 +260,103 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-line);
-    border-radius: 999px;
+    background: var(--color-line-strong);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
   }
 
   ::-webkit-scrollbar-track {
     background: transparent;
+  }
+}
+
+@layer components {
+  .panel-frame {
+    position: relative;
+  }
+
+  .panel-frame::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    width: 26px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--color-accent);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .page-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .page-title::before {
+    content: "";
+    flex: none;
+    width: 0.42rem;
+    height: 1.45rem;
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 30%, transparent));
+  }
+
+  .menu-surface {
+    border: 1px solid var(--color-line-strong);
+    border-radius: 8px;
+    background: var(--color-panel);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .menu-surface::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 0;
+    width: 20px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--color-accent);
+    pointer-events: none;
+  }
+
+  .nav-item-active {
+    box-shadow: inset 2px 0 0 0 var(--color-accent);
+  }
+
+  .auth-visual {
+    background-color: var(--color-well);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-line) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-line) 60%, transparent) 1px, transparent 1px),
+      radial-gradient(480px 300px at 72% 18%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 68%),
+      radial-gradient(420px 320px at 10% 100%, color-mix(in srgb, var(--color-violet) 10%, transparent), transparent 70%);
+    background-size:
+      28px 28px,
+      28px 28px,
+      auto,
+      auto;
+  }
+
+  .menu-surface [role="option"][data-active] {
+    box-shadow: inset 2px 0 0 0 var(--color-accent);
+  }
+
+  .menu-surface [role="option"][aria-selected="true"] {
+    color: var(--color-slate-100);
+  }
+
+  .select-chevron {
+    transition: color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  [aria-expanded="true"] > .select-chevron {
+    color: var(--color-accent);
   }
 }
 
@@ -116,7 +371,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .react-flow__controls-button:hover {
-    background: var(--color-line) !important;
+    background: var(--color-panel-2) !important;
   }
 }
 
@@ -126,12 +381,12 @@
 
 .react-flow__minimap {
   background: var(--color-well) !important;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-line-strong);
   border-radius: 8px;
 }
 
 .react-flow__minimap-mask {
-  fill: rgba(7, 11, 20, 0.72);
+  fill: rgba(8, 12, 17, 0.74);
 }
 
 .react-flow__edge-text {
@@ -139,7 +394,7 @@
 }
 
 .run-node-running {
-  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3));
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent) 45%, transparent));
 }
 
 .chat-backdrop {
@@ -194,6 +449,11 @@
 
 .modal-surface {
   transform-origin: center;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-panel-2) 40%, transparent),
+    transparent 140px
+  );
   transition:
     opacity var(--motion-duration-modal) var(--motion-ease-out),
     transform var(--motion-duration-modal) var(--motion-ease-out);
@@ -264,6 +524,11 @@
 
   .agent-touch-layer {
     opacity: 0.4;
+  }
+
+  input[type="checkbox"]::before,
+  input[type="radio"]::before {
+    transition-duration: 1ms;
   }
 }
 

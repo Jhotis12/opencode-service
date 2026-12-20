@@ -459,7 +459,7 @@ export function ProjectsPage() {
                       onChange={() => setTemplate(item.id)}
                       className="peer sr-only"
                     />
-                    <span className="flex h-full flex-col gap-1 rounded-xl border border-line bg-well px-3.5 py-3 transition-colors peer-checked:border-accent peer-checked:bg-panel-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+                    <span className="flex h-full flex-col gap-1 rounded-lg border border-line bg-well px-3.5 py-3 transition-colors peer-checked:border-accent peer-checked:bg-panel-2 peer-checked:shadow-[inset_2px_0_0_var(--color-accent)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                       <span className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium text-slate-200">{item.name}</span>
                         {template === item.id && (

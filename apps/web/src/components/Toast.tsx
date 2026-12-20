@@ -9,14 +9,14 @@ export const toastVars = {
   "--normal-bg": "var(--color-panel)",
   "--normal-border": "var(--color-line)",
   "--normal-text": "var(--color-text)",
-  "--border-radius": "0.5rem",
+  "--border-radius": "4px",
   "--width": "22rem",
 } as CSSProperties;
 
 export const toasterProps: ToasterProps = {
   theme: "dark",
   position: "bottom-right",
-  richColors: true,
+  richColors: false,
   visibleToasts: 3,
   closeButton: true,
   offset: "calc(1.5rem + env(safe-area-inset-bottom))",
@@ -34,13 +34,14 @@ export const toasterProps: ToasterProps = {
       boxShadow: "0 12px 32px rgba(3, 7, 18, 0.55)",
     },
     classNames: {
+      toast: "font-sans",
       title: "text-sm font-medium text-slate-100",
-      description: "text-xs text-muted",
+      description: "font-mono text-[11px] leading-4 text-muted",
       closeButton: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-      success: "[&_[data-icon]]:text-ok",
-      error: "[&_[data-icon]]:text-danger",
-      info: "[&_[data-icon]]:text-accent",
-      warning: "[&_[data-icon]]:text-warn",
+      success: "border-l-2 border-l-ok [&_[data-icon]]:text-ok",
+      error: "border-l-2 border-l-danger [&_[data-icon]]:text-danger",
+      info: "border-l-2 border-l-accent [&_[data-icon]]:text-accent",
+      warning: "border-l-2 border-l-warn [&_[data-icon]]:text-warn",
     },
   },
 };

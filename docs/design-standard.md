@@ -19,9 +19,12 @@ not a fallback.
   `agentic-mark-light.svg` (light surfaces), `agentic-mark-mono.svg`
   (`currentColor`) and `apps/web/public/favicon.svg`.
 - **Component:** `apps/web/src/components/Brand.tsx` (`BrandMark`,
-  `BrandLockup`). Do not inline a new copy of the mark.
-- **Sizes:** mark 16–18 px in compact surfaces, 24 px in the mobile header,
-  28–32 px in the navigation rail, 40 px on the login page.
+  `BrandLockup`). Do not inline a new copy of the mark. The wordmark uses
+  Space Grotesk; the descriptor uses JetBrains Mono. The mark carries the copper
+  accent on dark surfaces (`#FF8A4C`) and the burnt variant on light surfaces.
+- **Sizes:** mark 16–18 px in compact surfaces, 24 px in the mobile header and
+  auth shell on narrow screens, 28–32 px in the navigation rail, 30 px in the
+  desktop auth identity panel.
 - **Clear space:** at least 0.5× the mark height on every side.
 - **Minimum size:** 16 px for the mark; the caret may be removed only in the
   compact favicon variant if it becomes noisy.
@@ -35,27 +38,27 @@ Tokens live in `apps/web/src/index.css` under `@theme`.
 
 | Role | Token | Value | Use |
 | --- | --- | --- | --- |
-| App background | `ink` | `#070B14` | body |
-| Panel | `panel` | `#0D1424` | cards, modals |
-| Raised/selected | `panel-2` | `#111A2E` | tabs, selected rows |
-| Input/code well | `well` | `#0A1120` | inputs, code, nested panels |
-| Code darkest | `code` | `#050A13` | `<pre>` |
-| Border | `line` | `#1E293B` | default |
-| Strong border | `line-strong` | `#334155` | hover/selected |
-| Text primary | `slate-100` / `slate-200` | Tailwind | headings and body |
-| Text muted | `muted` | `#94A3B8` | secondary |
-| Text faint | `faint` | `#64748B` | decorative only |
-| Brand | `accent` | `#38BDF8` | primary action, current |
-| Brand strong | `accent-strong` | `#0EA5E9` | hover/pressed |
-| Agent | `violet` | `#A78BFA` | agents/AI |
-| Success | `ok` | `#22C55E` | success |
-| Warning | `warn` | `#F59E0B` | attention |
-| Danger | `danger` | `#FB7185` | error/destructive |
-| Node input | `node-input` | `#FBBF24` | trigger |
-| Node action | `node-action` | `#22D3EE` | HTTP, code, transform, delay |
-| Node logic | `node-logic` | `#2DD4BF` | validate, decision |
-| Node AI | `node-ai` | `#A78BFA` | agent |
-| Node human | `node-human` | `#F472B6` | approval |
+| App background | `ink` | `#080C11` | body |
+| Panel | `panel` | `#0F151D` | cards, modals |
+| Raised/selected | `panel-2` | `#16202B` | selected rows, hover surfaces |
+| Input/code well | `well` | `#070B10` | inputs, code, nested panels |
+| Code darkest | `code` | `#04080C` | `<pre>` |
+| Border | `line` | `#223140` | default |
+| Strong border | `line-strong` | `#365068` | hover/selected |
+| Text primary | `slate-100` / `slate-200` | `#F2EFE6` / `#E3DED2` | headings and body (warm scale) |
+| Text muted | `muted` | `#98A6B3` | secondary |
+| Text faint | `faint` | `#657585` | decorative only |
+| Brand | `accent` | `#FF8A4C` | primary action, current |
+| Brand strong | `accent-strong` | `#FFA26E` | hover/pressed |
+| Agent | `violet` | `#B59CFF` | agents/AI |
+| Success | `ok` | `#4ED6A3` | success |
+| Warning | `warn` | `#F6C453` | attention |
+| Danger | `danger` | `#FF5D7A` | error/destructive |
+| Node input | `node-input` | `#F7C948` | trigger |
+| Node action | `node-action` | `#5FD8E8` | HTTP, code, transform, delay |
+| Node logic | `node-logic` | `#7FE3C0` | validate, decision |
+| Node AI | `node-ai` | `#B59CFF` | agent |
+| Node human | `node-human` | `#FF8FB8` | approval |
 
 Rules:
 
@@ -65,23 +68,34 @@ Rules:
 - A status must have text or an icon in addition to color.
 - Components must not introduce page-local surface hex values. Use the tokens
   above.
+- Identity motifs: the body carries a 32 px blueprint grid with a copper signal
+  wash; cards and modals carry a short copper notch at their top-left edge
+  (`.panel-frame`); page titles carry a copper signal bar (`.page-title`). Use
+  these three marks instead of gradients or extra decoration.
 
 ## 3. Typography
 
-Bundled font: `Inter Variable` from `@fontsource-variable/inter`, with a system
-fallback. Code uses `--font-mono`.
+Bundled fonts: `Space Grotesk Variable` from
+`@fontsource-variable/space-grotesk` for UI and display, and
+`JetBrains Mono Variable` from `@fontsource-variable/jetbrains-mono` for
+machine-facing labels, metadata, code and compact actions. Both fall back to
+their named families and the system stack.
 
-| Role | Size / line | Use |
-| --- | --- | --- |
-| Micro | 11 / 14 | badges, metadata, node category and subtitle |
-| Label | 12 / 16 | form labels, tabs, captions |
-| Body | 14 / 20 | body, controls, forms |
-| Section | 16 / 24 | card and panel titles |
-| Page | 24 / 32 | page titles |
-| Display | 30 / 36 | login and large empty states |
+| Role | Size / line | Family | Use |
+| --- | --- | --- | --- |
+| Micro | 11 / 14 | Mono | badges, metadata, group headers, node category |
+| Label | 11 / 16 | Mono | form labels, hints, small captions, tabs |
+| Button | 12 / 16 | Mono | primary, secondary, ghost and danger actions |
+| Body | 14 / 20 | Sans | body, controls, forms |
+| Section | 16 / 24 | Sans | card and panel titles |
+| Page | 24 / 32 | Sans | page titles with tracked `-0.03em` |
+| Display | 38 / 40 | Sans | login hero and large empty states |
 
-- No text below 11 px. The only micro-label is 11 px uppercase with tracking.
-- Node title: 14 px; node category and subtitle: 11 px.
+- No text below 11 px. Uppercase mono/tracked labels are reserved for machine
+  metadata (group headers, node category, version chips), not sentences.
+- Node title: 14 px; node category and subtitle: 11 px mono.
+- Buttons and field labels use mono sentence case; headings use Space Grotesk
+  with tight tracking.
 - Use `tabular-nums` for metrics, durations and counters.
 - Long IDs, model names, slugs and agent paths truncate with a `title` or wrap
   inside a bounded code area. They never change card height.
@@ -91,11 +105,14 @@ fallback. Code uses `--font-mono`.
 - Base unit: 4 px. Use 4, 8, 12, 16, 20, 24, 32.
 - Page padding: 20 px compact, 32 px desktop.
 - Card padding: 20 px. Card gap: 12–16 px.
-- Controls: 40 px height, 8 px radius.
-- Cards: 12 px radius.
-- Modals: 16 px radius.
-- Pills and badges: full radius.
-- Icon-only controls: at least 28 px, preferably 32 px on desktop.
+- Controls: 40 px height, 6 px radius (inputs, buttons, select triggers).
+- Cards: 12 px radius with the copper top-left notch; the login shell uses 16 px.
+- Modals: 16 px radius with the same notch; mobile sheets keep top rounding.
+- Badges/chips: 4 px radius technical tags; status pills stay compact tags.
+- Icon-only controls: at least 28 px, preferably 32 px on desktop; rail icons sit
+  in a 28 px bordered tile.
+- Menus, popovers and pickers: 8 px radius, strong border, deep shadow and the
+  copper notch (`.menu-surface`). Active rows carry a 2 px copper inset bar.
 
 ### Responsive rules
 
@@ -133,22 +150,38 @@ the contract — do not invent extras.
 | `ConfirmDialog` | `apps/web/src/components/ConfirmDialog.tsx` | `title`, `children`, `confirmLabel`, `cancelLabel?`, `confirmationText?`, `confirmationLabel?`, `pending?`, `onCancel`, `onConfirm` | destructive or irreversible confirmations; typed `confirmationText` guards the risky ones and `pending` disables confirm while the action runs |
 | `Field` | `apps/web/src/components/Field.tsx` | `id`, `label`, `hint?`, `error?`, `children` | every form control: wraps one control and wires `id`, `aria-describedby`, `aria-invalid` |
 | `Tabs` | `apps/web/src/components/Tabs.tsx` | `items` (`id`, `label`, `content`, `disabled?`), `value?`, `defaultValue?`, `onValueChange?`, `aria-label` | sibling sections inside one page; roving tabindex with Arrow/Home/End keys |
+| `AuthShell` | `apps/web/src/components/AuthShell.tsx` | `children` (the auth form) | the two unauthenticated routes: split identity panel on desktop, compact brand row plus form on mobile |
 
 The pickers (`Select` and `MultiSelect`) are shared controls too; their
 contract is in *Select and combobox* below.
 
 ### Buttons
 
-Primary, secondary, ghost and danger variants. Every button has hover,
-pressed (`active:scale-[0.97]`), disabled and `focus-visible` states. Icon-only
-buttons need an accessible name and a tooltip/title.
+Primary, secondary, ghost and danger variants, all in mono 12 px sentence case
+with a 6 px radius. Primary is copper with ink text; secondary is panel-2 with
+a top inset highlight; ghost is borderless until hover; danger is rose. Every
+button has hover, pressed (`active:scale-[0.97]`), disabled and
+`focus-visible` states. Icon-only buttons need an accessible name and a
+tooltip/title. Shared class strings live in `apps/web/src/ui.ts`.
 
 ### Inputs
 
-Label above the control, helper or error below. Use the `well` surface, `line`
-border and the accent focus ring. Placeholder contrast must remain readable.
-Every form control goes inside `Field`, which wires `id`, `aria-describedby`,
-`aria-invalid` and the error message.
+Label above the control in mono 11 px, helper or error below. Use the `well`
+surface, `line` border, 6 px radius, inset top highlight and the copper focus
+ring. Placeholder contrast must remain readable. Every form control goes inside
+`Field`, which wires `id`, `aria-describedby`, `aria-invalid` and the error
+message.
+
+- **Checkboxes and radios** keep native inputs and semantics (`appearance:
+  none` + CSS-generated check/dot) and use the copper checked state with a
+  visible focus ring. Labels use `label:has(:checked)`/peer card treatment when
+  the choice is a card.
+- **File inputs** use `::file-selector-button` styled as a compact mono
+  secondary action inside a dashed well.
+- **Number/date inputs** hide native spin buttons (keyboard arrows still work)
+  and use tabular numerals. Native `<select>` stays forbidden.
+- **Browser UI** is themed with `color-scheme: dark`, `accent-color`,
+  `::selection` and custom scrollbar colours.
 
 ### Select and combobox
 
@@ -213,7 +246,10 @@ fails any `.tsx` under `apps/web/src` that contains one
 
 Selected rows carry `aria-selected` (and a `✓` badge in `MultiSelect`); the
 keyboard-active row is a separate axis exposed through `aria-activedescendant`
-and `data-active`.
+and `data-active`. The listbox keeps its `bg-panel-2` active row and adds the
+copper inset bar; group headings are mono micro labels with a hairline divider,
+and the panel uses `.menu-surface`. `MultiSelect` chips are 4 px mono tags with
+a danger hover on remove.
 
 ### Badges and status
 
@@ -257,14 +293,27 @@ Use a dot or icon plus a localized label. Raw API values belong in
 
 ### Tabs
 
-Active tab uses `panel-2` with a `line` border. The strip scrolls horizontally
-when needed, keeps the active tab fully visible and shows a fade or arrow at the
-hidden edge. No label is clipped with an ellipsis.
+Tabs are mono 11 px labels on a hairline rule. The active tab uses a 2 px copper
+underline and `slate-100` text instead of a filled pill. The strip scrolls
+horizontally when needed, keeps the active tab fully visible and shows a fade
+or arrow at the hidden edge. No label is clipped with an ellipsis. Project top
+bar section links follow the same underline rule.
 
 ### Cards
 
 Stable header/body/footer structure, no more than three badges, and
 `truncate` + `title` for long values. Empty cards use the shared empty state.
+Cards use the `.panel-frame` notch, `panel/95` surface and a restrained hairline
+shadow; no gradient fills or stacked shadows.
+
+### Navigation rail and auth shell
+
+The rail shows each destination icon in a 28 px bordered tile; the active
+destination uses `panel-2` with a 2 px copper inset bar. The auth shell is a
+two-column identity frame on desktop: a blueprint grid panel with the node
+sketch and value proposition beside the form panel; on mobile it collapses to a
+compact brand row plus the form. The login keeps the heading `Agentic Platform`
+and the `Iniciar sesión` form label.
 
 ### Modals and dialogs
 

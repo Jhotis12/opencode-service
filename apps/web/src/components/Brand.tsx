@@ -28,12 +28,12 @@ export function BrandMark({
       />
       <path
         d="M9.4 9.2L13.2 12L9.4 14.8"
-        stroke="var(--color-accent, #ff8a4c)"
+        stroke="var(--color-accent, #0066cc)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="19" cy="7" r="2.3" fill="var(--color-accent, #ff8a4c)" />
+      <circle cx="19" cy="7" r="2.3" fill="var(--color-accent, #0066cc)" />
     </svg>
   );
 }
@@ -72,7 +72,7 @@ export function BrandLockup({
           </Wordmark>
           {subtitle && (
             <small
-              className={`block truncate font-mono text-muted ${
+              className={`block truncate text-muted ${
                 prominent ? "text-xs" : "text-[11px]"
               }`}
               title={subtitle}

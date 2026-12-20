@@ -190,15 +190,15 @@ export function ProjectTopBar({
     <>
       <header
         data-testid="project-top-bar"
-        className="relative z-30 flex flex-col gap-1.5 border-b border-line-strong bg-ink/90 px-3 py-1.5 backdrop-blur-md sm:h-14 sm:flex-row sm:items-center sm:gap-2 sm:py-0 lg:px-4"
+        className="glass-bar relative z-30 flex flex-col gap-1.5 border-b px-3 py-1.5 sm:h-14 sm:flex-row sm:items-center sm:gap-2 sm:py-0 lg:px-4"
       >
         <nav aria-label="Migas de pan" className="flex min-w-0 items-center gap-2 sm:shrink-0">
           <Link
-            className="shrink-0 font-mono text-[11px] text-accent hover:underline"
+            className="shrink-0 text-ios font-medium text-accent hover:underline"
             to="/projects"
             onClick={(event) => guardNavigation(event, "/projects")}
           >
-            <span aria-hidden="true">←</span> Proyectos
+            <span aria-hidden="true">‹</span> Proyectos
           </Link>
           <span aria-hidden="true" className="text-xs text-muted">
             /
@@ -212,14 +212,14 @@ export function ProjectTopBar({
           >
             {graph.name}
           </Link>
-          <span className="hidden text-[11px] text-muted 2xl:inline">{slug}</span>
+          <span className="hidden text-xs text-muted 2xl:inline">{slug}</span>
         </nav>
 
         <div className="flex min-w-0 items-center gap-1.5 sm:flex-1 sm:gap-2">
           <div className="relative min-w-0 flex-1">
             <nav
               ref={navRef}
-              className="flex min-w-0 items-center gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-well/70 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               aria-label="Secciones del proyecto"
             >
               {TABS.map(([key, label]) => {
@@ -232,10 +232,10 @@ export function ProjectTopBar({
                     to={projectTabPath(slug, key)}
                     data-active={tab === key}
                     aria-current={tab === key ? "page" : undefined}
-                    className={`shrink-0 border-b-2 px-2 py-2 font-mono text-[11px] tracking-[0.02em] transition-colors ${focusRing} ${
+                    className={`shrink-0 rounded-full px-3 py-1.5 text-ios font-medium transition-colors ${focusRing} ${
                       tab === key
-                        ? "border-accent text-slate-100"
-                        : "border-transparent text-muted hover:border-line-strong hover:text-slate-200"
+                        ? "bg-panel text-slate-100 shadow-sm"
+                        : "text-muted hover:text-slate-100"
                     }`}
                     onClick={(event) => guardNavigation(event, projectTabPath(slug, key))}
                   >
@@ -271,7 +271,7 @@ export function ProjectTopBar({
                 role="status"
                 aria-label="Cambios sin guardar"
                 title="Cambios sin guardar"
-                className="grid h-5 w-5 place-items-center rounded-[4px] border border-warn/40 bg-warn/10 font-mono text-[11px] font-semibold text-warn"
+                className="grid h-5 w-5 place-items-center rounded-full bg-warn/15 text-[11px] font-semibold text-warn"
               >
                 !
               </span>
@@ -283,7 +283,7 @@ export function ProjectTopBar({
             <OverflowMenu
               label="Más acciones del flujo"
               className="max-sm:static"
-              triggerClassName="max-sm:border max-sm:border-line max-sm:bg-panel-2"
+              triggerClassName="max-sm:border max-sm:border-line max-sm:bg-panel/80 max-sm:shadow-sm"
               items={[
                 {
                   id: "versions",

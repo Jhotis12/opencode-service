@@ -9,7 +9,7 @@ export const toastVars = {
   "--normal-bg": "var(--color-panel)",
   "--normal-border": "var(--color-line)",
   "--normal-text": "var(--color-text)",
-  "--border-radius": "4px",
+  "--border-radius": "18px",
   "--width": "22rem",
 } as CSSProperties;
 
@@ -35,13 +35,13 @@ export const toasterProps: ToasterProps = {
     },
     classNames: {
       toast: "font-sans",
-      title: "text-sm font-medium text-slate-100",
-      description: "font-mono text-[11px] leading-4 text-muted",
+      title: "text-sm font-semibold text-slate-100",
+      description: "text-ios leading-[1.15rem] text-muted",
       closeButton: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-      success: "border-l-2 border-l-ok [&_[data-icon]]:text-ok",
-      error: "border-l-2 border-l-danger [&_[data-icon]]:text-danger",
-      info: "border-l-2 border-l-accent [&_[data-icon]]:text-accent",
-      warning: "border-l-2 border-l-warn [&_[data-icon]]:text-warn",
+      success: "[&_[data-icon]]:text-ok",
+      error: "[&_[data-icon]]:text-danger",
+      info: "[&_[data-icon]]:text-accent",
+      warning: "[&_[data-icon]]:text-warn",
     },
   },
 };

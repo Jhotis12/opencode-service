@@ -41,23 +41,23 @@ type Entry = {
 };
 
 const ROOT_CLASS = "relative flex min-w-0 flex-col";
-const SCROLLER_CLASS = "max-h-80 overflow-y-auto overscroll-contain rounded-md";
+const SCROLLER_CLASS = "max-h-80 overflow-y-auto overscroll-contain rounded-xl";
 const LISTBOX_CLASS = "flex min-w-0 flex-col gap-0.5 p-1";
 const GROUP_HEADER_CLASS =
-  "border-b border-line/70 px-2.5 pb-1 pt-2 font-mono text-micro font-medium uppercase tracking-[0.1em] text-faint";
+  "px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-faint";
 const ROW_BASE =
-  "flex w-full min-w-0 cursor-pointer flex-col gap-0.5 rounded-md px-2.5 py-2 text-left transition-colors";
+  "flex w-full min-w-0 cursor-pointer flex-col gap-0.5 rounded-xl px-3 py-2.5 text-left transition-colors";
 const ROW_ACTIVE = "bg-panel-2";
 const ROW_HOVER = "bg-panel-2/60";
 const ROW_DISABLED = "cursor-not-allowed opacity-45";
 const STATUS_CLASS = "px-2.5 py-2 text-xs text-muted";
 const ALERT_CLASS =
-  "flex items-start justify-between gap-2 rounded-md border border-danger/40 px-2.5 py-2 font-mono text-xs text-danger";
-const RETRY_CLASS = `shrink-0 rounded-md border border-danger/40 px-2 py-1 font-mono text-[11px] font-medium text-danger transition-colors hover:bg-danger/10 ${focusRing}`;
+  "flex items-start justify-between gap-2 rounded-xl border border-danger/30 px-3 py-2 text-xs text-danger";
+const RETRY_CLASS = `shrink-0 rounded-full bg-danger/10 px-2.5 py-1 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/15 ${focusRing}`;
 const SHADOW_TOP_CLASS =
-  "pointer-events-none absolute inset-x-0 top-0 z-10 h-6 rounded-t-md bg-gradient-to-b from-panel to-transparent";
+  "pointer-events-none absolute inset-x-0 top-0 z-10 h-6 rounded-t-xl bg-gradient-to-b from-panel to-transparent";
 const SHADOW_BOTTOM_CLASS =
-  "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 rounded-b-md bg-gradient-to-t from-panel to-transparent";
+  "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 rounded-b-xl bg-gradient-to-t from-panel to-transparent";
 
 const META_TONE_CLASS: Record<SelectMetaTone, string> = {
   muted: "",

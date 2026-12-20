@@ -110,7 +110,7 @@ export function Layout() {
       </a>
       <header
         inert={mobileOpen}
-        className="sticky top-0 z-40 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center gap-3 border-b border-line-strong bg-ink/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md lg:hidden"
+        className="glass-bar sticky top-0 z-40 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center gap-3 border-b px-4 pt-[env(safe-area-inset-top)] lg:hidden"
       >
         <button
           ref={menuButtonRef}
@@ -128,7 +128,7 @@ export function Layout() {
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink/75 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-black/25 backdrop-blur-md lg:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden
         />
@@ -136,7 +136,7 @@ export function Layout() {
 
       <aside
         id="app-navigation"
-        className={`nav-drawer fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col gap-6 border-r border-line-strong bg-ink/95 p-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] lg:sticky lg:top-0 lg:bottom-auto lg:z-auto lg:h-dvh lg:w-auto lg:translate-x-0 lg:overflow-hidden ${
+        className={`nav-drawer glass-bar fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col gap-6 border-r p-4 max-lg:rounded-r-[28px] pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] lg:sticky lg:top-0 lg:bottom-auto lg:z-auto lg:h-dvh lg:w-auto lg:translate-x-0 lg:overflow-hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } ${collapsed ? "lg:gap-4 lg:p-3" : "lg:p-5"}`}
         aria-label="Navegación lateral"
@@ -157,7 +157,7 @@ export function Layout() {
           />
           <button
             type="button"
-            className={`ml-auto hidden h-7 w-7 shrink-0 place-items-center rounded-md border border-line/60 bg-well/50 text-slate-300 transition hover:border-line-strong hover:bg-panel-2 hover:text-slate-100 lg:grid ${
+            className={`ml-auto hidden h-8 w-8 shrink-0 place-items-center rounded-full bg-panel/70 text-muted shadow-sm transition hover:bg-panel hover:text-slate-100 lg:grid ${
               collapsed ? "lg:ml-0" : ""
             }`}
             aria-label={collapsed ? "Expandir navegación" : "Contraer navegación"}
@@ -187,19 +187,16 @@ export function Layout() {
               title={collapsed ? item.label : undefined}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `nav-item flex items-center gap-2.5 rounded-md border px-3 py-2 text-sm ${
+                `nav-item flex items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] ${
                   collapsed ? "lg:gap-0 lg:px-[11px]" : ""
                 } ${
                   isActive
-                    ? "nav-item-active border-line bg-panel-2 font-medium text-slate-100"
-                    : "border-transparent text-muted hover:bg-panel hover:text-slate-200"
+                    ? "bg-accent/12 font-semibold text-accent"
+                    : "text-muted hover:bg-panel/60 hover:text-slate-100"
                 }`
               }
             >
-              <span
-                aria-hidden="true"
-                className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-line/60 bg-well/50"
-              >
+              <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center">
                 {item.icon === "runs" ? <RunsNavIcon /> : <NavIcon name={item.icon} />}
               </span>
               <span
@@ -213,9 +210,9 @@ export function Layout() {
           ))}
         </nav>
 
-        <div className={`mt-auto flex flex-col gap-2 border-t border-line pt-3 ${collapsed ? "lg:items-center" : ""}`}>
+        <div className={`mt-auto flex flex-col gap-2 border-t border-line/60 pt-3 ${collapsed ? "lg:items-center" : ""}`}>
           <span
-            className={`nav-label min-w-0 overflow-hidden whitespace-nowrap font-mono text-[11px] tracking-[0.03em] text-muted ${
+            className={`nav-label min-w-0 overflow-hidden whitespace-nowrap text-xs font-medium text-muted ${
               collapsed ? "lg:max-w-0 lg:opacity-0" : "lg:max-w-[180px] lg:opacity-100"
             }`}
           >

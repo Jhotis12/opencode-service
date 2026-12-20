@@ -52,9 +52,9 @@ const DEFAULT_TRIGGER_LABEL = "Añadir";
 
 const TRIGGER_CLASS = `${input} flex flex-wrap items-center gap-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/30`;
 const CHIP_CLASS =
-  "inline-flex max-w-[14rem] items-center gap-1 rounded-md border border-line bg-panel-2/70 py-0.5 pl-2 pr-1 font-mono text-micro text-slate-200";
-const REMOVE_CLASS = `shrink-0 rounded-sm p-0.5 text-muted transition-colors hover:bg-danger/15 hover:text-danger ${focusRing}`;
-const CHEVRON_CLASS = `ml-auto shrink-0 rounded-md border border-line/70 bg-well/60 p-1 text-muted transition-colors hover:border-accent hover:text-accent ${focusRing}`;
+  "inline-flex max-w-[14rem] items-center gap-1 rounded-full bg-accent/12 py-1 pl-2.5 pr-1 text-xs font-medium text-accent";
+const REMOVE_CLASS = `shrink-0 rounded-full p-0.5 text-accent transition-colors hover:bg-accent/15 ${focusRing}`;
+const CHEVRON_CLASS = `ml-auto shrink-0 rounded-full p-1.5 text-muted transition-colors hover:bg-panel-2 hover:text-accent ${focusRing}`;
 
 function dedupe(values: readonly string[]): string[] {
   return [...new Set(values)];

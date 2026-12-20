@@ -8,7 +8,7 @@ import { App } from "./App.tsx";
 import { AuthProvider } from "./auth.tsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.tsx";
 import { queryClient } from "./query.ts";
-import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "./index.css";
 

@@ -5,61 +5,60 @@ export type { NotifyOptions };
 
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-export const card =
-  "panel-frame flex flex-col gap-3 rounded-xl border border-line bg-panel/95 p-5 shadow-[0_1px_0_rgba(255,255,255,0.03)]";
+export const card = "glass-card flex flex-col gap-3 rounded-3xl p-5";
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 font-mono text-xs font-semibold tracking-[0.02em] transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45";
 
-export const button = `${buttonBase} border border-line bg-panel-2 text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:border-line-strong hover:bg-well hover:text-slate-100`;
+export const button = `${buttonBase} bg-panel/80 text-slate-100 shadow-sm hover:bg-panel`;
 
-export const buttonPrimary = `${buttonBase} border border-transparent bg-accent text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.24)] hover:bg-accent-strong`;
+export const buttonPrimary = `${buttonBase} bg-accent text-ink shadow-sm hover:bg-accent-strong`;
 
-export const buttonGhost = `${buttonBase} border border-transparent bg-transparent px-3 text-slate-300 hover:border-line hover:bg-panel-2 hover:text-slate-100`;
+export const buttonGhost = `${buttonBase} bg-transparent px-3.5 text-accent hover:bg-accent/10`;
 
-export const buttonDanger = `${buttonBase} border border-transparent bg-transparent px-3 text-danger hover:border-danger/40 hover:bg-danger/10`;
+export const buttonDanger = `${buttonBase} bg-transparent px-3.5 text-danger hover:bg-danger/10`;
 
-export const buttonDangerSolid = `${buttonBase} border border-transparent bg-danger text-ink hover:bg-danger/85`;
+export const buttonDangerSolid = `${buttonBase} bg-danger text-ink hover:opacity-90`;
 
 export const input =
-  "w-full rounded-md border border-line bg-well px-3 py-2 text-sm text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition-colors placeholder:text-slate-500 hover:border-line-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-45";
+  "w-full rounded-xl border border-transparent bg-well px-3.5 py-2.5 text-sm text-slate-200 transition-colors placeholder:text-slate-500 focus:border-accent/70 focus:outline-none focus:ring-4 focus:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-45";
 
-export const label = "flex flex-col gap-1.5 font-mono text-[11px] leading-4 tracking-[0.02em] text-muted";
+export const label = "flex flex-col gap-1.5 text-ios font-medium text-muted";
 
 export const badge =
-  "inline-flex w-fit items-center gap-1.5 rounded-md border border-line bg-well/60 px-2 py-0.5 font-mono text-micro text-muted";
+  "inline-flex w-fit items-center gap-1.5 rounded-full border border-line/70 bg-well/70 px-2.5 py-0.5 text-[11px] font-medium text-muted";
 
-export const pageTitle = "page-title text-2xl font-semibold tracking-[-0.03em] text-slate-100";
-export const sectionTitle = "text-base font-semibold tracking-[-0.015em] text-slate-100";
+export const pageTitle = "text-[32px] font-bold tracking-[-0.03em] text-slate-100";
+export const sectionTitle = "text-[17px] font-semibold tracking-[-0.02em] text-slate-100";
 export const muted = "text-sm text-muted";
-export const smallMuted = "text-xs text-muted";
+export const smallMuted = "text-ios leading-[1.15rem] text-muted";
 
-export const pageHeader = "flex flex-col gap-3";
+export const pageHeader = "flex flex-col gap-2";
 export const pageHeaderRow = "flex flex-wrap items-end justify-between gap-4";
 export const pageHeaderContent = "flex min-w-0 flex-col gap-1";
 export const pageHeaderActions = "flex flex-wrap items-center gap-2";
 
 export const emptyState =
-  "panel-frame flex flex-col items-center gap-3 rounded-xl border border-dashed border-line-strong bg-panel/70 px-6 py-12 text-center";
-export const emptyStateIcon = "text-accent [&>svg]:h-8 [&>svg]:w-8";
+  "glass-card flex flex-col items-center gap-3 rounded-3xl px-6 py-12 text-center";
+export const emptyStateIcon = "text-accent [&>svg]:h-9 [&>svg]:w-9";
 
 export const field = "flex flex-col gap-1.5";
-export const fieldLabel = "font-mono text-[11px] font-medium leading-4 tracking-[0.03em] text-slate-300";
-export const fieldError = "font-mono text-[11px] leading-4 text-danger";
+export const fieldLabel = "text-ios font-medium text-muted";
+export const fieldError = "text-ios text-danger";
 
-export const tabList = "flex w-full gap-0 overflow-x-auto border-b border-line";
-export const tab = `inline-flex min-h-10 shrink-0 items-center justify-center whitespace-nowrap border-b-2 border-transparent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.02em] text-muted transition-colors hover:border-line-strong hover:text-slate-200 disabled:cursor-not-allowed disabled:opacity-45 ${focusRing}`;
-export const tabActive = "border-accent text-slate-100";
+export const tabList = "flex w-full gap-1 overflow-x-auto rounded-full bg-well/80 p-1";
+export const tab = `inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-ios font-medium text-muted transition-colors hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-45 ${focusRing}`;
+export const tabActive = "bg-panel text-slate-100 shadow-sm";
 
 export const skeleton = "shrink-0 animate-pulse bg-panel-2 motion-reduce:animate-none";
 
 export const menuSurface = "menu-surface";
 
 export const menuItem =
-  "rounded-md px-3 py-2 text-left text-sm text-slate-200 transition-colors hover:bg-panel-2 focus:bg-panel-2 focus:text-slate-100";
+  "rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-panel-2 focus:bg-panel-2";
 
 export const menuItemDanger =
-  "rounded-md px-3 py-2 text-left text-sm text-danger transition-colors hover:bg-danger/10 focus:bg-danger/10 focus:text-danger";
+  "rounded-xl px-3 py-2.5 text-left text-sm font-medium text-danger transition-colors hover:bg-danger/10 focus:bg-danger/10";
 
 export type StatusTone = "success" | "warning" | "danger" | "info" | "neutral";
 
@@ -172,7 +171,7 @@ export function statusBadge(status: string): string {
 }
 
 export const modalBackdrop =
-  "modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-ink/80 p-0 backdrop-blur-sm sm:items-center sm:p-4";
+  "modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 backdrop-blur-md sm:items-center sm:p-4";
 
 export const modalPanel =
-  "modal-surface panel-frame flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line-strong bg-panel pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-2xl";
+  "modal-surface glass-panel flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[28px] pb-[env(safe-area-inset-bottom)] sm:rounded-[28px]";

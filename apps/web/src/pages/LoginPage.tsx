@@ -3,11 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "../api.ts";
 import { useAuth } from "../auth.tsx";
-import { BrandLockup } from "../components/Brand.tsx";
+import { AuthShell } from "../components/AuthShell.tsx";
 import { Field } from "../components/Field.tsx";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { PasswordField } from "../components/PasswordField.tsx";
-import { buttonPrimary, card, friendlyError } from "../ui.ts";
+import { buttonPrimary, friendlyError } from "../ui.ts";
 
 export function LoginPage({ login = api.login }: { login?: typeof api.login } = {}) {
   const { setUser } = useAuth();
@@ -35,12 +35,11 @@ export function LoginPage({ login = api.login }: { login?: typeof api.login } = 
   }
 
   return (
-    <main className="flex min-h-dvh flex-col overflow-y-auto p-6">
-      <form className={`${card} m-auto w-full max-w-[420px] gap-4`} onSubmit={submit} aria-label="Iniciar sesión">
-        <BrandLockup size={40} compact />
+    <AuthShell>
+      <form className="flex w-full flex-col gap-4" onSubmit={submit} aria-label="Iniciar sesión">
         <PageHeader
           title="Agentic Platform"
-          description="Automatizaciones agénticas sobre OpenCode."
+          description="Entra a tu plano de control de automatizaciones agénticas sobre OpenCode."
         />
         <Field id="login-username" label="Usuario">
           <input
@@ -77,10 +76,10 @@ export function LoginPage({ login = api.login }: { login?: typeof api.login } = 
         <button className={buttonPrimary} type="submit" disabled={mutation.isPending || password.length === 0}>
           {mutation.isPending ? "Entrando…" : "Entrar"}
         </button>
-        <p className="text-xs text-muted">
+        <p className="border-t border-line pt-4 text-micro text-muted">
           Primer arranque: usuario <code>admin</code> y la clave inicial del contenedor.
         </p>
       </form>
-    </main>
+    </AuthShell>
   );
 }

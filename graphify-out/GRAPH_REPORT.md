@@ -1,61 +1,61 @@
 # Graph Report - opencode-service  (2026-12-19)
 
 ## Corpus Check
-- 903 files · ~1,063,315 words
+- 905 files · ~1,064,345 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 6, .lock 2, .example 1)
 
 ## Summary
-- 10149 nodes · 16865 edges · 654 communities (613 shown, 41 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 1282 edges (avg confidence: 0.93)
+- 10162 nodes · 16887 edges · 663 communities (624 shown, 39 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 1283 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c2d27d8c`
+- Built from commit: `0f61e481`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- LogBindings
+- InMemoryMetrics
 - HttpPlatformClient
 - friendlyError
 - ADDED Requirements
 - agents.test.ts
 - GlobalRunsPage.tsx
-- ProjectsPage.tsx
-- Store
+- ChatPanel.tsx
+- integrations.test.ts
 - ADDED Requirements
-- app.ts
+- Draft: ui-pickers-responsive-polish
 - MultiSelect
 - Requirements
 - server/package.json
-- WorkflowVersionRecord
+- Proposal
 - configuration.ts
 - renderWithProviders
-- sqlite-store.ts
+- ChatThreadRecord
 - fs-media-store.ts
 - workflow.ts
 - SqliteStore
-- ChatTurnRecord
+- Decisions
 - ADDED Requirements
 - FakeRuntime
 - environment
-- knowledge.test.ts
-- ChatPanel.tsx
-- modelOptions
+- url-safety.ts
+- ui.ts
+- Gate review - ui-pickers-responsive-polish unit 11 (typed `models` chain)
 - package.json
-- dependencies
-- createIntegration
+- web/package.json
+- Tasks
 - extractors.ts
 - chat.ts
-- web/src/api.ts
+- Task 72 - Stop passing untranslated server messages into a Spanish UI
 - steps
 - Requirements
 - opencode-adapter.ts
-- WorkflowRunRecord
+- execute-workflow.ts
 - opencode-plugin/package.json
-- project-canvas.test.tsx
-- execute-workflow.test.ts
+- ProjectFlowPage.tsx
+- shared/src/index.ts
 - ChatTurnService
 - Gate review — ui-pickers-responsive-polish — unit 36 (orchestrator layout)
 - NotebookRecord
@@ -66,21 +66,21 @@
 - compilerOptions
 - validation.ts
 - FakeClient
-- Select
+- Gate review - ui-pickers-responsive-polish unit 59 (shared picker sheet breakpoint)
 - Performance
 - ModelInfo
 - OpenCodeV2Adapter
 - Full check log
 - ADDED Requirements
 - ADDED Requirements
-- NodeInspectorModal.tsx
+- web/src/api.ts
 - graph-edits.ts
 - Forms
 - shared/package.json
 - PlatformClient
 - evaluateToolPermission
 - WorkflowScheduleStateRecord
-- ui.ts
+- friendlyError
 - NodeConfigFields.tsx
 - KbSourceRecord
 - workflow-graph.ts
@@ -88,7 +88,7 @@
 - select.test.tsx
 - auth-routes.ts
 - FakeAgent
-- createApplication
+- app.ts
 - telemetry.ts
 - contracts.test.ts
 - Requirements
@@ -98,11 +98,11 @@
 - legacy-migration.ts
 - shared/src/index.ts
 - EmbeddingPort
-- Todos
+- options.ts
 - ADDED Requirements
 - Requirements
 - Requirements
-- worker-entry.ts
+- speech-local.test.ts
 - Agentic Platform
 - Gate review - ui-pickers-responsive-polish unit 18 (launch boolean + edge branch picks)
 - AgentEditorModal.tsx
@@ -110,14 +110,14 @@
 - Gate review - ui-pickers-responsive-polish unit 43 (per-call-site inherit label)
 - Animation Recipes
 - Companion policies (deploy in parallel)
-- SqliteStore
+- Gate review — unit 41 (pin the saved-value fallback while filtered)
 - Decisions
 - Requirements
 - MODIFIED Requirements
-- setup.ts
+- dynamic-adapter.ts
 - ADDED Requirements
 - Requirement: Integration lifecycle and health
-- AgentRuntimePort
+- ProjectConfigurationPanel.tsx
 - Requirements
 - Requirements
 - Dos and Don'ts
@@ -127,8 +127,8 @@
 - GrammyTransport
 - Decisions
 - ref_bun_test
-- FakeWhatsApp
-- store.ts
+- BaileysTransport
+- shared/src/index.ts
 - Decisions
 - Dos and Don'ts
 - ADDED Requirements
@@ -152,7 +152,7 @@
 - Requirement: Speech integration kind
 - Requirement: External Application Chat Gateway API with persistent conversation threads
 - Requirement: Automation delivery, schedule, and approval telemetry
-- ProjectFlowPage
+- Gate review - ui-pickers-responsive-polish unit 14 (node inspector pickers)
 - Requirement: Inbound channel media capture
 - Requirement: Transcription integration kind
 - Requirement: External Application Chat Gateway API with persistent conversation threads
@@ -166,7 +166,7 @@
 - Requirement: Speak node
 - Requirement: Desktop project top bar
 - TurnTimeoutError
-- Design
+- migrate.ts
 - Requirement: Approval notifications for manual and scheduled runs
 - Decisions
 - ADDED Requirements
@@ -200,14 +200,14 @@
 - design-conformance.test.ts
 - F4 - Ideal-state fidelity (re-audit)
 - Decisions
-- Tasks
+- input.ts
 - Requirement: Global channels configured in platform settings
 - Requirement: Error tracking integration with external login dashboard (Sentry / GlitchTip)
 - Design Engineering
 - Security and isolation checklist
-- opsx-propose.md
+- Gate review - ui-pickers-responsive-polish unit 13 (agent editor pickers)
 - Proposal
-- opsx-sync.md
+- devDependencies
 - Proposal
 - Proposal
 - Requirement: Durable channel turns and idempotent delivery
@@ -215,7 +215,7 @@
 - Component Building Principles
 - FakeTelegram
 - UI motion and modal standard
-- opsx-update.md
+- app.http.test.ts
 - Requirement: Chat turns preserve message attachments
 - Requirement: Model input modality discovery
 - Proposal
@@ -233,13 +233,13 @@
 - Tasks
 - WorkflowCanvas.tsx
 - Requirement: Single executable trigger per workflow
-- NodeInspector.tsx
+- Gate review - ui-pickers-responsive-polish unit 15 (node config renderer pickers)
 - The Animation Decision Framework
 - clip-path for Animation
 - Performance Rules
 - Gesture and Drag Interactions
-- RunQueueRepository
-- vault-bootstrap.test.ts
+- FakeTelegram
+- auth.routes.test.ts
 - Graphify
 - Requirement: Native database action node
 - Requirement: Uniform timeout, retry, and error policy
@@ -287,7 +287,7 @@
 - AgentMessage
 - How to implement
 - scripts
-- WorkflowLibraryPanel.tsx
+- SearchKnowledgeUseCase
 - Gate review — ui-pickers-responsive-polish unit 65
 - CSS: Modern Architecture
 - How to implement
@@ -310,10 +310,10 @@
 - Implementation
 - Tabbed interfaces
 - WorkflowCanvasProps
-- chooseOption
+- Gate review - unit 45 (pages.test.tsx picker conversion)
 - Task 69 - keep the minimised chat pill clear of the gesture bar (re-run after gate rejection)
 - Unit 31 gate review — Playwright phones, keyboards and pickers
-- Gate review - ui-pickers-responsive-polish unit 50 (delete ProjectResourcesPanel, move its specs onto the shipped page)
+- FakeAgentRuntime
 - ExternalDbConfig
 - workflow-transfer.ts
 - Gate review - ui-pickers-responsive-polish unit 21 (OverflowMenu swap)
@@ -325,10 +325,10 @@
 - Fallback strategies
 - Build a toolbar
 - Custom text decorations
-- 8. Checklist para añadir un tipo de nodo
+- Task 4 — Select/Combobox + mobile sheet
 - devDependencies
 - AppToaster
-- setViewportMatches
+- .index
 - Gate review — unit 10 (platform settings model pickers)
 - Gate review R2 - ui-pickers-responsive-polish unit 25 (chat pill vs canvas transient stack)
 - Gate review — ui-pickers-responsive-polish, unit 47
@@ -340,13 +340,13 @@
 - Scrollability Affordance Hints
 - How to implement
 - Accordion
-- select-modal.test.tsx
+- ProjectFlowPage
 - Gate review r2 - ui-pickers-responsive-polish unit 13 (cache-contract fix re-verification)
 - Gate review - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker)
 - Gate review - ui-pickers-responsive-polish unit 58 (close the layout-guard holes)
 - User outcome review
 - User outcome review
-- Gate review - plan row 67, route the remaining request failures to error toasts
+- auth.ts
 - ui-pickers-responsive-polish - Work Plan (v2, base origin/main 673a6eb)
 - Calculate With Intrinsic Sizes
 - CSS Layouts and Responsive Design
@@ -397,7 +397,7 @@
 - Enable interactive HTML content in 3D scenes
 - Precise Text Alignment
 - Compiling C and C++ to WebAssembly with Emscripten
-- popover.tsx
+- task-14 - node inspector pickers (ui-pickers-responsive-polish)
 - ui-pickers-responsive-polish - Work Plan
 - Task 31 — E2E de teléfonos, teclado y pickers
 - Overlay boxes and intersection pairs (final build)
@@ -453,7 +453,7 @@
 - Styling Checkboxes
 - Expose canvas content to browser features
 - Implementation
-- web/package.json
+- Gate review - ui-pickers-responsive-polish unit 9 (MultiSelect)
 - Task 47 — primary agent picker
 - Evidence — remaining inline `text-ok` action feedback → toasts
 - Gate review — ui-pickers-responsive-polish row 42 (Round 4, commit `2de4372`)
@@ -490,8 +490,8 @@
 - Gate review — unit 51 (platform model validation timing)
 - Proposal
 - Tasks
+- scripts
 - Tasks
-- tools.test.ts
 - Animate to Intrinsic Sizes
 - Detecting support for at-rules when `@supports at-rule()` isn’t appropriate { #detecting-at-rules-without-supports-at-rule }
 - Implementation
@@ -511,7 +511,7 @@
 - Prevent the Page Underneath a Modal Dialog from Scrolling
 - Implementation steps
 - Implementation
-- Verification detail
+- Todo 50 — Delete ProjectResourcesPanel, move its specs onto the shipped page (ui-pickers-responsive-polish)
 - responsive.spec.ts
 - Todo 10 — Platform settings model pickers use the shared Select (ui-pickers-responsive-polish)
 - Todo 12 - Project settings pickers (ui-pickers-responsive-polish)
@@ -553,11 +553,11 @@
 - Implementation
 - Soft Edge Content Fade
 - WebMCP
-- SessionContextRecord
-- WorkflowDeliveryRecord
+- Task 57 — e2e drives the shared Select instead of a native drop-down
+- Task 59 - export the sheet breakpoint instead of duplicating it
 - src/infrastructure — all real I/O
-- vite.config.ts
-- Row 42 — merge resolution (`ui-pickers-main-base` × `origin/main` 2fa7bb4)
+- Proposal
+- Unit 40 gate review - share the combobox shell between Select and MultiSelect
 - Task 19 - runs pages: status, project and origin pickers use `Select`
 - Task 24 — table narrow modes (health + runs)
 - Task 3 — grouped listbox primitive (ui-pickers-responsive-polish)
@@ -598,7 +598,7 @@
 - Visual effects
 - Visually Stable Mixed Fonts
 - src/application — ports + use-case orchestration
-- WorkflowTimerRecord
+- shared/src/api.ts
 - src/application/use-cases — the engine
 - src/domain — pure business core
 - src/infrastructure/out — driven adapters (persistence, vendors)
@@ -629,8 +629,8 @@
 - Theming browser-generated UI
 - Customize the color or thickness of a scrollbar
 - F2 code quality review
-- Verification runs
-- Task 29 — Design contract amended to shipped reality
+- Task 27 — Accessible toasts (sonner)
+- Claim ledger
 - Row 33 — rebuild the Docker image and verify the live surface (runbook)
 - UW — Toasts accesibles (sonner) en acciones del frontend
 - allowBuilds
@@ -656,17 +656,26 @@
 - Platform Controls Dismiss Dialog
 - F1 plan-compliance map
 - F2 code quality — interim checks
-- @fontsource-variable/inter
-- @monaco-editor/react
-- sonner
+- Tasks
+- SessionContextRecord
+- WorkflowDeliveryRecord
 - F1-must-not-have.md
+- Task 6 — ModelInfo.cost typing + typed cost chip (change/ui-pickers-responsive-polish)
+- Design
+- RunQueueRepository
+- WorkflowTimerRecord
+- Task 43 - inherit row: call-site copy (shipped) and first-row ordering (blocked)
+- Adversarial probes
+- P0 — single source for workflow graph invariants
+- apps/web/src/components — UI kit + workflow canvas
+- ErrorEventRecord
 
 ## God Nodes (most connected - your core abstractions)
 1. `createApplication()` - 170 edges
 2. `friendlyError()` - 89 edges
 3. `SqliteStore` - 78 edges
-4. `Store` - 74 edges
-5. `react` - 74 edges
+4. `react` - 75 edges
+5. `Store` - 74 edges
 6. `notifyError()` - 72 edges
 7. `WorkflowGraph` - 67 edges
 8. `renderWithProviders()` - 66 edges
@@ -688,15 +697,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (654 total, 41 thin omitted)
+## Communities (663 total, 39 thin omitted)
 
-### Community 0 - "LogBindings"
-Cohesion: 0.17
-Nodes (6): ErrorTracker, LogBindings, redact(), PinoLoggerAdapter, sanitizeSentryEvent(), SentryErrorTracker
+### Community 0 - "InMemoryMetrics"
+Cohesion: 0.08
+Nodes (13): ErrorTracker, LogBindings, redact(), createLogger(), createMemoryLogger(), LoggerOptions, PinoLoggerAdapter, NoopErrorTracker (+5 more)
 
 ### Community 2 - "friendlyError"
-Cohesion: 0.06
-Nodes (70): Breadcrumbs(), PlatformSettingsEffectiveConfigSection(), settingGroup(), settingValue(), SOURCE_LABELS, PLATFORM_MODEL_SUGGESTIONS, PlatformFieldValidator, PlatformSettingsFeedback() (+62 more)
+Cohesion: 0.08
+Nodes (62): api, Breadcrumbs(), ControlChannelsPanel(), refresh(), saved(), IntegrationCredentialsNotice(), PlatformSettingsEffectiveConfigSection(), settingGroup() (+54 more)
 
 ### Community 3 - "ADDED Requirements"
 Cohesion: 0.04
@@ -704,71 +713,71 @@ Nodes (45): ADDED Requirements, REMOVED Requirements, Requirement: Bottom node i
 
 ### Community 4 - "agents.test.ts"
 Cohesion: 0.09
-Nodes (13): WorkspacePort, ManageSubagentsUseCase, AgentMarkdownError, agentRelativePath(), parseAgentMarkdown(), parseAgentPath(), serializeAgentMarkdown(), MarkdownAgentAdapter (+5 more)
+Nodes (14): WorkspacePort, ManageSubagentsUseCase, AgentMarkdownError, agentRelativePath(), parseAgentMarkdown(), parseAgentPath(), serializeAgentMarkdown(), MarkdownAgentAdapter (+6 more)
 
 ### Community 5 - "GlobalRunsPage.tsx"
 Cohesion: 0.05
-Nodes (66): runOriginLabel(), RUNS_LIST_LIMIT, runSourceLabel(), StepRun, formatValue(), RunDetailModal(), csvCell(), downloadRunsExport() (+58 more)
+Nodes (61): runOriginLabel(), runSourceLabel(), StepRun, formatValue(), RunDetailModal(), csvCell(), downloadRunsExport(), durationFormatter (+53 more)
 
-### Community 6 - "ProjectsPage.tsx"
-Cohesion: 0.04
-Nodes (81): ANTI-PATTERNS, apps/web — @platform/web, COMMANDS, CONVENTIONS, OVERVIEW, WHERE TO LOOK, App(), ProjectAgentsPage (+73 more)
+### Community 6 - "ChatPanel.tsx"
+Cohesion: 0.07
+Nodes (44): ChatHistoryMessage, ChatTurnResult, OrchestratorOverview, BrandLockup(), BrandMark(), ChatActivity, ChatBubbleIcon(), ChatHistoryStatus (+36 more)
 
-### Community 7 - "Store"
-Cohesion: 0.05
-Nodes (50): AgentModelInfo, AgentPromptTimeoutError, AgentSessionRef, ExternalDatabaseAdapter, SecretVault, Store, TranscriptionAccess, TranscriptionError (+42 more)
+### Community 7 - "integrations.test.ts"
+Cohesion: 0.13
+Nodes (17): TranscriptionAccess, TranscriptionError, TranscriptionPort, TranscriptionRequest, TranscriptionResult, TranscriptionTestResult, Connection, OpenAiCompatibleTranscriptionService (+9 more)
 
 ### Community 8 - "ADDED Requirements"
 Cohesion: 0.04
 Nodes (44): ADDED Requirements, Purpose, Requirement: Authoritative completion and final answer recovery, Requirement: Cross-surface turn reuse and scope, Requirement: Durable turn ownership, Requirement: Idempotent turn creation and per-thread single-flight, Requirement: Turn attach, status, and replay, Requirement: Turn lifecycle observability (+36 more)
 
-### Community 9 - "app.ts"
-Cohesion: 0.05
-Nodes (54): AppEnv, destinationError(), integrationError(), maskSecret(), parseIsoBound(), safeEqual(), WorkflowPayloadSchema, ProjectRepository (+46 more)
+### Community 9 - "Draft: ui-pickers-responsive-polish"
+Cohesion: 0.13
+Nodes (14): Affected user and ideal state, Approval gate, Components (topology ledger), Decisions (with rationale), Draft: ui-pickers-responsive-polish, Findings (cited), Gap rows, Intent and routing (+6 more)
 
 ### Community 10 - "MultiSelect"
-Cohesion: 0.06
-Nodes (65): dedupe(), firstEnabledValue(), labelFor(), MultiSelect(), closePicker(), commit(), moveActive(), onSearchKeyDown() (+57 more)
+Cohesion: 0.14
+Nodes (34): dedupe(), firstEnabledValue(), labelFor(), MultiSelect(), closePicker(), commit(), moveActive(), onSearchKeyDown() (+26 more)
 
 ### Community 11 - "Requirements"
 Cohesion: 0.04
 Nodes (44): agent-chat-experience Specification, Purpose, Requirement: Accessible desktop chat interaction, Requirement: Business-oriented communication contract, Requirement: Chat progress, timeout, and error states, Requirement: Chat scroll affordance, Requirement: Docked and minimized chat surface, Requirement: Markdown and structured content rendering (+36 more)
 
 ### Community 12 - "server/package.json"
-Cohesion: 0.06
-Nodes (41): dependencies, drizzle-orm@^0.38.3, grammy@^1.32.0, hono@^4.6.14, mammoth@^1.9.0, mssql@^11.0.1, mysql2@^3.12.0, @opencode/client@2.2.5 (+33 more)
+Cohesion: 0.08
+Nodes (32): dependencies, drizzle-orm@^0.38.3, grammy@^1.32.0, hono@^4.6.14, mammoth@^1.9.0, mssql@^11.0.1, mysql2@^3.12.0, @opencode/client@2.2.5 (+24 more)
 
-### Community 13 - "WorkflowVersionRecord"
-Cohesion: 0.17
-Nodes (9): WorkflowVersionRepository, WorkflowVersionRecord, Capabilities, Impact, Modified Capabilities, New Capabilities, Proposal, What Changes (+1 more)
+### Community 13 - "Proposal"
+Cohesion: 0.25
+Nodes (7): Capabilities, Impact, Modified Capabilities, New Capabilities, Proposal, What Changes, Why
 
 ### Community 14 - "configuration.ts"
 Cohesion: 0.05
-Nodes (46): alertFields, CHANNEL_KINDS, ConfigFieldType, DATABASE_KINDS, databaseFields, databasePolicyFields, defaultRouting, routingFields (+38 more)
+Nodes (47): alertFields, CHANNEL_KINDS, ConfigFieldType, DATABASE_KINDS, databaseFields, databasePolicyFields, defaultRouting, routingFields (+39 more)
 
 ### Community 15 - "renderWithProviders"
 Cohesion: 0.03
-Nodes (82): ChatHistoryMessage, HealthPayload, OrchestratorOverview, dismissAll(), LoginPage(), renderChangePassword(), renderLogin(), { setUser } (+74 more)
+Nodes (106): HealthPayload, dismissAll(), NotifyOptions, apiMock, catalogue, CatalogWithAgentsQuery(), notebooks, primary (+98 more)
 
-### Community 16 - "sqlite-store.ts"
-Cohesion: 0.08
-Nodes (31): AppDatabase, DatabaseHandle, chatMessages, chatThreads, chatTurns, integrations, kbChunks, kbSources (+23 more)
+### Community 16 - "ChatThreadRecord"
+Cohesion: 0.17
+Nodes (5): ChatThreadRepository, VaultRepository, ChatThreadRecord, EntityScope, VaultSecretRecord
 
 ### Community 17 - "fs-media-store.ts"
-Cohesion: 0.08
-Nodes (31): MEDIA_MAX_BYTES, MEDIA_MAX_DURATION_SECONDS, MediaScope, MediaStoreError, MediaStorePort, SaveMediaInput, SPEECH_MAX_CHARS, SpeechAccess (+23 more)
+Cohesion: 0.07
+Nodes (32): MEDIA_MAX_BYTES, MEDIA_MAX_DURATION_SECONDS, MediaScope, MediaStoreError, MediaStorePort, SaveMediaInput, SPEECH_MAX_CHARS, SpeechAccess (+24 more)
 
 ### Community 18 - "workflow.ts"
 Cohesion: 0.04
 Nodes (55): ExecuteDatabaseActionInput, ChatMessageRequest, ChatMessageRequestSchema, ChatMessageResponse, ChatMessageResponseSchema, SseEventSchema, SpeechIntegrationConfigSchema, TranscriptionIntegrationConfigSchema (+47 more)
 
 ### Community 19 - "SqliteStore"
-Cohesion: 0.05
-Nodes (29): CodeWorkerPort, WorkerRpcHandlers, WorkerTimeoutError, TurnInProgressError, MetricsSnapshot, InMemoryMetrics, SseHub, SqliteStore (+21 more)
+Cohesion: 0.16
+Nodes (11): SafeFsWorkspaceAdapter, WorkspaceError, setup(), setup(), setup(), setup(), setup(), fakeExecutor() (+3 more)
 
-### Community 20 - "ChatTurnRecord"
-Cohesion: 0.17
-Nodes (11): 10. Contexto de sesión y permisos de tools P1, 11. Timers durables y schedules únicos P1, 12. Foreach y subworkflows P1, 13. Cola, rate limit y alertas por proyecto P1, 14. Observabilidad y verificación P1, 4. Timeout, reintentos y política de error uniforme, 7. Integración P0 y aceptación, 8. Gate P0 → P1 (BLOQUEANTE) (+3 more)
+### Community 20 - "Decisions"
+Cohesion: 0.13
+Nodes (14): D11. UI, D12. Gate P0 → P1, D1. `notify` y `database` son nodos de primera clase, D2. Contratos de configuración, D5. Scheduler con estado persistido, D6. Aprobaciones, D7. Contexto de sesión y permisos de tools, D8. Secretos en HTTP (+6 more)
 
 ### Community 21 - "ADDED Requirements"
 Cohesion: 0.05
@@ -778,41 +787,41 @@ Nodes (43): ADDED Requirements, Purpose, Requirement: Guided project integration
 Cohesion: 0.07
 Nodes (27): AGENT_CHAT_TIMEOUT_MS, AGENT_TURN_IDLE_MS, AGENT_TURN_MAX_MS, AGENT_TURN_POLL_MS, AGENT_TURN_RETRY_MS, CHAT_TURN_ENGINE, COOKIE_SECURE, DEFAULT_MODEL (+19 more)
 
-### Community 24 - "knowledge.test.ts"
-Cohesion: 0.18
-Nodes (12): chunkMarkdown(), ChunkOptions, KnowledgeChunk, splitLongText(), summarize(), assertSafeUrl(), ipv4Parts(), isPrivateAddress() (+4 more)
+### Community 24 - "url-safety.ts"
+Cohesion: 0.14
+Nodes (10): assertSafeUrl(), ipv4Parts(), isPrivateAddress(), Resolver, UnsafeUrlError, allowlistedEnv, ctx, pending (+2 more)
 
-### Community 25 - "ChatPanel.tsx"
-Cohesion: 0.06
-Nodes (53): ChatActivity, ChatBubbleIcon(), ChatHistoryStatus, ChatMessage, ChatPanel(), handleCopy(), submit(), upsertActivity() (+45 more)
-
-### Community 26 - "modelOptions"
+### Community 25 - "ui.ts"
 Cohesion: 0.04
-Nodes (50): platformModelOptions(), modelOptions(), Dependency matrix, Execution strategy, Parallel execution waves, 1. Target tests, 2. Typecheck, 3. Design conformance (+42 more)
+Nodes (86): json(), SearchHit, SourceSummary, BreadcrumbItem, ConfirmDialog(), Field(), GraphIssuesSummary(), acquirePageLock() (+78 more)
+
+### Community 26 - "Gate review - ui-pickers-responsive-polish unit 11 (typed `models` chain)"
+Cohesion: 0.15
+Nodes (12): Adversarial classes, Checked artifacts, Criterion mapping, desiredOutcome, Exact evidence gaps, Gate review - ui-pickers-responsive-polish unit 11 (typed `models` chain), Mutation reproduction (non-vacuity), originalIntent (+4 more)
 
 ### Community 27 - "package.json"
 Cohesion: 0.22
 Nodes (10): devDependencies, @playwright/test@^1.49.1, @types/bun@latest, typescript@^5.7.2, @types/bun, typescript, name, private (+2 more)
 
-### Community 28 - "dependencies"
-Cohesion: 0.12
-Nodes (17): dependencies, @platform/shared@workspace:*, qrcode@^1.5.4, react@^19.0.0, react-dom@^19.0.0, react-markdown@^9.0.3, react-router-dom@^7.1.1, @sentry/react@^9.0.0 (+9 more)
+### Community 28 - "web/package.json"
+Cohesion: 0.08
+Nodes (31): dependencies, @fontsource-variable/inter@^5.3.2, @fontsource-variable/jetbrains-mono@^5.3.1, @monaco-editor/react@^4.6.0, @platform/shared@workspace:*, qrcode@^1.5.4, react@^19.0.0, react-dom@^19.0.0 (+23 more)
 
-### Community 29 - "createIntegration"
-Cohesion: 0.25
-Nodes (7): createIntegration(), After, Before (bun run --cwd apps/web test test/pages.test.tsx), Conversions (one line each), Task 45 — convert stale `selectOptions` specs in `apps/web/test/pages.test.tsx`, 5. Coverage before -> after, per spec, Overfit / slop pass (remove-ai-slops categories, direct check)
+### Community 29 - "Tasks"
+Cohesion: 0.15
+Nodes (11): isTransientStreamError(), 10. Observabilidad y salud, 11. Rollout y verificación integral, 1. Spike y contrato de OpenCode, 2. Persistencia durable del turno, 3. Runtime de OpenCode: enviar, esperar y reconciliar, 4. ChatTurnService, 6. Web (+3 more)
 
 ### Community 30 - "extractors.ts"
-Cohesion: 0.14
-Nodes (10): unpdf@^0.12.1, KnowledgeExtractor, KnowledgeFilePort, IngestDeps, ALLOWED_EXTENSIONS, csvToMarkdown(), DocumentExtractor, extensionOf() (+2 more)
+Cohesion: 0.13
+Nodes (10): KnowledgeExtractor, KnowledgeFilePort, IngestDeps, ALLOWED_EXTENSIONS, csvToMarkdown(), DocumentExtractor, extensionOf(), htmlToMarkdown() (+2 more)
 
 ### Community 31 - "chat.ts"
-Cohesion: 0.07
-Nodes (28): 1. Contratos compartidos y base de datos, ChatMessage, ChatMessageSchema, ChatProgressEventSchema, ChatRole, ChatRoleSchema, ChatScope, ChatScopeSchema (+20 more)
+Cohesion: 0.08
+Nodes (22): ChatMessage, ChatMessageSchema, ChatProgressEventSchema, ChatRole, ChatRoleSchema, ChatScope, ChatScopeSchema, ChatThreadSchema (+14 more)
 
-### Community 32 - "web/src/api.ts"
-Cohesion: 0.07
-Nodes (34): ApiClientError, ApprovalRecord, attachTurnStream(), chatStream(), ChatTurnStreamError, DeliveryRecord, ProjectReadinessItem, ProjectSummary (+26 more)
+### Community 32 - "Task 72 - Stop passing untranslated server messages into a Spanish UI"
+Cohesion: 0.33
+Nodes (5): 1. Policy (and why), 5. Live check (own port 3112), 6. Commands and exit codes, 7. Residuals and follow-ups (not fixed here), Task 72 - Stop passing untranslated server messages into a Spanish UI
 
 ### Community 33 - "steps"
 Cohesion: 0.10
@@ -823,48 +832,48 @@ Cohesion: 0.05
 Nodes (43): project-resources Specification, Purpose, Requirement: Guided project integration configuration, Requirement: Integration lifecycle and health, Requirement: Project channel routing modes, Requirement: Project configuration surface and readiness, Requirement: Project creation and destructive deletion, Requirement: Project-owned integrations (+35 more)
 
 ### Community 35 - "opencode-adapter.ts"
-Cohesion: 0.08
-Nodes (8): AgentInboxItem, extractAssistantText(), MessageLike, ModelLike, OpenCodeClientFactory, OpenCodeClientLike, adapterWith(), 2. Treat an empty final assistant message as a failed turn in the orchestrator use case
+Cohesion: 0.10
+Nodes (4): AgentInboxItem, MessageLike, ModelLike, OpenCodeClientLike
 
-### Community 36 - "WorkflowRunRecord"
-Cohesion: 0.06
-Nodes (31): WorkflowRunRepository, ApprovalDecisionError, DecideApprovalUseCase, evaluateCondition(), executeTransform(), ExecuteWorkflowRunUseCase, RunState, SaveWorkflowUseCase (+23 more)
+### Community 36 - "execute-workflow.ts"
+Cohesion: 0.04
+Nodes (60): AgentPromptTimeoutError, WorkflowRunRepository, WorkflowVersionRepository, ApprovalDecisionError, DecideApprovalUseCase, buildNodePrompt(), evaluateCondition(), executeHttpNode() (+52 more)
 
 ### Community 37 - "opencode-plugin/package.json"
 Cohesion: 0.12
 Nodes (20): dependencies, @opencode/plugin@^2.2.5, @platform/shared@workspace:*, zod@^3.24.1, devDependencies, @types/bun@latest, typescript@^5.7.2, exports (+12 more)
 
-### Community 38 - "project-canvas.test.tsx"
-Cohesion: 0.09
-Nodes (40): EmptyState(), PageHeader(), ProjectConfigurationPanel(), projectTabPath(), ProjectSectionBody(), useProjectWorkspace(), ProjectAgentsPage(), ProjectIntegrationsPage() (+32 more)
+### Community 38 - "ProjectFlowPage.tsx"
+Cohesion: 0.05
+Nodes (68): RUNS_LIST_LIMIT, App(), ProjectAgentsPage, ProjectFlowPage, ProjectIntegrationsPage, ProjectKnowledgePage, ProjectOverviewPage, ProjectRunsPage (+60 more)
 
-### Community 39 - "execute-workflow.test.ts"
-Cohesion: 0.03
-Nodes (48): AppConfig, AudioConverterPort, EgressSendResult, IncomingAttachment, IntegrationEgressPort, OutgoingMedia, EventBus, AlertService (+40 more)
+### Community 39 - "shared/src/index.ts"
+Cohesion: 0.04
+Nodes (54): AppConfig, AudioConverterPort, EgressSendResult, IncomingAttachment, IntegrationEgressPort, OutgoingMedia, ExternalDatabaseAdapter, SecretVault (+46 more)
 
 ### Community 40 - "ChatTurnService"
-Cohesion: 0.05
-Nodes (32): ChatTurnRepository, ChatTurnService, extractTurnReply(), isTransportError(), nowIso(), TurnFailureError, TurnNotFoundError, TurnTimeoutError (+24 more)
+Cohesion: 0.09
+Nodes (11): ChatTurnRepository, extractTurnReply(), isTransportError(), nowIso(), TurnFailureError, TurnNotFoundError, TurnTimeoutError, ChatTurnRecord (+3 more)
 
 ### Community 41 - "Gate review — ui-pickers-responsive-polish — unit 36 (orchestrator layout)"
 Cohesion: 0.05
-Nodes (44): findScrollContainer(), handleScroll(), latestMessageInView(), scrollToLatest(), placeEndMarker(), Adversarial — misleading_success_output (demostrado), Adversarial — stale_state, Aserción de orden DOM (salida real) (+36 more)
+Nodes (42): findScrollContainer(), handleScroll(), latestMessageInView(), scrollToLatest(), placeEndMarker(), Adversarial — misleading_success_output (demostrado), Adversarial — stale_state, Aserción de orden DOM (salida real) (+34 more)
 
 ### Community 42 - "NotebookRecord"
-Cohesion: 0.15
-Nodes (6): NotebookRepository, IngestKnowledgeUseCase, NotebookRecord, KnowledgeError, KnowledgeFileStore, setup()
+Cohesion: 0.21
+Nodes (4): NotebookRepository, IngestKnowledgeUseCase, NotebookRecord, setup()
 
 ### Community 43 - "tools.ts"
-Cohesion: 0.13
-Nodes (15): Defectos y fixes, agentSegment, describeFailure(), GLOBAL_READ_ONLY_TOOLS, integrationIdSchema, notebookSlugSchema, parseToolInput(), PlatformClientScope (+7 more)
+Cohesion: 0.12
+Nodes (17): 6. Make the global tool inventory read-only at registration, setup(), agentSegment, createPlatformTools(), GLOBAL_READ_ONLY_TOOLS, integrationIdSchema, notebookSlugSchema, objectSchema() (+9 more)
 
 ### Community 44 - "Decisions"
 Cohesion: 0.13
 Nodes (14): 1. Route-level fluid shell instead of negative margins, 2. Collapsible navigation as a persisted React state, 3. Project top bar extracted from the page header, 5. Inspector modal reusing `NodeInspector`, 6. Shape language with a shared wrapper, 7. Connection model and click-based editing, 8. Client validation and save feedback, Context (+6 more)
 
 ### Community 45 - "cron.ts"
-Cohesion: 0.17
-Nodes (15): cronMinuteKey(), cronWindowsBetween(), formatterCache, matchesCron(), matchesCronInTimeZone(), matchesParts(), nextCronDate(), parseCron() (+7 more)
+Cohesion: 0.22
+Nodes (13): cronMinuteKey(), cronWindowsBetween(), formatterCache, matchesCron(), matchesCronInTimeZone(), matchesParts(), nextCronDate(), parseCron() (+5 more)
 
 ### Community 46 - "artifacts"
 Cohesion: 0.13
@@ -875,24 +884,24 @@ Cohesion: 0.06
 Nodes (30): compilerOptions, jsx, lib, types, extends, include, compilerOptions, jsx (+22 more)
 
 ### Community 48 - "validation.ts"
-Cohesion: 0.07
-Nodes (32): assertIntegrationInScope(), DATABASE_KINDS, requiredSecretRefs(), validateIntegrationInput(), withDatabaseDefaults(), 2. Validación de servidor y ruteo de triggers, 3. Destinos de proyecto, 4. Ciclo de vida de Telegram (+24 more)
+Cohesion: 0.11
+Nodes (23): assertIntegrationInScope(), DATABASE_KINDS, requiredSecretRefs(), validateIntegrationInput(), withDatabaseDefaults(), 2. Validación de servidor y ruteo de triggers, ANTI-PATTERNS, COMMANDS (+15 more)
 
-### Community 50 - "Select"
-Cohesion: 0.06
-Nodes (40): ProjectSettingsSections(), ComboboxMode, jumpActiveValue(), stepTypeahead(), TypeaheadBuffer, TypeaheadStep, FocusTarget, PICKER_SHEET_QUERY (+32 more)
+### Community 50 - "Gate review - ui-pickers-responsive-polish unit 59 (shared picker sheet breakpoint)"
+Cohesion: 0.22
+Nodes (8): Checked artifacts, desiredOutcome, Evidence, Exceptions judgment (step 4), Gate review - ui-pickers-responsive-polish unit 59 (shared picker sheet breakpoint), Notes / gaps (not blockers), originalIntent, Skill-perspective and slop pass (direct)
 
 ### Community 51 - "Performance"
 Cohesion: 0.05
 Nodes (42): Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples (+34 more)
 
 ### Community 52 - "ModelInfo"
-Cohesion: 0.05
-Nodes (40): ModelInfo, formatCost(), Affected user and ideal state, Approval gate, Components (topology ledger), Decisions (with rationale), Draft: ui-pickers-responsive-polish, Findings (cited) (+32 more)
+Cohesion: 0.14
+Nodes (13): 2. Test + typecheck (worktree), 3. Mutation reproduction (misleading_success_output probe), 4. stale_state probe (empty catalogue), B1 - unit 6's mandated commit was missing; branch tip failed typecheck - CLOSED, Blocker B1 closure (re-verified after the fix), Blockers (B1 resolved), Checked artifact paths, Confidence (+5 more)
 
 ### Community 53 - "OpenCodeV2Adapter"
-Cohesion: 0.16
-Nodes (4): isTransientStreamError(), OpenCodeV2Adapter, 3. Runtime de OpenCode: enviar, esperar y reconciliar, parseModelRef()
+Cohesion: 0.17
+Nodes (3): OpenCodeV2Adapter, adapterWith(), parseModelRef()
 
 ### Community 54 - "Full check log"
 Cohesion: 0.05
@@ -906,13 +915,13 @@ Nodes (41): ADDED Requirements, MODIFIED Requirements, Requirement: Bottom node 
 Cohesion: 0.05
 Nodes (40): ADDED Requirements, Purpose, Requirement: Accessible and responsive chat interaction, Requirement: Adaptive chat surface, Requirement: Business-oriented communication contract, Requirement: Chat drawer that preserves canvas space, Requirement: Chat progress, timeout, and error states, Requirement: Markdown and structured content rendering (+32 more)
 
-### Community 57 - "NodeInspectorModal.tsx"
-Cohesion: 0.05
-Nodes (49): NotebookSummary, SearchHit, SourceSummary, AgentCard(), AgentCatalog(), agentKey(), deniedTools(), nodeIssues() (+41 more)
+### Community 57 - "web/src/api.ts"
+Cohesion: 0.04
+Nodes (61): ANTI-PATTERNS, apps/web — @platform/web, COMMANDS, CONVENTIONS, OVERVIEW, WHERE TO LOOK, ApiClientError, attachTurnStream() (+53 more)
 
 ### Community 58 - "graph-edits.ts"
-Cohesion: 0.12
-Nodes (22): ANTI-PATTERNS (enforced in `canvas/graph-edits.ts`), apps/web/src/components — UI kit + workflow canvas, CONVENTIONS, OVERVIEW, WHERE TO LOOK, changeEdgeCondition(), connectNodes(), describeInvariant() (+14 more)
+Cohesion: 0.14
+Nodes (22): WHERE TO LOOK, changeEdgeCondition(), connectNodes(), describeInvariant(), getConnectionIssue(), getGraphIssues(), issue(), MappedIssue (+14 more)
 
 ### Community 59 - "Forms"
 Cohesion: 0.05
@@ -923,40 +932,36 @@ Cohesion: 0.14
 Nodes (16): dependencies, zod@^3.24.1, devDependencies, @types/bun@latest, typescript@^5.7.2, exports, @types/bun, typescript (+8 more)
 
 ### Community 62 - "evaluateToolPermission"
-Cohesion: 0.32
-Nodes (7): resolveProjectRouteTool(), Auditoría de herramientas de plataforma (agente de diseño de workflows), Gating auditado (sin cambios), Riesgos residuales, Tabla de auditoría (post-fix), Verificación (salida real), evaluateToolPermission()
+Cohesion: 0.24
+Nodes (10): resolveProjectRouteTool(), Auditoría de herramientas de plataforma (agente de diseño de workflows), Defectos y fixes, Gating auditado (sin cambios), Riesgos residuales, Tabla de auditoría (post-fix), Verificación (salida real), describeFailure() (+2 more)
 
-### Community 64 - "ui.ts"
-Cohesion: 0.05
-Nodes (83): api, ProjectSettingsView, BreadcrumbItem, GraphIssue, ControlChannelsPanel(), refresh(), saved(), ACCESS_OPTIONS (+75 more)
+### Community 64 - "friendlyError"
+Cohesion: 0.03
+Nodes (97): DATABASE_KINDS, IntegrationCard(), closeConfirm(), confirm(), IntegrationCardActions, IntegrationNoun, IntegrationScope, useProjectIntegrationActions() (+89 more)
 
 ### Community 65 - "NodeConfigFields.tsx"
-Cohesion: 0.06
-Nodes (48): getConfigValue(), getPath(), isFieldVisible(), setConfigValue(), setPath(), toList(), IntegrationEditor(), buildConfig() (+40 more)
-
-### Community 66 - "KbSourceRecord"
-Cohesion: 0.27
-Nodes (3): KnowledgeRepository, KbChunkRecord, KbSourceRecord
+Cohesion: 0.08
+Nodes (48): getConfigValue(), getPath(), isFieldVisible(), setConfigValue(), setPath(), toList(), IntegrationEditor(), renderField() (+40 more)
 
 ### Community 67 - "workflow-graph.ts"
-Cohesion: 0.09
-Nodes (31): describeIssue(), normalizeNodeConfig(), reachableFrom(), topologicalOrder(), validateWorkflowGraph(), Divergences fixed (doc section 2), Evidence (this session), Notes (+23 more)
+Cohesion: 0.13
+Nodes (23): reachableFrom(), topologicalOrder(), What changed, Web typecheck, CRON_FIELD_RANGES, getGraphInvariantIssues(), getGraphTraversalIssues(), graphEffectiveEdges() (+15 more)
 
 ### Community 68 - "Proposal"
 Cohesion: 0.40
 Nodes (4): Measured baseline, Operational limits, Performance and limits, Verification
 
 ### Community 69 - "select.test.tsx"
-Cohesion: 0.06
-Nodes (32): activeOption(), getCombobox(), openWithClick(), optionByLabel(), optionRows(), OPTIONS, WITH_EMPTY, Blockers (+24 more)
+Cohesion: 0.10
+Nodes (21): activeOption(), getCombobox(), openWithClick(), optionByLabel(), optionRows(), OPTIONS, WITH_EMPTY, `remove-ai-slops` pass (direct, over diff/tests/product code) (+13 more)
 
 ### Community 70 - "auth-routes.ts"
-Cohesion: 0.15
-Nodes (17): ChangePasswordUseCase, InvalidCredentialsError, LoginUseCase, authMiddleware(), AuthVariables, PASSWORD_CHANGE_ALLOWLIST, readUser(), SESSION_COOKIE (+9 more)
+Cohesion: 0.20
+Nodes (15): ChangePasswordUseCase, InvalidCredentialsError, LoginUseCase, authMiddleware(), AuthVariables, PASSWORD_CHANGE_ALLOWLIST, readUser(), SESSION_COOKIE (+7 more)
 
-### Community 72 - "createApplication"
-Cohesion: 0.06
-Nodes (17): createApplication(), IntegrationManagerPort, IntegrationRepository, databaseConfig(), ManageIntegrationsUseCase, IntegrationRecord, IntegrationValidationError, port (+9 more)
+### Community 72 - "app.ts"
+Cohesion: 0.03
+Nodes (47): AppEnv, createApplication(), destinationError(), integrationError(), maskSecret(), parseIsoBound(), safeEqual(), WorkflowPayloadSchema (+39 more)
 
 ### Community 73 - "telemetry.ts"
 Cohesion: 0.17
@@ -983,20 +988,20 @@ Cohesion: 0.25
 Nodes (7): guidance, guidance, context, operations, apply, archive, schema
 
 ### Community 79 - "legacy-migration.ts"
-Cohesion: 0.09
-Nodes (28): ANTI-PATTERNS (THIS PROJECT), [databasePath, mappingPath, backupPath], mapping, sqlite, openDatabase(), channelKind(), createMigrationBackup(), databaseKind() (+20 more)
+Cohesion: 0.22
+Nodes (13): channelKind(), createMigrationBackup(), databaseKind(), ensureIntegrationsTable(), hasColumn(), LegacyChannelRow, LegacyDatabaseRow, LegacyMigrationMapping (+5 more)
 
 ### Community 80 - "shared/src/index.ts"
-Cohesion: 0.09
-Nodes (20): NodePaletteModal(), ShapePreview(), CanvasActions, CanvasActionsContext, useCanvasActions(), NODE_CATALOG, NODE_CATEGORY_COLORS, NODE_META (+12 more)
+Cohesion: 0.08
+Nodes (23): NodePaletteModal(), ShapePreview(), CanvasActions, CanvasActionsContext, useCanvasActions(), NODE_CATALOG, NODE_CATEGORY_COLORS, NODE_META (+15 more)
 
 ### Community 81 - "EmbeddingPort"
-Cohesion: 0.18
-Nodes (9): EmbeddingPort, KnowledgeSearchResult, buildGroundedContext(), SearchKnowledgeUseCase, cosineSimilarity(), createEmbeddingAdapter(), fnv1a(), HashEmbeddingAdapter (+1 more)
+Cohesion: 0.26
+Nodes (8): EmbeddingPort, buildGroundedContext(), cosineSimilarity(), createEmbeddingAdapter(), fnv1a(), HashEmbeddingAdapter, HttpEmbeddingAdapter, dirs
 
-### Community 82 - "Todos"
-Cohesion: 0.10
-Nodes (25): BRANCH_OPTIONS, PlatformEdgeData, ProjectSettingsPanel(), chipClassName(), Entry, ListboxProps, ListboxRow, META_TONE_CLASS (+17 more)
+### Community 82 - "options.ts"
+Cohesion: 0.08
+Nodes (36): chipClassName(), Entry, Listbox(), ListboxProps, ListboxRow, META_TONE_CLASS, rowClassName(), Shadows (+28 more)
 
 ### Community 83 - "ADDED Requirements"
 Cohesion: 0.06
@@ -1010,25 +1015,25 @@ Nodes (33): interface-design-system Specification, Purpose, Requirement: Accessi
 Cohesion: 0.06
 Nodes (33): observability-and-testing-harness Specification, Purpose, Requirement: Automated TDD testing pyramid (Unit, Integration, Contract, and E2E), Requirement: Built-in System Health and Error Inspector dashboard, Requirement: Error tracking integration with external login dashboard (Sentry / GlitchTip), Requirement: Integration and alert telemetry, Requirement: Pull request continuous integration pipeline, Requirement: Resilience regression coverage (+25 more)
 
-### Community 86 - "worker-entry.ts"
-Cohesion: 0.33
-Nodes (4): allowlistedEnv, ctx, pending, RpcMethod
+### Community 86 - "speech-local.test.ts"
+Cohesion: 0.08
+Nodes (12): AudioConversionError, CodeWorkerPort, WorkerRpcHandlers, WorkerTimeoutError, EXTENSION, FfmpegAudioConverter, BunWorkerPoolAdapter, RpcMessage (+4 more)
 
 ### Community 87 - "Agentic Platform"
-Cohesion: 0.06
-Nodes (35): Acción nativa de base de datos (P0), Acción nativa de notificación (P0), Agente principal y chat, Agentic Platform, Aprobaciones manuales, programadas y por canal (P0), Arquitectura, Bancos de información, Canales de proyecto (+27 more)
+Cohesion: 0.05
+Nodes (36): Acción nativa de base de datos (P0), Acción nativa de notificación (P0), Agente principal y chat, Agentic Platform, Aprobaciones manuales, programadas y por canal (P0), Arquitectura, Bancos de información, Canales de proyecto (+28 more)
 
 ### Community 88 - "Gate review - ui-pickers-responsive-polish unit 18 (launch boolean + edge branch picks)"
 Cohesion: 0.06
 Nodes (32): PlatformEdge(), renderEdgeHost(), Adversarial cases, Changes, Manual QA scenarios (test-backed, value-level assertions), Notes / out of scope, Todo 18 - launch modal boolean + edge branch picks (shared `Select`), Verification runs (exact commands, exit codes) (+24 more)
 
 ### Community 89 - "AgentEditorModal.tsx"
-Cohesion: 0.08
-Nodes (25): AgentEditorModal(), AgentFormState, AgentMode, isAgentMode(), MODE_OPTIONS, permissionRulesToToolEffects(), PLATFORM_TOOL_META, PLATFORM_TOOL_OPTIONS (+17 more)
+Cohesion: 0.04
+Nodes (71): ModelInfo, ProjectSummary, AgentCard(), AgentCatalog(), agentKey(), deniedTools(), AgentEditorModal(), AgentFormState (+63 more)
 
 ### Community 91 - "Gate review - ui-pickers-responsive-polish unit 43 (per-call-site inherit label)"
-Cohesion: 0.06
-Nodes (30): inheritModelOption(), Cleanup, Mutation (falsifiable assertion) - call-site copy, Plan item a - empty row FIRST: blocked by the assigned file scope, Runs (this session, final tree), Task 43 - inherit row: call-site copy (shipped) and first-row ordering (blocked), What shipped (plan item b - per-call-site label), Agent editor wording unchanged (Q5) (+22 more)
+Cohesion: 0.17
+Nodes (11): Agent editor wording unchanged (Q5), Checked artifact paths, Code-review report coverage (required cross-check), Concurrency: the file changed under the review (Q6), desiredOutcome, Exact evidence gaps, Gate review - ui-pickers-responsive-polish unit 43 (per-call-site inherit label), Is `Heredar del proyecto` correct for the flow bar? (Q4) (+3 more)
 
 ### Community 92 - "Animation Recipes"
 Cohesion: 0.06
@@ -1038,9 +1043,9 @@ Nodes (31): Accordion / collapse, Animation Recipes, Button press, Drag to dismi
 Cohesion: 0.06
 Nodes (31): 1.1 Secure Contexts, 1.2 Avoid Dangerous DOM Sinks, 1.3 Secure Cookies, 1.4 Clickjacking Protection (Frame-Ancestors & X-Frame-Options), 1.5 Secure Window Messaging (postMessage), 2.1 Inspect the Application, 2.2 Deploy Report-Only Policies, 2.3 Data Hygiene for Reports (+23 more)
 
-### Community 94 - "SqliteStore"
+### Community 94 - "Gate review — unit 41 (pin the saved-value fallback while filtered)"
 Cohesion: 0.17
-Nodes (9): BootstrapOptions, BootstrapResult, BootstrapSystemUseCase, DEFAULT_ADMIN_USERNAME, ensureControlWorkspace(), SUBDIRECTORIES, writeIfMissing(), OrchestratorConfigurationError (+1 more)
+Nodes (11): Blockers, Criterion-by-criterion, Desired user-visible outcome, Evidence gaps / unproven, Gate review — unit 41 (pin the saved-value fallback while filtered), `ordered` vs `pinned` — is the lane's explanation true?, Original intent, `programming` criteria pass (+3 more)
 
 ### Community 95 - "Decisions"
 Cohesion: 0.12
@@ -1054,6 +1059,10 @@ Nodes (31): identity-and-bootstrap Specification, Purpose, Requirement: AES-256-
 Cohesion: 0.06
 Nodes (30): ADDED Requirements, MODIFIED Requirements, Requirement: Automated TDD testing pyramid (Unit, Integration, Contract, and E2E), Requirement: Built-in System Health and Error Inspector dashboard, Requirement: Error tracking integration with external login dashboard (Sentry / GlitchTip), Requirement: Integration and alert telemetry, Requirement: Resilience regression coverage, Requirement: Structured JSON logging with correlation ID and entry-point attribution (+22 more)
 
+### Community 98 - "dynamic-adapter.ts"
+Cohesion: 0.15
+Nodes (7): DatabaseActionValidationError, classifySql(), SqlStatementKind, stripSqlNoise(), isReadStatement(), sanitizeDatabaseError(), sqliteStatement()
+
 ### Community 99 - "ADDED Requirements"
 Cohesion: 0.07
 Nodes (29): ADDED Requirements, Purpose, Requirement: Cross-project read-only tools, Requirement: Deterministic failure and health alerts, Requirement: Global channels configured in platform settings, Requirement: On-demand global questions and reports, Requirement: Separate global orchestrator workspace and agent, Requirement: Separation of authority between project and control planes (+21 more)
@@ -1062,9 +1071,9 @@ Nodes (29): ADDED Requirements, Purpose, Requirement: Cross-project read-only to
 Cohesion: 0.07
 Nodes (29): ADDED Requirements, MODIFIED Requirements, Requirement: Guided project integration configuration, Requirement: Integration lifecycle and health, Requirement: Project configuration surface and readiness, Requirement: Project destination registry, Scenario: Advanced configuration remains available, Scenario: Advanced JSON cannot store secrets (+21 more)
 
-### Community 101 - "AgentRuntimePort"
-Cohesion: 0.07
-Nodes (8): AgentRuntimePort, assertChatTimeoutsCoverOpenCode(), ChatTurnPolicy, positive(), resolveChatTurnPolicy(), GetHealthUseCase, Metrics, HealthSnapshot
+### Community 101 - "ProjectConfigurationPanel.tsx"
+Cohesion: 0.10
+Nodes (22): ApprovalRecord, RunRecord, ApprovalsIcon(), ConfigurationSection, isSection(), PendingApproval, ProjectApprovalsSection(), ProjectConfigurationPanel() (+14 more)
 
 ### Community 102 - "Requirements"
 Cohesion: 0.07
@@ -1087,8 +1096,8 @@ Cohesion: 0.07
 Nodes (27): ADDED Requirements, Requirement: Agent node media attachments, Requirement: Integration trigger media acceptance, Requirement: Transcribe node, Requirement: Transcription resource validation for workflows, Scenario: Audio without transcript is flagged, Scenario: Cross-project connection is rejected, Scenario: Default preserves text-only workflows (+19 more)
 
 ### Community 107 - "Proposal"
-Cohesion: 0.21
-Nodes (16): IntegrationCommand, ValidatedIntegrationInput, Impact, Migration Plan, Impact, 1. Contratos compartidos y persistencia, 1. Registro compartido de configuración, ConfigDefinition (+8 more)
+Cohesion: 0.11
+Nodes (26): IntegrationCommand, ValidatedIntegrationInput, 10. Cómo comprobarlo, 1. Contrato y registro, 5. Herramientas del agente, 6. Qué ya es extensible, 7. Huecos y riesgos, en orden de impacto, 9. Refactor recomendado (solo lo que el código justifica) (+18 more)
 
 ### Community 109 - "Decisions"
 Cohesion: 0.11
@@ -1096,11 +1105,15 @@ Nodes (18): 10. Aislamiento y sesiones por proyecto, 11. Chat de proyecto, timeo
 
 ### Community 110 - "ref_bun_test"
 Cohesion: 0.02
-Nodes (51): Application, AudioConversionError, AgentFileAttachment, AgentPromptInput, AgentSessionState, EXTENSION, FfmpegAudioConverter, createAgentRuntime() (+43 more)
+Nodes (89): AgentModelInfo, BootstrapOptions, BootstrapResult, BootstrapSystemUseCase, DEFAULT_ADMIN_PASSWORD, DEFAULT_ADMIN_USERNAME, ensureControlWorkspace(), SUBDIRECTORIES (+81 more)
 
-### Community 112 - "store.ts"
-Cohesion: 0.03
-Nodes (82): IncomingIntegrationMessage, ChatThreadRepository, ErrorEventRepository, VaultRepository, commandText(), createChatProgressHandler(), fileEditText(), filePathFromInput() (+74 more)
+### Community 111 - "BaileysTransport"
+Cohesion: 0.12
+Nodes (3): BaileysTransport, WhatsAppTransport, FakeWhatsApp
+
+### Community 112 - "shared/src/index.ts"
+Cohesion: 0.02
+Nodes (101): Application, IncomingIntegrationMessage, TriggerRef, EventBus, AgentFileAttachment, AgentRuntimePort, AgentSessionRef, AgentSessionState (+93 more)
 
 ### Community 113 - "Decisions"
 Cohesion: 0.07
@@ -1179,8 +1192,8 @@ Cohesion: 0.08
 Nodes (23): knowledge-base-notebooks Specification, Purpose, Requirement: Cross-project knowledge search for the global orchestrator, Requirement: Document and URL ingestion into Notebooks, Requirement: Grounded sub-agent binding to Notebooks, Requirement: Hybrid semantic and full-text search with source citations, Requirement: Project-owned knowledge isolation, Requirements (+15 more)
 
 ### Community 132 - "ManageDestinationsUseCase"
-Cohesion: 0.08
-Nodes (19): ProjectDestinationRepository, DestinationError, ManageDestinationsUseCase, referencesIn(), ProjectDestinationRecord, Emitted values, before / after, Native select count, Tests added / converted in `test/project-configuration.test.tsx` (+11 more)
+Cohesion: 0.15
+Nodes (7): ProjectDestinationRepository, DestinationError, ManageDestinationsUseCase, referencesIn(), resolveDestinationList(), resolveDestinationValue(), ProjectDestinationRecord
 
 ### Community 133 - "Requirement: Speech integration kind"
 Cohesion: 0.09
@@ -1194,9 +1207,9 @@ Nodes (22): ADDED Requirements, MODIFIED Requirements, REMOVED Requirements, Req
 Cohesion: 0.09
 Nodes (21): ADDED Requirements, Requirement: Automation delivery, schedule, and approval telemetry, Requirement: Automation operations view, Requirement: Automation regression coverage, Scenario: Cobertura P0, Scenario: Cobertura P1, Scenario: Cola y aprobaciones pendientes, Scenario: Cola y rate limit (+13 more)
 
-### Community 136 - "ProjectFlowPage"
-Cohesion: 0.09
-Nodes (27): ProjectFlowPage(), addNode(), closeInspector(), confirmDeleteNodes(), duplicateNode(), enableDecisionCode(), handleStartConnect(), openInspector() (+19 more)
+### Community 136 - "Gate review - ui-pickers-responsive-polish unit 14 (node inspector pickers)"
+Cohesion: 0.20
+Nodes (9): BLOCKER-1 - the live notebook picker cannot add: `NodeInspectorModal` never receives the catalogue, Checked artifacts, desiredOutcome, Exact evidence gaps, Gate review - ui-pickers-responsive-polish unit 14 (node inspector pickers), Non-blocking notes, originalIntent, Snapshot hashes (19:10 local) (+1 more)
 
 ### Community 137 - "Requirement: Inbound channel media capture"
 Cohesion: 0.10
@@ -1211,8 +1224,8 @@ Cohesion: 0.10
 Nodes (20): omnichannel-and-chat-gateway Specification, Purpose, Requirement: External Application Chat Gateway API with persistent conversation threads, Requirement: Interactive Human-in-the-Loop permission and approval replies over chat, Requirement: Project-scoped channel routing, Requirement: Separate global control channels, Requirements, Scenario: Approval from the global control channel (+12 more)
 
 ### Community 140 - "Tasks"
-Cohesion: 0.12
-Nodes (11): IntegrationTransport, 1. Contratos compartidos y persistencia, 2. Captura y almacenamiento de media, 3. Servicio de transcripción y recurso por proyecto, 4. Modo agente: transcripción automática y adjuntos, 5. Workflow: trigger, nodo Transcribir y nodo Agente, 6. Modalidades de modelo y UI, 7. Despliegue local con speaches (+3 more)
+Cohesion: 0.14
+Nodes (9): IntegrationTransport, 1. Contratos compartidos y persistencia, 2. Captura y almacenamiento de media, 3. Servicio de transcripción y recurso por proyecto, 6. Modalidades de modelo y UI, 7. Despliegue local con speaches, 8. Observabilidad, seguridad y verificación integral, Tasks (+1 more)
 
 ### Community 141 - "ADDED Requirements"
 Cohesion: 0.10
@@ -1223,12 +1236,12 @@ Cohesion: 0.07
 Nodes (29): 1. Data Minimization and Purpose Limitation, 2. Transparency and Trust, 3. Security and Data Handling for Privacy, 4. Third-Party Audits and Mitigations, 5. Privacy-Preserving Headers, 6. Fingerprinting and User-Agent Reduction, 7. Data Rights and User Control, Code Examples: (+21 more)
 
 ### Community 143 - "5. Components"
-Cohesion: 0.08
-Nodes (23): 2. Color tokens, 3. Typography, 4. Spacing and shape, 5. Components, 6. Motion, 7. Accessibility, 8. Copy and statuses, Agent catalog (+15 more)
+Cohesion: 0.07
+Nodes (26): 2. Color tokens, 3. Typography, 4. Spacing and shape, 5. Components, 6. Motion, 7. Accessibility, 8. Copy and statuses, Agent catalog (+18 more)
 
 ### Community 144 - "Decisions"
-Cohesion: 0.11
-Nodes (17): 10. UI: conexión en Recursos, selección en el nodo, default en Ajustes, 11. Observabilidad y seguridad, 1. La media vive dentro del workspace del proyecto, 2. La conexión ASR es una integración `transcription` del proyecto, 3. Modo agente transcribe en el router; modo workflow transcribe en el grafo, 5. OpenCode recibe imágenes como `file://`; el audio nunca se adjunta, 7. El nodo `transcribe` tiene contrato propio y predecible, 8. El nodo `agent` adjunta imágenes y advierte sobre audio (+9 more)
+Cohesion: 0.18
+Nodes (11): 10. UI: conexión en Recursos, selección en el nodo, default en Ajustes, 11. Observabilidad y seguridad, 1. La media vive dentro del workspace del proyecto, 2. La conexión ASR es una integración `transcription` del proyecto, 3. Modo agente transcribe en el router; modo workflow transcribe en el grafo, 5. OpenCode recibe imágenes como `file://`; el audio nunca se adjunta, 7. El nodo `transcribe` tiene contrato propio y predecible, 8. El nodo `agent` adjunta imágenes y advierte sobre audio (+3 more)
 
 ### Community 145 - "Animation Performance"
 Cohesion: 0.11
@@ -1250,9 +1263,9 @@ Nodes (17): ADDED Requirements, MODIFIED Requirements, Requirement: Desktop proj
 Cohesion: 0.15
 Nodes (12): 10. Observabilidad y seguridad, 1. Una integración `speech` separada de `transcription`, 2. El motor local es speaches + Kokoro, y la API es el mismo contrato, 3. El nodo `speak` produce un `MediaRef` y no un base64, 6. La salida final de un workflow puede ser audio, 8. UI guiada y voz configurable, 9. Despliegue local, Context (+4 more)
 
-### Community 150 - "Design"
-Cohesion: 0.29
-Nodes (6): Context, Design, Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
+### Community 150 - "migrate.ts"
+Cohesion: 0.21
+Nodes (12): ANTI-PATTERNS (THIS PROJECT), [databasePath, mappingPath, backupPath], mapping, sqlite, addColumnIfMissing(), backfillDatabasePolicies(), columnsOf(), migrate() (+4 more)
 
 ### Community 151 - "Requirement: Approval notifications for manual and scheduled runs"
 Cohesion: 0.12
@@ -1275,8 +1288,8 @@ Cohesion: 0.12
 Nodes (16): 1. Serve static assets with a catch-all before the SPA fallback, 2. Animate the grid track, not the aside width, 3. Keep one aside and extend its existing transition, 4. Keep labels and the wordmark mounted; clip and fade, 5. Keep nav icons left-aligned with a padding transition, 6. Accept the header reflow at the state change, 7. Motion values and reduced motion, 8. Accessibility (+8 more)
 
 ### Community 156 - "Tasks"
-Cohesion: 0.18
-Nodes (10): 1. Monorepo Scaffolding, Contratos Compartidos y Base de Telemetría, 3. Espacios de Trabajo en Disco y Motor de Flujos con Bun Workers (`workflow-and-workspace-engine`), 4. Catálogo de Sub-agentes Markdown, Modelos por Nodo y Plugin Nativo de OpenCode V2 (`multi-agent-catalog`), 5. Bancos de Información Estilo NotebookLM (`knowledge-base-notebooks`), 6. Pasarela Omnicanal (WhatsApp, Telegram) y API de Chat Externo (`omnichannel-and-chat-gateway`), 8. Contenedorización Docker / EasyPanel y Verificación End-to-End, 9. Refinamientos de Producto: Nodos, Trazabilidad, Aislamiento, UI y Cache, Tasks (+2 more)
+Cohesion: 0.12
+Nodes (12): ErrorBoundary, 3. Sink sweep, 3a. Raw request-failure copy converted in this task (they bypassed the boundary), 1. Monorepo Scaffolding, Contratos Compartidos y Base de Telemetría, 4. Catálogo de Sub-agentes Markdown, Modelos por Nodo y Plugin Nativo de OpenCode V2 (`multi-agent-catalog`), 5. Bancos de Información Estilo NotebookLM (`knowledge-base-notebooks`), 6. Pasarela Omnicanal (WhatsApp, Telegram) y API de Chat Externo (`omnichannel-and-chat-gateway`), 7. Frontend Web en React + React Flow + Monaco + Panel de Salud (`/system/health`) (+4 more)
 
 ### Community 157 - "Requirement: Resilience regression coverage"
 Cohesion: 0.12
@@ -1307,8 +1320,8 @@ Cohesion: 0.14
 Nodes (13): Common Skill Categories, Find Skills, How to Help Users Find Skills, Step 1: Understand What They Need, Step 2: Check the Leaderboard First, Step 3: Search for Skills, Step 4: Verify Quality Before Recommending, Step 5: Present Options to the User (+5 more)
 
 ### Community 164 - "Proposal"
-Cohesion: 0.14
-Nodes (14): Capabilities, Fase 1 — P0, Fase 2 — P1, Fuera de alcance, Impact, Modified Capabilities, New Capabilities, Proposal (+6 more)
+Cohesion: 0.13
+Nodes (15): D3. Política de error por nodo, sin una segunda arista en el DAG, Capabilities, Fase 1 — P0, Fase 2 — P1, Fuera de alcance, Impact, Modified Capabilities, New Capabilities (+7 more)
 
 ### Community 165 - "ADDED Requirements"
 Cohesion: 0.14
@@ -1323,8 +1336,8 @@ Cohesion: 0.14
 Nodes (13): ADDED Requirements, Requirement: Chat turn resilience test coverage, Requirement: Chat turn telemetry, Scenario: Active turn health, Scenario: Channel and orchestrator regression, Scenario: Disconnect and reload regression, Scenario: Idempotency and timeout regression, Scenario: Long turn is measurable (+5 more)
 
 ### Community 168 - "ProjectWorkspace"
-Cohesion: 0.08
-Nodes (6): ScheduleState, graphContentSignature(), ProjectWorkspace, ProjectWorkspaceProvider(), markAgentChanges(), plural()
+Cohesion: 0.06
+Nodes (14): graphContentSignature(), ProjectWorkspace, ProjectWorkspaceProvider(), markAgentChanges(), plural(), 1. Target tests, 2. Typecheck, 3. Design conformance (+6 more)
 
 ### Community 169 - "Requirement: Agent catalog cards"
 Cohesion: 0.15
@@ -1343,8 +1356,8 @@ Cohesion: 0.15
 Nodes (12): ADDED Requirements, MODIFIED Requirements, Requirement: Long-running project chat with SSE heartbeats, Requirement: Project-scoped chat turn access, Scenario: Channel turn maps to its owning project, Scenario: Chat timeout is persisted, Scenario: Cross-project retry is rejected, Scenario: Global and project turns remain separate (+4 more)
 
 ### Community 173 - "Decisions"
-Cohesion: 0.17
-Nodes (11): 10. Observabilidad, 1. El turno es un registro durable; el request es una vista, 2. `ChatTurnService` es el dueño del ciclo de vida, 3. Detección de fin: log durable + watchdog, sin `session.wait` como dueño, 4. Separar “enviar” de “esperar” en el puerto de runtime, 5. SSE reenganchable y API de turno, 6. UI: estado derivado del servidor, no del request, 7. Presupuesto de timeouts coherente (+3 more)
+Cohesion: 0.18
+Nodes (10): 10. Observabilidad, 1. El turno es un registro durable; el request es una vista, 3. Detección de fin: log durable + watchdog, sin `session.wait` como dueño, 4. Separar “enviar” de “esperar” en el puerto de runtime, 5. SSE reenganchable y API de turno, 6. UI: estado derivado del servidor, no del request, 7. Presupuesto de timeouts coherente, 8. Taxonomía de estados y recuperación (+2 more)
 
 ### Community 174 - "ADDED Requirements"
 Cohesion: 0.17
@@ -1383,12 +1396,12 @@ Cohesion: 0.07
 Nodes (27): Evidence integrity, Evidence integrity, F4-1 - IS-3 - error honesty and local recovery: CLOSED, F4-1 - IS-3 - error paths still lack an honest, recoverable state outside the runs pages (medium), F4-1 · IS-3 · error paths that read as empty or offer no recovery (medium), F4-2 - IS-4 - shared grammar still breaks on copy, one form and the rail descriptor (medium), F4-2 · IS-4 · the shared grammar is not applied in the project-settings/agent/knowledge paths (medium), F4-3 · IS-11 · Conocimiento (and two other sections) do not follow the section template (medium) (+19 more)
 
 ### Community 184 - "Decisions"
-Cohesion: 0.20
-Nodes (9): 1. Triggers `schedule` y `webhook` sin dependencias externas, 4. Permisos de herramientas del agente por perfil y contexto, 5. Plantilla vertical (`triaje-operativo`), 6. Pipeline CI en GitHub Actions (`.github/workflows/ci.yml`), Decisions, Design, Goals / Non-Goals, Migration Plan (+1 more)
+Cohesion: 0.22
+Nodes (8): 1. Triggers `schedule` y `webhook` sin dependencias externas, 4. Permisos de herramientas del agente por perfil y contexto, 5. Plantilla vertical (`triaje-operativo`), 6. Pipeline CI en GitHub Actions (`.github/workflows/ci.yml`), Decisions, Design, Goals / Non-Goals, Risks / Trade-offs
 
-### Community 185 - "Tasks"
-Cohesion: 0.20
-Nodes (9): 2. Dominio y aplicación de recursos de proyecto, 3. Conocimiento dentro del proyecto, 4. Runtime de integraciones y ruteo, 5. Agente principal y experiencia de chat, 6. Contrato de ejecución manual, `validate` y procedencia, 7. Orquestador global y alertas, 8. Corte, limpieza y verificación integral, Tasks (+1 more)
+### Community 185 - "input.ts"
+Cohesion: 0.10
+Nodes (20): checkField(), NodeValidationError, validateNodeRules(), valueAt(), 1. Contratos compartidos y base de datos, 2. Dominio y aplicación de recursos de proyecto, 3. Conocimiento dentro del proyecto, 4. Runtime de integraciones y ruteo (+12 more)
 
 ### Community 186 - "Requirement: Global channels configured in platform settings"
 Cohesion: 0.20
@@ -1403,20 +1416,20 @@ Cohesion: 0.22
 Nodes (8): Accessibility, Design Engineering, Initial Response, prefers-reduced-motion, Review Checklist, Review Format (Required), Stagger Animations, Touch device hover states
 
 ### Community 189 - "Security and isolation checklist"
-Cohesion: 0.20
-Nodes (9): Authentication and abuse, Isolation, Residual risks, Secrets, Security and isolation checklist, Security hardening (current), SSRF and external fetches, Trust boundaries (+1 more)
+Cohesion: 0.22
+Nodes (8): Authentication and abuse, Isolation, Residual risks, Secrets, Security and isolation checklist, SSRF and external fetches, Trust boundaries, Verification evidence
 
-### Community 190 - "opsx-propose.md"
+### Community 190 - "Gate review - ui-pickers-responsive-polish unit 13 (agent editor pickers)"
 Cohesion: 0.20
-Nodes (9): ApiError, ApiErrorSchema, CreateProjectRequest, CreateProjectRequestSchema, PaginationMeta, PaginationMetaSchema, PaginationQuery, PaginationQuerySchema (+1 more)
+Nodes (9): BLOCKER-1 - `qk.notebooks` is cached with two incompatible shapes; the Knowledge tab throws after the editor opens, Checked artifacts, desiredOutcome, Exact evidence gaps, Gate review - ui-pickers-responsive-polish unit 13 (agent editor pickers), Non-blocking notes, originalIntent, Snapshot hashes (19:02 local) (+1 more)
 
 ### Community 191 - "Proposal"
 Cohesion: 0.22
 Nodes (8): Capabilities, Impact, Modified Capabilities, New Capabilities, Out of scope, Proposal, What Changes, Why
 
-### Community 192 - "opsx-sync.md"
-Cohesion: 0.16
-Nodes (12): TriggerRef, ApprovalCommand, normalizeSender(), parseApprovalCommand(), ProjectRouteDecision, routeGlobalMessage(), routeProjectMessage(), senderMatchesAllowlist() (+4 more)
+### Community 192 - "devDependencies"
+Cohesion: 0.22
+Nodes (9): devDependencies, @types/bun@latest, @types/mssql@^9.1.7, @types/pg@^8.11.10, typescript@^5.7.2, @types/bun, typescript, @types/mssql (+1 more)
 
 ### Community 193 - "Proposal"
 Cohesion: 0.22
@@ -1441,6 +1454,10 @@ Nodes (8): Animate enter states with @starting-style, Buttons must feel responsi
 ### Community 199 - "UI motion and modal standard"
 Cohesion: 0.20
 Nodes (9): Dropdown panel, Live status motion, Modal behavior, Modal sizes, Motion tokens, Navigation rail, Press and focus feedback, Shell and route changes (+1 more)
+
+### Community 200 - "app.http.test.ts"
+Cohesion: 0.24
+Nodes (8): createNotebook(), createProject(), json(), listNotebooks(), listSources(), logEntries, testLogger, waitForApproval()
 
 ### Community 201 - "Requirement: Chat turns preserve message attachments"
 Cohesion: 0.25
@@ -1503,16 +1520,16 @@ Cohesion: 0.29
 Nodes (6): 1. Crear el schema local, 2. Configurar los defaults del proyecto, 3. Smoke test del flujo por defecto, 4. Validación final, Tasks, Workflow follow-up
 
 ### Community 216 - "WorkflowCanvas.tsx"
-Cohesion: 0.14
-Nodes (22): AgentFlowUpdateNotice(), SHORTCUTS, ShortcutsHelp(), ZoomReadout(), AgentProgressChip(), chatFitPadding(), ConnectBanner(), edgeTypes (+14 more)
+Cohesion: 0.17
+Nodes (18): AgentFlowUpdateNotice(), SHORTCUTS, ShortcutsHelp(), ZoomReadout(), AgentProgressChip(), chatFitPadding(), ConnectBanner(), edgeTypes (+10 more)
 
 ### Community 217 - "Requirement: Single executable trigger per workflow"
 Cohesion: 0.29
 Nodes (7): Requirement: Single executable trigger per workflow, Scenario: Existing unsupported trigger is visible in the inspector, Scenario: Integration trigger requires an integration, Scenario: Schedule trigger requires a valid cron expression, Scenario: Second trigger is rejected, Scenario: Unimplemented trigger kind is rejected, Scenario: Webhook trigger requires a secret alias or token configuration
 
-### Community 218 - "NodeInspector.tsx"
-Cohesion: 0.10
-Nodes (20): CodeEditor(), FallbackEditor(), Monaco, ERROR_STRATEGY_OPTIONS, NodeInspector(), Adversarial checks, Manual QA notes, Payload parity (editing a node still writes the same config keys) (+12 more)
+### Community 218 - "Gate review - ui-pickers-responsive-polish unit 15 (node config renderer pickers)"
+Cohesion: 0.22
+Nodes (8): Checked artifact paths, Criterion walk (the six verification items), desiredOutcome, Evidence gaps (exact), Gate review - ui-pickers-responsive-polish unit 15 (node config renderer pickers), Notes (non-blocking), originalIntent, userOutcomeReview
 
 ### Community 219 - "The Animation Decision Framework"
 Cohesion: 0.33
@@ -1530,9 +1547,9 @@ Nodes (6): CSS animations beat JS under load, CSS variables are inheritable, Mot
 Cohesion: 0.33
 Nodes (6): Damping at boundaries, Friction instead of hard stops, Gesture and Drag Interactions, Momentum-based dismissal, Multi-touch protection, Pointer capture for drag
 
-### Community 224 - "vault-bootstrap.test.ts"
-Cohesion: 0.14
-Nodes (8): PasswordHasher, DEFAULT_ADMIN_PASSWORD, assertPasswordPolicy(), MIN_PASSWORD_LENGTH, PasswordPolicyError, BunPasswordHasher, buildApp(), dirs
+### Community 224 - "auth.routes.test.ts"
+Cohesion: 0.16
+Nodes (5): PasswordHasher, RateLimiter, AuthRouteDeps, BunPasswordHasher, buildApp()
 
 ### Community 225 - "Graphify"
 Cohesion: 0.33
@@ -1706,10 +1723,6 @@ Nodes (23): Allow password pasting, Build a sign-up form that follows best pract
 Cohesion: 0.33
 Nodes (6): scripts, build, dev, preview, test, typecheck
 
-### Community 272 - "WorkflowLibraryPanel.tsx"
-Cohesion: 0.17
-Nodes (16): notifyInfo(), PendingImport, readFileText(), WorkflowLibraryPanel(), applyImport(), exportFlow(), importFlow(), buildWorkflowDefinition() (+8 more)
-
 ### Community 273 - "Gate review — ui-pickers-responsive-polish unit 65"
 Cohesion: 0.09
 Nodes (17): RecordingEventSource, Blockers, Checked artifact paths, desiredOutcome, Gate review — ui-pickers-responsive-polish unit 65, NOTES (non-blocking), originalIntent, Overfit / slop pass (`remove-ai-slops` + `programming`) (+9 more)
@@ -1743,20 +1756,20 @@ Cohesion: 0.10
 Nodes (20): Align menu item content, Animate open and close, Build a popup menu, Commands, links, and what makes a menu, Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `:has()` (+12 more)
 
 ### Community 281 - "canvas-ui.test.tsx"
-Cohesion: 0.13
-Nodes (16): ProjectTab, PHONE_QUERY, TOUCH_CONNECTION_RADIUS, allTypes, FakeViewport, flowHarness, graph(), LocationProbe() (+8 more)
+Cohesion: 0.14
+Nodes (15): ProjectTab, PHONE_QUERY, TOUCH_CONNECTION_RADIUS, allTypes, FakeViewport, flowHarness, graph(), LocationProbe() (+7 more)
 
 ### Community 282 - "Gate review r2 - ui-pickers-responsive-polish unit 37 (chat-drawer viewport fix re-verification)"
 Cohesion: 0.10
 Nodes (19): setViewport(), Browser probe (real Chromium, built SPA, fake server), Commands and exit codes, Defect, Fix, git status (worktree is shared — other lanes' work is present), Not verified, Task 37 — closing the chat drawer no longer destroys the canvas viewport (+11 more)
 
 ### Community 283 - "Todos 52 + 54 — Focus-restore determinism and `OverflowMenu` prop coverage (ui-pickers-responsive-polish)"
-Cohesion: 0.09
-Nodes (18): Manual QA (unit/behaviour surface), pages.test.tsx spec list — before / after, Proof, Todo 50 — Delete ProjectResourcesPanel, move its specs onto the shipped page (ui-pickers-responsive-polish), Verification runs (verbatim), B1 (todo 52) — the focus spec waited for detach, then read focus in the same frame, B2 (todo 54) — no `OverflowMenu` coverage for the two props the 320px anchor depends on, Cleanup (+10 more)
+Cohesion: 0.22
+Nodes (8): B1 (todo 52) — the focus spec waited for detach, then read focus in the same frame, B2 (todo 54) — no `OverflowMenu` coverage for the two props the 320px anchor depends on, Cleanup, Mutation proof B2 — removing `className` support fails the new spec by name, Stress proof B1 — 12 concurrent canvas-ui runs, Stress proof B1 — 12 concurrent canvas-ui runs with the FULL suite in parallel, Todos 52 + 54 — Focus-restore determinism and `OverflowMenu` prop coverage (ui-pickers-responsive-polish), Verification
 
 ### Community 284 - "Unit 70 gate review - project chat drawer clear of both safe-area bands"
 Cohesion: 0.10
-Nodes (20): 10. Verdict and blockers, 1. Diff review - right element, stacking, scroll regions, 2. Phone sweep, 390x844 and 320x568, insets 47/24, 320x568, after (fixed), 390x844, after (fixed), 3. Desktop 1280x800, zero insets, 4. Mutation and restore, 5. Suites, conformance, typecheck (+12 more)
+Nodes (19): 10. Verdict and blockers, 1. Diff review - right element, stacking, scroll regions, 2. Phone sweep, 390x844 and 320x568, insets 47/24, 320x568, after (fixed), 390x844, after (fixed), 3. Desktop 1280x800, zero insets, 4. Mutation and restore, 5. Suites, conformance, typecheck (+11 more)
 
 ### Community 285 - "Unit 68 gate review - pad the top inset that `viewport-fit=cover` exposes"
 Cohesion: 0.10
@@ -1795,12 +1808,12 @@ Cohesion: 0.11
 Nodes (17): Basic markup, Fades, or shadows on any background: `IntersectionObserver`, Fading the edges, Fallback strategies, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `hidden=until-found`, Fallbacks & browser support for `interpolate-size`, Fallbacks & browser support for scroll-driven animations (+9 more)
 
 ### Community 294 - "WorkflowCanvasProps"
-Cohesion: 0.13
-Nodes (5): resolveConnection(), handleConnect(), handleNodeClick(), handleNodesChange(), WorkflowCanvasProps
-
-### Community 295 - "chooseOption"
 Cohesion: 0.14
-Nodes (17): chooseOption(), 1. Diff scope and assertions, 2. Suite and typecheck, 3. Spec inventory and skips, 4. Product mutation (not the test), Blockers, Checked artifact paths, Confidence (+9 more)
+Nodes (4): handleConnect(), handleNodeClick(), handleNodesChange(), WorkflowCanvasProps
+
+### Community 295 - "Gate review - unit 45 (pages.test.tsx picker conversion)"
+Cohesion: 0.05
+Nodes (39): createIntegration(), After, Before (bun run --cwd apps/web test test/pages.test.tsx), Conversions (one line each), Task 45 — convert stale `selectOptions` specs in `apps/web/test/pages.test.tsx`, 1. Diff scope and assertions, 2. Suite and typecheck, 3. Spec inventory and skips (+31 more)
 
 ### Community 296 - "Task 69 - keep the minimised chat pill clear of the gesture bar (re-run after gate rejection)"
 Cohesion: 0.11
@@ -1810,17 +1823,17 @@ Nodes (17): 1. Chat pill (first run), 2. Nav drawer, both edges, 3. Toaster (sam
 Cohesion: 0.11
 Nodes (17): B1 — `C390-SHEET`: the 390 spec does not prove the palette is a sheet, Blockers, Checked artifact paths, Desired user-visible outcome, Exact evidence gaps, File-name deviation (`responsive.spec.ts` instead of `mobile.spec.ts`), JSON, M1 — picker sheet (the required real-behaviour mutation): caught (+9 more)
 
-### Community 298 - "Gate review - ui-pickers-responsive-polish unit 50 (delete ProjectResourcesPanel, move its specs onto the shipped page)"
+### Community 298 - "FakeAgentRuntime"
 Cohesion: 0.11
-Nodes (17): 1. File gone, grep empty, no remaining imports, 2. Spec comparison (old -> new), `git show HEAD:` vs worktree, 3. Targeted run (28), typecheck (0), conformance (15/15), 4. Full web suite (run myself, single run), 5. misleading_success_output probe (mutation, in a throwaway copy only), 6. Deviation judgment (files outside the brief), blockers, Checked artifact paths (+9 more)
+Nodes (5): AgentPromptInput, createAgentRuntime(), FakeAgentRuntime, OpenCodeClientFactory, ServiceClientFactory
 
 ### Community 299 - "ExternalDbConfig"
-Cohesion: 0.29
-Nodes (7): ExternalDatabaseStatement, ExternalDatabaseStatementResult, ExternalDbConfig, withTimeout(), mssql, mysql2, pg
+Cohesion: 0.42
+Nodes (5): ExternalDatabaseStatement, ExternalDatabaseStatementResult, ExternalDbConfig, DynamicDatabaseClientAdapter, withTimeout()
 
 ### Community 300 - "workflow-transfer.ts"
-Cohesion: 0.15
-Nodes (16): describeIssue(), graphIssueLabel(), isOlder(), normalizeImportedGraph(), parseWorkflowDefinition(), stableStringify(), TYPE_LABEL, unique() (+8 more)
+Cohesion: 0.10
+Nodes (25): exportFlow(), buildWorkflowDefinition(), describeIssue(), downloadWorkflowDefinition(), graphIssueLabel(), isOlder(), isSameGraph(), normalizeImportedGraph() (+17 more)
 
 ### Community 301 - "Gate review - ui-pickers-responsive-polish unit 21 (OverflowMenu swap)"
 Cohesion: 0.12
@@ -1858,21 +1871,21 @@ Nodes (15): Action buttons and feedback, Build a toolbar, Fallback strategies, F
 Cohesion: 0.12
 Nodes (15): Border area, Border shape, Choose a technique, Control where the line is skipped, Custom text decorations, Draw a custom line with a pseudo-element, Fallback Strategies, Ink skipping (+7 more)
 
-### Community 310 - "8. Checklist para añadir un tipo de nodo"
-Cohesion: 0.16
-Nodes (15): nextEdge(), 10. Cómo comprobarlo, 1. Contrato y registro, 3. Motor de ejecución, 5. Herramientas del agente, 6. Qué ya es extensible, 7. Huecos y riesgos, en orden de impacto, 8. Checklist para añadir un tipo de nodo (+7 more)
+### Community 310 - "Task 4 — Select/Combobox + mobile sheet"
+Cohesion: 0.25
+Nodes (7): Adversarial checks, Automated runs (all executed in this session), Decisions and assumptions, Deliverables, Manual QA (component-level, jsdom), Risks / follow-ups, Task 4 — Select/Combobox + mobile sheet
 
 ### Community 311 - "devDependencies"
-Cohesion: 0.12
-Nodes (16): devDependencies, @testing-library/jest-dom@^6.6.3, @testing-library/react@^16.1.0, @testing-library/user-event@^14.5.2, @types/qrcode@^1.5.5, @types/react@^19.0.3, @types/react-dom@^19.0.2, typescript@^5.7.2 (+8 more)
+Cohesion: 0.05
+Nodes (29): sonner@^2.0.8, devDependencies, jsdom@^25.0.1, tailwindcss@^4.3.3, @tailwindcss/vite@^4.3.3, @testing-library/jest-dom@^6.6.3, @testing-library/react@^16.1.0, @testing-library/user-event@^14.5.2 (+21 more)
 
 ### Community 312 - "AppToaster"
-Cohesion: 0.14
-Nodes (15): AppToaster(), renderToaster(), Main-side behaviour that must survive the merge, Order, Per-file decision table (derived from the commit history, not guessed), Rehearsal result: 73 hunks, and most are additive, Row 42 merge playbook, The API question that decides everything (+7 more)
+Cohesion: 0.09
+Nodes (22): AppToaster(), renderToaster(), Main-side behaviour that must survive the merge, Order, Per-file decision table (derived from the commit history, not guessed), Rehearsal result: 73 hunks, and most are additive, Row 42 merge playbook, The API question that decides everything (+14 more)
 
-### Community 313 - "setViewportMatches"
-Cohesion: 0.15
-Nodes (15): setViewportMatches(), Checked artifact paths, Adversarial reproduction (misleading_success_output), Blockers, Checked artifact paths, Criteria matrix (todo 5 + this review's VERIFY list), desiredOutcome, Five invariants, line by line (+7 more)
+### Community 313 - ".index"
+Cohesion: 0.38
+Nodes (5): chunkMarkdown(), ChunkOptions, KnowledgeChunk, splitLongText(), summarize()
 
 ### Community 314 - "Gate review — unit 10 (platform settings model pickers)"
 Cohesion: 0.12
@@ -1880,7 +1893,7 @@ Nodes (15): Blockers, Checked artifacts, Desired outcome, Direct `remove-ai-slop
 
 ### Community 315 - "Gate review R2 - ui-pickers-responsive-polish unit 25 (chat pill vs canvas transient stack)"
 Cohesion: 0.12
-Nodes (15): 1280x800 combined (rebuilt tree), 320x568 combined (rebuilt tree) - FAIL, 390x844 combined (rebuilt tree), Acceptance commands (fresh, this session), Desired user-visible outcome, Evidence gaps (exact), Gate review R2 - ui-pickers-responsive-polish unit 25 (chat pill vs canvas transient stack), Mutation reproduction (unit-25 named test) (+7 more)
+Nodes (16): 1280x800 combined (rebuilt tree), 320x568 combined (rebuilt tree) - FAIL, 390x844 combined (rebuilt tree), Acceptance commands (fresh, this session), Checked artifact paths, Desired user-visible outcome, Evidence gaps (exact), Gate review R2 - ui-pickers-responsive-polish unit 25 (chat pill vs canvas transient stack) (+8 more)
 
 ### Community 316 - "Gate review — ui-pickers-responsive-polish, unit 47"
 Cohesion: 0.12
@@ -1892,7 +1905,7 @@ Nodes (15): 2. Phone sweep, 390x844, insets 47/24 (four states), 3. Phone sweep,
 
 ### Community 318 - "Gate review - unit 23 (ui-pickers-responsive-polish)"
 Cohesion: 0.12
-Nodes (15): Blockers, Checked artifacts, Desired outcome, Empty-result and misleading-success probes (item 5), Evidence gaps, Evidence (reproduced from this session), Findings, Gate review - unit 23 (ui-pickers-responsive-polish) (+7 more)
+Nodes (17): Correction (gate review, unit 23) - RETRACTION, Blockers, Checked artifacts, Desired outcome, Empty-result and misleading-success probes (item 5), Evidence gaps, Evidence (reproduced from this session), Findings (+9 more)
 
 ### Community 319 - "fetch"
 Cohesion: 0.16
@@ -1918,33 +1931,33 @@ Nodes (14): Accessibility considerations, Best practices and pitfalls, Different
 Cohesion: 0.13
 Nodes (14): Accordion, Custom accordion, Custom accordion, Customizing the marker, Excluding a `details` element’s contents from find-in-page, Exclusive accordions, Expand all and Collapse all, Fallback strategies (+6 more)
 
-### Community 325 - "select-modal.test.tsx"
-Cohesion: 0.15
-Nodes (13): dialog(), openDialog(), openPopup(), OPTIONS, PickerDialog(), Adversarial — misleading_success_output, Adversarial — stale_state, Cleanup (+5 more)
+### Community 325 - "ProjectFlowPage"
+Cohesion: 0.17
+Nodes (15): ProjectFlowPage(), closeInspector(), confirmDeleteNodes(), connect(), duplicateNode(), enableDecisionCode(), handleStartConnect(), openInspector() (+7 more)
 
 ### Community 326 - "Gate review r2 - ui-pickers-responsive-polish unit 13 (cache-contract fix re-verification)"
 Cohesion: 0.13
 Nodes (14): Checked artifacts, desiredOutcome, Direct skill pass (remove-ai-slops + programming), Exact evidence gaps, Falsifiability repro (independent), Gate review r2 - ui-pickers-responsive-polish unit 13 (cache-contract fix re-verification), Non-blocking notes, originalIntent (+6 more)
 
 ### Community 327 - "Gate review - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker)"
-Cohesion: 0.13
-Nodes (14): B1 - the unit's green-suite criterion is not reproducible, B2 - the declared row-2 deviation clips the overflow menu at 320 px, blockers, Checked artifact paths, Confidence, desiredOutcome, Evidence gaps (exact), Gate review - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker) (+6 more)
+Cohesion: 0.14
+Nodes (13): B1 - the unit's green-suite criterion is not reproducible, B2 - the declared row-2 deviation clips the overflow menu at 320 px, blockers, Checked artifact paths, Confidence, desiredOutcome, Evidence gaps (exact), Gate review - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker) (+5 more)
 
 ### Community 328 - "Gate review - ui-pickers-responsive-polish unit 58 (close the layout-guard holes)"
 Cohesion: 0.13
 Nodes (14): Checked artifacts, desiredOutcome, Direct code read - is the guard correct?, Evidence gaps (exact), Gate review - ui-pickers-responsive-polish unit 58 (close the layout-guard holes), Green run and typecheck (reproduced), Mutations (each fails by NAME; each restored byte-identically), No assertion removed or loosened (+6 more)
 
 ### Community 329 - "User outcome review"
-Cohesion: 0.13
-Nodes (14): Accessibility of the warning, Audit spot-check: five keep-and-justify sites, judged directly, Checked artifact paths, Desired user-visible outcome, Evidence gaps and notes (not blockers), Gate review - ui-pickers-responsive-polish unit 64 (honest connect tone + status-channel audit), Mutation (independent reproduction), Original intent (+6 more)
+Cohesion: 0.14
+Nodes (13): Accessibility of the warning, Checked artifact paths, Desired user-visible outcome, Evidence gaps and notes (not blockers), Gate review - ui-pickers-responsive-polish unit 64 (honest connect tone + status-channel audit), Mutation (independent reproduction), Original intent, remove-ai-slops / programming pass (+5 more)
 
 ### Community 330 - "User outcome review"
 Cohesion: 0.13
 Nodes (14): Browser reproduction (no CSS injection), Checked artifact paths, Desired user-visible outcome, Desktop 1280x800, Diff shape and commit integrity, Evidence gaps, Final verdict, Gate review - ui-pickers-responsive-polish unit 66 (viewport-fit=cover) (+6 more)
 
-### Community 331 - "Gate review - plan row 67, route the remaining request failures to error toasts"
-Cohesion: 0.13
-Nodes (14): Checked artifact paths, Desired outcome, Exact evidence gaps, Gate review - plan row 67, route the remaining request failures to error toasts, Gates, GlobalRunsPage residual, Guard judgment (`INLINE_REQUEST_FAILURE`), Live QA (destinations, the row's requested panel) (+6 more)
+### Community 331 - "auth.ts"
+Cohesion: 0.22
+Nodes (5): UserRepository, UserRecord, assertPasswordPolicy(), MIN_PASSWORD_LENGTH, PasswordPolicyError
 
 ### Community 332 - "ui-pickers-responsive-polish - Work Plan (v2, base origin/main 673a6eb)"
 Cohesion: 0.13
@@ -1987,8 +2000,8 @@ Cohesion: 0.14
 Nodes (13): 1. The named fix is right and the Tailwind form is valid, 2. Pill geometry (reproduced, not trusted), 3. Enumeration and classification (the failure), 4. Mutation, 5. Suite, conformance, typecheck, Bottom line, Desired user-visible outcome, Diff shape (+5 more)
 
 ### Community 342 - "Gate review - ui-pickers-responsive-polish units 8 and 9 (shared Select/Listbox/MultiSelect files)"
-Cohesion: 0.14
-Nodes (13): Approval, Automated reproduction (frozen snapshot), Checked artifact paths, Criteria matrix - unit 8 (todo 8), desiredOutcome, Exact evidence gaps / unproven claims, Gate review - ui-pickers-responsive-polish units 8 and 9 (shared Select/Listbox/MultiSelect files), Misleading-success and stale-state probes (+5 more)
+Cohesion: 0.15
+Nodes (12): Approval, Automated reproduction (frozen snapshot), Checked artifact paths, Criteria matrix - unit 8 (todo 8), desiredOutcome, Exact evidence gaps / unproven claims, Gate review - ui-pickers-responsive-polish units 8 and 9 (shared Select/Listbox/MultiSelect files), Misleading-success and stale-state probes (+4 more)
 
 ### Community 343 - "frontend-redesign-and-identity - Work Plan"
 Cohesion: 0.14
@@ -2071,16 +2084,16 @@ Cohesion: 0.15
 Nodes (4): consoleErrors, evidence, Probe, @playwright/test
 
 ### Community 363 - "F4 — Ideal-state fidelity (current run)"
-Cohesion: 0.15
-Nodes (12): Concurrent working-tree state (disclosure), F4 — Ideal-state fidelity (current run), IS-1 — Every enumerable value is chosen from a picker — PARTIAL, IS-3 — Every screen uses its width and height — MET, IS-4 — At 320-430 px nothing is unreachable — MET, IS-5 — Outcomes announce as toasts, state stays a badge — MET, IS-6 — Docs describe the shipped product; allowlist reaches empty — MET, IS-7 — CI green with the added coverage — MET (+4 more)
+Cohesion: 0.17
+Nodes (11): F4 — Ideal-state fidelity (current run), IS-1 — Every enumerable value is chosen from a picker — PARTIAL, IS-3 — Every screen uses its width and height — MET, IS-4 — At 320-430 px nothing is unreachable — MET, IS-5 — Outcomes announce as toasts, state stays a badge — MET, IS-6 — Docs describe the shipped product; allowlist reaches empty — MET, IS-7 — CI green with the added coverage — MET, Method (+3 more)
 
 ### Community 364 - "Gate review - ui-pickers-responsive-polish unit 19 (runs filters use `Select`)"
-Cohesion: 0.15
-Nodes (12): Adversarial probes, Checked artifact paths, Code review report coverage, desiredOutcome, Direct overfit/slop pass (remove-ai-slops + programming criteria), Evidence gaps / unproven (explicit), Final verdict, Gate review - ui-pickers-responsive-polish unit 19 (runs filters use `Select`) (+4 more)
+Cohesion: 0.11
+Nodes (20): clearFilters(), closeDetail(), goToPage(), setFilter(), updateParams(), lastCall(), Adversarial probes, Checked artifact paths (+12 more)
 
 ### Community 365 - "Gate review (re-verify) - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker)"
-Cohesion: 0.15
-Nodes (12): B1 - resolved (`canvas-ui.test.tsx` is green; ProjectTopBar specs pass), B2 - resolved (320 px menu is fully inside), blockers, Checked artifact paths, Confidence, Earlier notes: status (nothing got worse), Exact evidence gaps, Gate review (re-verify) - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker) (+4 more)
+Cohesion: 0.17
+Nodes (11): B1 - resolved (`canvas-ui.test.tsx` is green; ProjectTopBar specs pass), B2 - resolved (320 px menu is fully inside), blockers, Checked artifact paths, Confidence, Earlier notes: status (nothing got worse), Exact evidence gaps, Gate review (re-verify) - ui-pickers-responsive-polish unit 20 (project top bar narrow mode + shared model picker) (+3 more)
 
 ### Community 366 - "Gate review (re-verification) - ui-pickers-responsive-polish unit 21"
 Cohesion: 0.15
@@ -2146,13 +2159,13 @@ Nodes (11): Best Practices, Fallback strategies, Implementation Guide, Implement
 Cohesion: 0.17
 Nodes (11): 1. Recommended Emscripten Compilation Flags, 2. JavaScript-WebAssembly Boundary Efficiency, 3. Avoid Blocking the Main Thread, 4. Test Runtime Execution and Memory Limits, 5. Avoid Dynamic Linking if Possible, 6. Porting Existing C/C++ Libraries and Build Integration, Autoconf / Make Projects, CMake Projects (+3 more)
 
-### Community 382 - "popover.tsx"
-Cohesion: 0.24
-Nodes (10): measure(), Measurement, placementStyle(), Popover(), PopoverProps, SCROLL_OPTIONS, DEFAULT_VIEWPORT, getPanel() (+2 more)
+### Community 382 - "task-14 - node inspector pickers (ui-pickers-responsive-polish)"
+Cohesion: 0.22
+Nodes (8): Adversarial checks, Manual QA notes, Payload parity (editing a node still writes the same config keys), Remaining work (outside this lane, not edited), Risks, Runs, task-14 - node inspector pickers (ui-pickers-responsive-polish), What changed
 
 ### Community 383 - "ui-pickers-responsive-polish - Work Plan"
-Cohesion: 0.17
-Nodes (11): Affected user and ideal state, Commit strategy, Constraints and safety (swept axes), Final verification wave, Must have, Must NOT have (guardrails, anti-slop, scope boundaries), Scope, Success criteria (+3 more)
+Cohesion: 0.13
+Nodes (14): Affected user and ideal state, Commit strategy, Constraints and safety (swept axes), Dependency matrix, Execution strategy, Final verification wave, Must have, Must NOT have (guardrails, anti-slop, scope boundaries) (+6 more)
 
 ### Community 384 - "Task 31 — E2E de teléfonos, teclado y pickers"
 Cohesion: 0.17
@@ -2183,12 +2196,12 @@ Cohesion: 0.17
 Nodes (11): canvas-ui.test.tsx :403 / :532 - reported, not this file, Checked artifacts, desiredOutcome, Deviation review - `project-canvas.test.tsx`, Direct skill pass (remove-ai-slops + programming), Exact evidence gaps, Gate review - ui-pickers-responsive-polish unit 14, post-fix re-verification, originalIntent (+3 more)
 
 ### Community 391 - "Gate review - ui-pickers-responsive-polish unit 37 (safe-area sheets, single-scroll modals, drawer-aware refit)"
-Cohesion: 0.17
-Nodes (11): BLOCKER-1 - drawer-close refit overrides the phone 0.8 placement, Checked artifact paths, Desired user-visible outcome, Exact evidence gaps, Findings detail, Gate review - ui-pickers-responsive-polish unit 37 (safe-area sheets, single-scroll modals, drawer-aware refit), NOTE-1 - safe-area declaration is correct but was inert, NOTE-2 - 320px inspector header cluster overflows, pre-existing (+3 more)
+Cohesion: 0.15
+Nodes (12): BLOCKER-1 - drawer-close refit overrides the phone 0.8 placement, Checked artifact paths, Desired user-visible outcome, Exact evidence gaps, Findings detail, Gate review - ui-pickers-responsive-polish unit 37 (safe-area sheets, single-scroll modals, drawer-aware refit), NOTE-1 - safe-area declaration is correct but was inert, NOTE-2 - 320px inspector header cluster overflows, pre-existing (+4 more)
 
 ### Community 392 - "Gate review (round 2) - plan row 67, request failures to error toasts"
-Cohesion: 0.17
-Nodes (11): Blockers, Checked artifact paths, Desired outcome, Evidence gaps, Gate review (round 2) - plan row 67, request failures to error toasts, Notes (not criterion failures), Original intent, Output JSON (+3 more)
+Cohesion: 0.11
+Nodes (18): cancelDelete(), 1. Live repro (round-1 gap closed), 2. The rewritten / added dialog-failure tests, 3. Vault alert, 5. Mutation, 6. Copy and conversion count, 7. Gates, Blockers (+10 more)
 
 ### Community 393 - "Accessibility Coding Guidelines"
 Cohesion: 0.18
@@ -2251,8 +2264,8 @@ Cohesion: 0.18
 Nodes (10): Alternative flow: Modernize an existing codebase, Guidelines, Interpreting Browser Support & Fallbacks, Modern Web Guidance, Primary Workflow, Step 1. Search Use Cases, Step 2. Retrieve Best Practices, Step 3. Verify Guidance Compliance (+2 more)
 
 ### Community 408 - "Draft: frontend-redesign-and-identity"
-Cohesion: 0.18
-Nodes (10): Affected user and ideal state, Approval gate, Components (topology ledger), Decisions (with rationale), Draft: frontend-redesign-and-identity, Open assumptions (announced defaults), Open questions, Review ledger (+2 more)
+Cohesion: 0.17
+Nodes (11): Affected user and ideal state, Approval gate, Components (topology ledger), Decisions (with rationale), Draft: frontend-redesign-and-identity, Findings (cited - path:lines), Open assumptions (announced defaults), Open questions (+3 more)
 
 ### Community 409 - "Task 13 - agent editor picks model, mode and notebooks"
 Cohesion: 0.18
@@ -2263,24 +2276,24 @@ Cohesion: 0.18
 Nodes (10): 1280x800 / 1440x900, 320x568, 390x844, Commands, Longer copy (adversarial), Mechanism, Mutations, Overlay boxes and intersection pairs (final build) (+2 more)
 
 ### Community 411 - "Task 67 - Route the remaining request failures to error toasts"
-Cohesion: 0.18
-Nodes (10): 1b. ConfirmDialog failure sweep, 2. What was NOT converted, and why, 3. Scanner / classification block, 5. Commands, 6. Manual QA, 6a. Original toast QA (destinations create), 6b. Rejected delete from a confirm dialog (gate blocker), 7. Cleanup (+2 more)
+Cohesion: 0.08
+Nodes (22): addNode(), 2. What was NOT converted, and why, 3. Scanner / classification block, 4. Tests added / updated, 5. Commands, 6. Manual QA, 6a. Original toast QA (destinations create), 6b. Rejected delete from a confirm dialog (gate blocker) (+14 more)
 
 ### Community 412 - "Task 70 - keep the project chat drawer out of both safe-area bands"
 Cohesion: 0.18
 Nodes (10): Browser sweep - after the fix, Browser sweep - before the fix, Change, Cleanup, Commands and exit codes, Desktop - 1280x800 with zero insets, Risks / notes, Task 70 - keep the project chat drawer out of both safe-area bands (+2 more)
 
 ### Community 413 - "Task 9 — MultiSelect (ui-pickers-responsive-polish)"
-Cohesion: 0.18
-Nodes (10): 1. `bun run --cwd apps/web test test/multi-select.test.tsx`, 2. `bun run --cwd apps/web typecheck`, 3. `bun run --cwd apps/web test test/select-listbox.test.tsx`, Adversarial cases, Behaviour shipped, Command runs, DOM assertions pinned in `test/multi-select.test.tsx`, Notes and limits (+2 more)
+Cohesion: 0.17
+Nodes (11): 1. `bun run --cwd apps/web test test/multi-select.test.tsx`, 2. `bun run --cwd apps/web typecheck`, 3. `bun run --cwd apps/web test test/select-listbox.test.tsx`, Adversarial cases, Behaviour shipped, Command runs, DOM assertions pinned in `test/multi-select.test.tsx`, Notes and limits (+3 more)
 
 ### Community 414 - "Gate review R2 — unit 29 (design contract, corrected)"
 Cohesion: 0.18
 Nodes (10): blocker-by-blocker, claims_checked (round 2), desiredOutcome, Gate review R2 — unit 29 (design contract, corrected), machine verdict, originalIntent, Plan rows, recommendation (+2 more)
 
 ### Community 415 - "Gate review - ui-pickers-responsive-polish unit 17 (destination kind picks + row tightening)"
-Cohesion: 0.18
-Nodes (10): Checked artifact paths, Code-review report coverage, Criterion mapping, Evidence gaps, Gate review - ui-pickers-responsive-polish unit 17 (destination kind picks + row tightening), Layout judgement (VERIFY 3), misleading_success_output / stale_state probes (VERIFY 5), originalIntent (+2 more)
+Cohesion: 0.08
+Nodes (23): Emitted values, before / after, Native select count, Tests added / converted in `test/project-configuration.test.tsx`, Todo 17 — Destination kind picks and tightened rows (ui-pickers-responsive-polish), Verification runs (verbatim), What changed, Code-review report coverage, Criterion mapping (+15 more)
 
 ### Community 416 - "Gate review - ui-pickers-responsive-polish unit 22 (platform settings sections use the page width)"
 Cohesion: 0.18
@@ -2370,9 +2383,9 @@ Nodes (9): 2D Canvas, Best Practices, Example code, Expose canvas content to bro
 Cohesion: 0.20
 Nodes (9): 1. **Identify text elements**:, 2. **Apply the chosen wrapping**:, Choosing the Right Wrapping Method, Critical Constraints and Performance, Fallback strategies, Implementation, Improve Text Layout and Legibility, text-wrap: balance (+1 more)
 
-### Community 438 - "web/package.json"
-Cohesion: 0.20
-Nodes (9): remark-gfm@^4.0.0, jsdom@^25.0.1, tailwindcss@^4.3.3, name, type, version, jsdom, remark-gfm (+1 more)
+### Community 438 - "Gate review - ui-pickers-responsive-polish unit 9 (MultiSelect)"
+Cohesion: 0.15
+Nodes (12): Approval, Automated reproduction, Blockers, Checked artifact paths, Declared ARIA limitation (task check 5), Exact evidence gaps / unproven claims, Gate review - ui-pickers-responsive-polish unit 9 (MultiSelect), Misleading-success and stale-state probes (+4 more)
 
 ### Community 439 - "Task 47 — primary agent picker"
 Cohesion: 0.20
@@ -2391,8 +2404,8 @@ Cohesion: 0.20
 Nodes (9): Change, Commands, Long text, Manual QA (real browser), No horizontal overflow, No wasted horizontal space (measured), Screenshots, Sticky shell at 320 (+1 more)
 
 ### Community 443 - "Todo 23 — Remaining native select in ProjectResourcesPanel (ui-pickers-responsive-polish)"
-Cohesion: 0.20
-Nodes (9): Adversarial classes, Correction (gate review, unit 23) - RETRACTION, Emitted values, before / after, Native select count, Notes, Tests added / converted in `test/project-resources.test.tsx`, Todo 23 — Remaining native select in ProjectResourcesPanel (ui-pickers-responsive-polish), Verification runs (verbatim) (+1 more)
+Cohesion: 0.22
+Nodes (8): Adversarial classes, Emitted values, before / after, Native select count, Notes, Tests added / converted in `test/project-resources.test.tsx`, Todo 23 — Remaining native select in ProjectResourcesPanel (ui-pickers-responsive-polish), Verification runs (verbatim), What changed
 
 ### Community 444 - "Task 28 - announce action outcomes with toasts"
 Cohesion: 0.20
@@ -2411,8 +2424,8 @@ Cohesion: 0.20
 Nodes (9): Checked artifacts, Cross-task safety check (verify item 3), desiredOutcome, Evidence gaps / notes (none blocks approval), Gate review - ui-pickers-responsive-polish unit 28 (toast adoption), Gates re-run (verify item 4), originalIntent, Slop / programming-criteria pass (direct, no artifact substitute) (+1 more)
 
 ### Community 448 - "Gate review - unit 55 (validate the model reference from the mobile sheet too)"
-Cohesion: 0.20
-Nodes (9): desiredOutcome, Evidence gaps, Gate review - unit 55 (validate the model reference from the mobile sheet too), Mutations (all restored byte-identically), Notes (not blockers; not tied to a stated criterion), originalIntent, Recommendation, Skill-perspective pass (remove-ai-slops / programming) (+1 more)
+Cohesion: 0.18
+Nodes (10): Acceptance criteria - independent reproduction, desiredOutcome, Evidence gaps, Gate review - unit 55 (validate the model reference from the mobile sheet too), Mutations (all restored byte-identically), Notes (not blockers; not tied to a stated criterion), originalIntent, Recommendation (+2 more)
 
 ### Community 449 - "scripts"
 Cohesion: 0.20
@@ -2515,16 +2528,16 @@ Cohesion: 0.22
 Nodes (8): Capabilities, Impact, Modified Capabilities, New Capabilities, Out of scope, Proposal, What Changes, Why
 
 ### Community 474 - "Tasks"
-Cohesion: 0.22
-Nodes (8): 1. Shared Contracts & Persistence for Workflow Snapshots, 3. Structured Agent Node Output (`outputSchema`), 4. Cron (`schedule`) & Webhook Triggers, 5. Agent Tool Permissions Enforcement (`platform_*`), 6. Reference Vertical Project Template (`triaje-operativo`) & Web UI Modals, 7. End-to-End Verification, Documentation & GitHub Actions CI, Tasks, Workflow follow-up
+Cohesion: 0.18
+Nodes (9): CreateProjectUseCase, 1. Shared Contracts & Persistence for Workflow Snapshots, 3. Structured Agent Node Output (`outputSchema`), 4. Cron (`schedule`) & Webhook Triggers, 5. Agent Tool Permissions Enforcement (`platform_*`), 6. Reference Vertical Project Template (`triaje-operativo`) & Web UI Modals, 7. End-to-End Verification, Documentation & GitHub Actions CI, Tasks (+1 more)
 
-### Community 475 - "Tasks"
-Cohesion: 0.22
-Nodes (8): 1. Workspace shell and navigation, 2. Type-specific node shapes, 3. Overlay node palette, 4. Node inspector modal, 6. Click-based connection flow, 7. Integration and final verification, Tasks, Workflow follow-up
+### Community 475 - "scripts"
+Cohesion: 0.33
+Nodes (6): scripts, dev, migrate:legacy, start, test, typecheck
 
-### Community 476 - "tools.test.ts"
-Cohesion: 0.31
-Nodes (7): 5. Read-only global tool inventory, setup(), createPlatformTools(), objectSchema(), graph, tool(), PlatformToolNameSchema
+### Community 476 - "Tasks"
+Cohesion: 0.15
+Nodes (12): 10. Contexto de sesión y permisos de tools P1, 11. Timers durables y schedules únicos P1, 12. Foreach y subworkflows P1, 13. Cola, rate limit y alertas por proyecto P1, 14. Observabilidad y verificación P1, 4. Timeout, reintentos y política de error uniforme, 6. Aprobaciones operables P0, 7. Integración P0 y aceptación (+4 more)
 
 ### Community 477 - "Animate to Intrinsic Sizes"
 Cohesion: 0.25
@@ -2602,9 +2615,9 @@ Nodes (7): 1. Identify the aspect ratio of your preferred font, 2. Apply font-si
 Cohesion: 0.25
 Nodes (7): Alpha vs Luminance Masking Modes, Fallback strategies, Implementation, Method 1: Using a repeating raster image (Recommended for realistic textures), Method 2: Using CSS Gradients for geometric patterns, Overview, Visually Texture Content
 
-### Community 496 - "Verification detail"
-Cohesion: 0.25
-Nodes (8): cancelDelete(), 1. Live repro (round-1 gap closed), 2. The rewritten / added dialog-failure tests, 3. Vault alert, 5. Mutation, 6. Copy and conversion count, 7. Gates, Verification detail
+### Community 496 - "Todo 50 — Delete ProjectResourcesPanel, move its specs onto the shipped page (ui-pickers-responsive-polish)"
+Cohesion: 0.33
+Nodes (5): Manual QA (unit/behaviour surface), pages.test.tsx spec list — before / after, Proof, Todo 50 — Delete ProjectResourcesPanel, move its specs onto the shipped page (ui-pickers-responsive-polish), Verification runs (verbatim)
 
 ### Community 498 - "Todo 10 — Platform settings model pickers use the shared Select (ui-pickers-responsive-polish)"
 Cohesion: 0.25
@@ -2766,17 +2779,25 @@ Nodes (6): Fading both top and bottom edges, Fading the bottom edge of a contain
 Cohesion: 0.29
 Nodes (6): Anti-Patterns & Warnings (DO NOT DO THIS), Best Practices, Implementation Status, Quick Overview, WebMCP, When to Discourage WebMCP
 
+### Community 538 - "Task 57 — e2e drives the shared Select instead of a native drop-down"
+Cohesion: 0.33
+Nodes (5): Cleanup / risks, Conversions (`e2e/redesign.spec.ts`), e2e run, Sweep of the whole `e2e/` directory, Task 57 — e2e drives the shared Select instead of a native drop-down
+
+### Community 539 - "Task 59 - export the sheet breakpoint instead of duplicating it"
+Cohesion: 0.33
+Nodes (5): Mutation proof - shared constant changed to 700, sha256 before / after, Single-definition proof, Task 59 - export the sheet breakpoint instead of duplicating it, Verification
+
 ### Community 540 - "src/infrastructure — all real I/O"
 Cohesion: 0.29
 Nodes (6): ANTI-PATTERNS (THIS LAYER), CONVENTIONS, in/ — DRIVING ADAPTERS (score 7, covered here), NAMING, src/infrastructure — all real I/O, STRUCTURE
 
-### Community 541 - "vite.config.ts"
-Cohesion: 0.29
-Nodes (5): @tailwindcss/vite@^4.3.3, @vitejs/plugin-react@^4.3.4, VENDOR_CHUNKS, @tailwindcss/vite, @vitejs/plugin-react
+### Community 541 - "Proposal"
+Cohesion: 0.33
+Nodes (5): Capabilities, Modified Capabilities, New Capabilities, Proposal, Why
 
-### Community 542 - "Row 42 — merge resolution (`ui-pickers-main-base` × `origin/main` 2fa7bb4)"
-Cohesion: 0.29
-Nodes (6): Main-side commits that are not the toast migration, Main-side tests dropped, Measured verification, Row 42 — merge resolution (`ui-pickers-main-base` × `origin/main` 2fa7bb4), Transplants and unions applied, Unresolved / risks
+### Community 542 - "Unit 40 gate review - share the combobox shell between Select and MultiSelect"
+Cohesion: 0.17
+Nodes (11): Blockers, Checked artifact paths, Deliberate non-unification audit (`git show HEAD:` vs working tree), desiredOutcome, Evidence (commands and observed outputs), Exact evidence gaps, LOC judgment, NOTES (non-blocking) (+3 more)
 
 ### Community 543 - "Task 19 - runs pages: status, project and origin pickers use `Select`"
 Cohesion: 0.29
@@ -2938,6 +2959,10 @@ Nodes (5): Example: Normalizing x-height automatically, Example: Specifying a sp
 Cohesion: 0.33
 Nodes (5): CONVENTIONS, GOTCHAS, OVERVIEW, PORTS (ports/, score 9 — covered here), src/application — ports + use-case orchestration
 
+### Community 583 - "shared/src/api.ts"
+Cohesion: 0.20
+Nodes (9): ApiError, ApiErrorSchema, CreateProjectRequest, CreateProjectRequestSchema, PaginationMeta, PaginationMetaSchema, PaginationQuery, PaginationQuerySchema (+1 more)
+
 ### Community 584 - "src/application/use-cases — the engine"
 Cohesion: 0.33
 Nodes (5): EXECUTION SEMANTICS, GOTCHAS, GUARDS BAKED INTO SERVICES, src/application/use-cases — the engine, WHERE TO LOOK
@@ -3054,13 +3079,13 @@ Nodes (4): Apply `scrollbar-color` and `scrollbar-width`, Customize the color or
 Cohesion: 0.40
 Nodes (4): F2 code quality review, The criteria, one by one, Verdict, What I would flag as a reviewer, and did not fix
 
-### Community 614 - "Verification runs"
-Cohesion: 0.40
-Nodes (5): 1. Toast test, 2. Typecheck, 3. Frozen-lockfile install (lockfile consistency), 4. Full web suite (regression note), Verification runs
+### Community 614 - "Task 27 — Accessible toasts (sonner)"
+Cohesion: 0.15
+Nodes (12): 1. Toast test, 2. Typecheck, 3. Frozen-lockfile install (lockfile consistency), 4. Full web suite (regression note), Adversarial checks, Forbidden-pattern sweep, `git diff -- apps/web/package.json`, `git diff --stat -- bun.lock` (+4 more)
 
-### Community 615 - "Task 29 — Design contract amended to shipped reality"
-Cohesion: 0.40
-Nodes (4): Accepted evidence gaps, Contradictions found and fixed, Task 29 — Design contract amended to shipped reality, Verification
+### Community 615 - "Claim ledger"
+Cohesion: 0.16
+Nodes (12): measure(), Measurement, placementStyle(), Popover(), PopoverProps, SCROLL_OPTIONS, OpeningHarness(), Accepted evidence gaps (+4 more)
 
 ### Community 616 - "Row 33 — rebuild the Docker image and verify the live surface (runbook)"
 Cohesion: 0.40
@@ -3142,25 +3167,53 @@ Nodes (3): F4 ideal-state checklist (current run), How F4 must be run, What each
 Cohesion: 0.50
 Nodes (3): One failure found and fixed, and it was not in the code, Row 32 — the gate quintet, on the merged tree, What this row does NOT prove
 
+### Community 641 - "Tasks"
+Cohesion: 0.22
+Nodes (8): 1. Workspace shell and navigation, 2. Type-specific node shapes, 3. Overlay node palette, 4. Node inspector modal, 6. Click-based connection flow, 7. Integration and final verification, Tasks, Workflow follow-up
+
+### Community 654 - "Task 6 — ModelInfo.cost typing + typed cost chip (change/ui-pickers-responsive-polish)"
+Cohesion: 0.29
+Nodes (6): Adversarial — misleading_success_output (chip removal must fail), Cleanup / risks, Manual QA assertions, Run 1 — unit tests (green), Run 2 — typecheck (green), Task 6 — ModelInfo.cost typing + typed cost chip (change/ui-pickers-responsive-polish)
+
+### Community 655 - "Design"
+Cohesion: 0.29
+Nodes (6): Context, Design, Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
+
+### Community 658 - "Task 43 - inherit row: call-site copy (shipped) and first-row ordering (blocked)"
+Cohesion: 0.33
+Nodes (5): Cleanup, Mutation (falsifiable assertion) - call-site copy, Plan item a - empty row FIRST: blocked by the assigned file scope, Runs (this session, final tree), Task 43 - inherit row: call-site copy (shipped) and first-row ordering (blocked)
+
+### Community 659 - "Adversarial probes"
+Cohesion: 0.33
+Nodes (6): Adversarial probes, dirty/shared worktree - RECORDED, empty_result - PASS, malformed_input - PASS, misleading_success_output - PASS, stale_state - PASS (with a test-strength note)
+
+### Community 660 - "P0 — single source for workflow graph invariants"
+Cohesion: 0.33
+Nodes (5): Divergences fixed (doc section 2), Evidence (this session), Notes, P0 — single source for workflow graph invariants, Tests added
+
+### Community 661 - "apps/web/src/components — UI kit + workflow canvas"
+Cohesion: 0.40
+Nodes (4): ANTI-PATTERNS (enforced in `canvas/graph-edits.ts`), apps/web/src/components — UI kit + workflow canvas, CONVENTIONS, OVERVIEW
+
 ## Knowledge Gaps
 - **6 isolated node(s):** `PLATFORM_SERVICE_TOKEN`, `PLATFORM_GLOBAL_TOKEN`, `PLATFORM_API_URL`, `OPENCODE_DB`, `XDG_STATE_HOME` (+1 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6081 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6085 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `fetch()` connect `fetch` to `Client-Side Logic`, `Measure interaction and soft-navigation paint timing`, `2. Asynchronous Coordination, Cancellation, and Error Chaining`, `Passkey Registration`, `createApplication`, `SMS OTP form verification`, `Reliably measure full-session analytics and telemetry`, `Deprioritize background fetches`, `ref_bun_test`, `Secure external subresources with Subresource Integrity, CORS, and Referrer Policy`, `Agentic JavaScript Tools`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `WorkflowGraph` connect `execute-workflow.ts` to `agents.test.ts`, `renderWithProviders`, `workflow.ts`, `SqliteStore`, `canvas-ui.test.tsx`, `ui.ts`, `WorkflowCanvasProps`, `shared/src/index.ts`, `ProjectFlowPage.tsx`, `ProjectWorkspace`, `workflow-transfer.ts`, `cron.ts`, `Decisions`, `validation.ts`, `web/src/api.ts`, `graph-edits.ts`, `workflow-graph.ts`, `app.ts`, `app.http.test.ts`, `shared/src/index.ts`, `speech-local.test.ts`, `WorkflowCanvas.tsx`, `AgentEditorModal.tsx`, `ref_bun_test`, `shared/src/index.ts`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Are the 90 inferred relationships involving `createApplication()` (e.g. with `.start()` and `.stop()`) actually correct?**
   _`createApplication()` has 90 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PLATFORM_SERVICE_TOKEN`, `PLATFORM_GLOBAL_TOKEN`, `PLATFORM_API_URL` to the rest of the system?**
   _6 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `friendlyError` be split into smaller, more focused modules?**
-  _Cohesion score 0.06138841078600115 - nodes in this community are weakly interconnected._
-- **Why does `WorkflowGraph` connect `app.ts` to `WorkflowVersionRecord`, `renderWithProviders`, `sqlite-store.ts`, `WorkflowLibraryPanel.tsx`, `workflow.ts`, `SqliteStore`, `ChatPanel.tsx`, `canvas-ui.test.tsx`, `web/src/api.ts`, `WorkflowRunRecord`, `WorkflowCanvasProps`, `execute-workflow.test.ts`, `ProjectWorkspace`, `project-canvas.test.tsx`, `workflow-transfer.ts`, `cron.ts`, `Decisions`, `validation.ts`, `NodeInspectorModal.tsx`, `graph-edits.ts`, `ui.ts`, `workflow-graph.ts`, `shared/src/index.ts`, `WorkflowCanvas.tsx`, `ref_bun_test`, `store.ts`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Should `InMemoryMetrics` be split into smaller, more focused modules?**
+  _Cohesion score 0.07505285412262157 - nodes in this community are weakly interconnected._
+- **Why does `fetch()` connect `fetch` to `Client-Side Logic`, `Measure interaction and soft-navigation paint timing`, `2. Asynchronous Coordination, Cancellation, and Error Chaining`, `Passkey Registration`, `app.ts`, `app.http.test.ts`, `SMS OTP form verification`, `Reliably measure full-session analytics and telemetry`, `Deprioritize background fetches`, `Secure external subresources with Subresource Integrity, CORS, and Referrer Policy`, `Agentic JavaScript Tools`, `speech-local.test.ts`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Are the 18 inferred relationships involving `friendlyError()` (e.g. with `Todos` and `Concurrent working-tree state (disclosure)`) actually correct?**
   _`friendlyError()` has 18 INFERRED edges - model-reasoned connections that need verification._
-- **Should `ADDED Requirements` be split into smaller, more focused modules?**
-  _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
+- **Should `friendlyError` be split into smaller, more focused modules?**
+  _Cohesion score 0.07792207792207792 - nodes in this community are weakly interconnected._

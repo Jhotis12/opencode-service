@@ -19,9 +19,11 @@ not a fallback.
   `agentic-mark-light.svg` (light surfaces), `agentic-mark-mono.svg`
   (`currentColor`) and `apps/web/public/favicon.svg`.
 - **Component:** `apps/web/src/components/Brand.tsx` (`BrandMark`,
-  `BrandLockup`). Do not inline a new copy of the mark.
+  `BrandLockup`). Do not inline a new copy of the mark. The wordmark uses the
+  system/SF stack; the descriptor uses secondary text. The mark uses Apple blue
+  (`#007AFF` / `#0066CC`) and white on the app icon.
 - **Sizes:** mark 16–18 px in compact surfaces, 24 px in the mobile header,
-  28–32 px in the navigation rail, 40 px on the login page.
+  28–32 px in the navigation rail, 46 px in the auth app icon tile.
 - **Clear space:** at least 0.5× the mark height on every side.
 - **Minimum size:** 16 px for the mark; the caret may be removed only in the
   compact favicon variant if it becomes noisy.
@@ -31,57 +33,83 @@ not a fallback.
 
 ## 2. Color tokens
 
-Tokens live in `apps/web/src/index.css` under `@theme`.
+Tokens live in `apps/web/src/index.css` under `@theme`, with a dark override
+under `@media (prefers-color-scheme: dark)`. Light values are listed first;
+dark mode follows the iOS system dark palette automatically.
 
-| Role | Token | Value | Use |
-| --- | --- | --- | --- |
-| App background | `ink` | `#070B14` | body |
-| Panel | `panel` | `#0D1424` | cards, modals |
-| Raised/selected | `panel-2` | `#111A2E` | tabs, selected rows |
-| Input/code well | `well` | `#0A1120` | inputs, code, nested panels |
-| Code darkest | `code` | `#050A13` | `<pre>` |
-| Border | `line` | `#1E293B` | default |
-| Strong border | `line-strong` | `#334155` | hover/selected |
-| Text primary | `slate-100` / `slate-200` | Tailwind | headings and body |
-| Text muted | `muted` | `#94A3B8` | secondary |
-| Text faint | `faint` | `#64748B` | decorative only |
-| Brand | `accent` | `#38BDF8` | primary action, current |
-| Brand strong | `accent-strong` | `#0EA5E9` | hover/pressed |
-| Agent | `violet` | `#A78BFA` | agents/AI |
-| Success | `ok` | `#22C55E` | success |
-| Warning | `warn` | `#F59E0B` | attention |
-| Danger | `danger` | `#FB7185` | error/destructive |
-| Node input | `node-input` | `#FBBF24` | trigger |
-| Node action | `node-action` | `#22D3EE` | HTTP, code, transform, delay |
-| Node logic | `node-logic` | `#2DD4BF` | validate, decision |
-| Node AI | `node-ai` | `#A78BFA` | agent |
-| Node human | `node-human` | `#F472B6` | approval |
+| Role | Token | Light value | Dark value | Use |
+| --- | --- | --- | --- | --- |
+| System background | `ink` | `#F2F2F7` | `#000000` | app wallpaper base |
+| Glass card/panel | `panel` | `#FFFFFF` | `#1C1C1E` | cards, modals, bars |
+| Raised/selected | `panel-2` | `#ECECF2` | `#2C2C2E` | selected rows, hover |
+| Filled field | `well` | `#E9E9EF` | `#2C2C2E` | inputs, segmented tracks |
+| Code surface | `code` | `#F4F4F7` | `#1C1C1E` | `<pre>` |
+| Separator | `line` | `#D1D1D6` | `#38383A` | hairlines |
+| Strong separator | `line-strong` | `#AEAEB2` | `#48484A` | borders, focus |
+| Primary text | `slate-100/200` | `#1C1C1E` / `#2C2C2E` | `#F5F5F7` / `#E5E5EA` | labels |
+| Secondary text | `muted` | `#6C6C70` | `#98989D` | labels, hints |
+| Tertiary text | `faint` | `#8E8E93` | `#8E8E93` | captions |
+| System blue | `accent` | `#0066CC` | `#0A84FF` | primary action, selection |
+| Accent strong | `accent-strong` | `#0057AD` | `#409CFF` | pressed/hover |
+| System purple | `violet` | `#AF52DE` | `#BF5AF2` | agents/AI |
+| System green | `ok` | `#1B7A35` | `#30D158` | success |
+| System orange | `warn` | `#965000` | `#FF9F0A` | warning |
+| System red | `danger` | `#C70013` | `#FF453A` | destructive/error |
+| Node input | `node-input` | `#A05A00` | `#FFD60A` | trigger |
+| Node action | `node-action` | `#0071A8` | `#64D2FF` | HTTP, code, transform |
+| Node logic | `node-logic` | `#0B7A5A` | `#66D4CF` | validate, decision |
+| Node AI | `node-ai` | `#7D3AC1` | `#BF5AF2` | agent |
+| Node human | `node-human` | `#C2185B` | `#FF6482` | approval |
 
 Rules:
 
 - Status colors are only for status. Node-category colors are only for node
   accents. They never swap roles.
-- Running uses the informational accent, not warning.
+- Running uses the informational blue accent, not warning.
 - A status must have text or an icon in addition to color.
 - Components must not introduce page-local surface hex values. Use the tokens
   above.
+- The slate scale is intentionally inverted in light mode so existing
+  `text-slate-*` utilities stay legible on glass surfaces; dark mode restores
+  the familiar light-on-dark values.
+
+### Liquid Glass materials
+
+The iOS direction uses three shared glass utilities in `index.css`:
+
+- `.glass-card` — translucent rounded cards and auth panels: blur 24 px,
+  saturate 180%, subtle border and inner highlight.
+- `.glass-bar` — navigation rail, mobile header and project top bar: blur 30 px,
+  saturate 180%, translucent panel surface.
+- `.glass-panel` / `.menu-surface` — modals, sheets, popovers and overflow
+  menus: blur 34 px, saturate 190%, deeper shadow.
+
+The body uses an iOS-like wallpaper of soft blue, purple and green radial
+washes instead of a flat fill. Glass is reserved for structural surfaces; do
+not apply `backdrop-filter` to every row or control. An
+`@supports not (backdrop-filter: blur(1px))` fallback raises panel opacity to
+96% so unsupported browsers stay readable. Dark mode adjusts glass shadows and
+inner highlights alongside the token overrides.
 
 ## 3. Typography
 
-Bundled font: `Inter Variable` from `@fontsource-variable/inter`, with a system
-fallback. Code uses `--font-mono`.
+Font stack: the native Apple system face first (`-apple-system`,
+`BlinkMacSystemFont`, `SF Pro Display/Text`), bundled `Inter Variable`
+(`@fontsource-variable/inter`) for non-Apple platforms, and `JetBrains Mono
+Variable` as the code/mono fallback after `SF Mono`.
 
-| Role | Size / line | Use |
-| --- | --- | --- |
-| Micro | 11 / 14 | badges, metadata, node category and subtitle |
-| Label | 12 / 16 | form labels, tabs, captions |
-| Body | 14 / 20 | body, controls, forms |
-| Section | 16 / 24 | card and panel titles |
-| Page | 24 / 32 | page titles |
-| Display | 30 / 36 | login and large empty states |
+| Role | Size / line | Family | Use |
+| --- | --- | --- | --- |
+| Large title | 32 / 36 | SF / Inter bold | page titles (`-0.03em`) |
+| Title 3 | 17 / 24 | SF / Inter semibold | cards, modal/sheet titles |
+| Body | 14–15 / 20–22 | SF / Inter | body, controls, forms |
+| Label | 13 / 18 | SF / Inter medium | form labels, tabs, buttons |
+| Caption | 11–12 / 14–16 | SF / Inter | badges, metadata, hints |
+| Mono | 12 / 18 | SF Mono / JetBrains | code, IDs, node paths |
 
-- No text below 11 px. The only micro-label is 11 px uppercase with tracking.
-- Node title: 14 px; node category and subtitle: 11 px.
+- No text below 11 px.
+- Buttons, labels and tabs use the system face with medium/semibold weight,
+  not monospace; monospace is reserved for code and machine identifiers.
 - Use `tabular-nums` for metrics, durations and counters.
 - Long IDs, model names, slugs and agent paths truncate with a `title` or wrap
   inside a bounded code area. They never change card height.
@@ -91,11 +119,15 @@ fallback. Code uses `--font-mono`.
 - Base unit: 4 px. Use 4, 8, 12, 16, 20, 24, 32.
 - Page padding: 20 px compact, 32 px desktop.
 - Card padding: 20 px. Card gap: 12–16 px.
-- Controls: 40 px height, 8 px radius.
-- Cards: 12 px radius.
-- Modals: 16 px radius.
-- Pills and badges: full radius.
-- Icon-only controls: at least 28 px, preferably 32 px on desktop.
+- Controls: 40 px height, 12 px radius; buttons are capsules (`rounded-full`).
+- Cards: 24 px radius (`.glass-card`).
+- Modals: 28 px radius on desktop and bottom sheets; mobile sheets show a
+  grabber pill at the top.
+- Badges and chips: full capsule radius with soft tinted surfaces.
+- Icon-only controls: at least 32 px; circular glass buttons for chrome.
+- Menus, popovers and pickers: 18 px radius (`.menu-surface`) with translucent
+  blur, hairline border and deep soft shadow; active rows use `panel-2` and the
+  selected option uses system-blue text.
 
 ### Responsive rules
 
@@ -133,22 +165,40 @@ the contract — do not invent extras.
 | `ConfirmDialog` | `apps/web/src/components/ConfirmDialog.tsx` | `title`, `children`, `confirmLabel`, `cancelLabel?`, `confirmationText?`, `confirmationLabel?`, `pending?`, `onCancel`, `onConfirm` | destructive or irreversible confirmations; typed `confirmationText` guards the risky ones and `pending` disables confirm while the action runs |
 | `Field` | `apps/web/src/components/Field.tsx` | `id`, `label`, `hint?`, `error?`, `children` | every form control: wraps one control and wires `id`, `aria-describedby`, `aria-invalid` |
 | `Tabs` | `apps/web/src/components/Tabs.tsx` | `items` (`id`, `label`, `content`, `disabled?`), `value?`, `defaultValue?`, `onValueChange?`, `aria-label` | sibling sections inside one page; roving tabindex with Arrow/Home/End keys |
+| `AuthShell` | `apps/web/src/components/AuthShell.tsx` | `children` (the auth form) | the two unauthenticated routes: centered glass card with an app-icon tile and the form on all sizes |
 
 The pickers (`Select` and `MultiSelect`) are shared controls too; their
 contract is in *Select and combobox* below.
 
 ### Buttons
 
-Primary, secondary, ghost and danger variants. Every button has hover,
+Primary, secondary, ghost and danger variants, all capsule-shaped (`rounded-full`)
+in the system face at 14 px semibold. Primary is system blue with ink text;
+secondary is a translucent panel capsule with a subtle shadow; ghost is blue
+text with a tinted hover; danger uses system red. Every button has hover,
 pressed (`active:scale-[0.97]`), disabled and `focus-visible` states. Icon-only
-buttons need an accessible name and a tooltip/title.
+buttons need an accessible name and a tooltip/title. Shared class strings live
+in `apps/web/src/ui.ts`.
 
 ### Inputs
 
-Label above the control, helper or error below. Use the `well` surface, `line`
-border and the accent focus ring. Placeholder contrast must remain readable.
-Every form control goes inside `Field`, which wires `id`, `aria-describedby`,
-`aria-invalid` and the error message.
+Label above the control in 13 px medium secondary text, helper or error below.
+Controls use the filled `well` surface with 12 px radius and no visible border;
+focus shows a blue hairline plus a 4 px blue halo. Placeholder contrast must
+remain readable. Every form control goes inside `Field`, which wires `id`,
+`aria-describedby`, `aria-invalid` and the error message.
+
+- **Checkboxes and radios** keep native inputs and semantics (`appearance:
+  none` + CSS-generated check/dot) with a 20 px hit box, system-blue checked
+  state, white mark and a blue focus halo. Card-style choices use
+  `peer-checked` blue tint.
+- **File inputs** use `::file-selector-button` styled as a white iOS secondary
+  button inside a dashed filled well.
+- **Number/date inputs** hide native spin buttons (keyboard arrows still work)
+  and use tabular numerals. Native `<select>` stays forbidden; pickers remain
+  the shared `Select`/`MultiSelect` sheets/popovers.
+- **Browser UI** is themed with `color-scheme: light dark`, `accent-color`,
+  `::selection` and custom scrollbar colours.
 
 ### Select and combobox
 
@@ -213,7 +263,10 @@ fails any `.tsx` under `apps/web/src` that contains one
 
 Selected rows carry `aria-selected` (and a `✓` badge in `MultiSelect`); the
 keyboard-active row is a separate axis exposed through `aria-activedescendant`
-and `data-active`.
+and `data-active`. The listbox keeps its `bg-panel-2` active row, selected rows
+use system-blue text, group headings are small uppercase captions, and the
+panel uses the 18 px `.menu-surface` glass. `MultiSelect` chips are blue-tinted
+capsules with a circular remove control.
 
 ### Badges and status
 
@@ -257,20 +310,37 @@ Use a dot or icon plus a localized label. Raw API values belong in
 
 ### Tabs
 
-Active tab uses `panel-2` with a `line` border. The strip scrolls horizontally
-when needed, keeps the active tab fully visible and shows a fade or arrow at the
-hidden edge. No label is clipped with an ellipsis.
+Tabs are iOS-style segmented controls: a capsule track (`bg-well/80`, p-1) with
+rounded-full labels; the active segment uses the `panel` surface with a small
+shadow and `slate-100` text. The strip scrolls horizontally when needed, keeps
+the active tab fully visible and shows a fade at the hidden edge. Project top
+bar section links follow the same segmented pill treatment.
 
 ### Cards
 
 Stable header/body/footer structure, no more than three badges, and
 `truncate` + `title` for long values. Empty cards use the shared empty state.
+Cards use `.glass-card` with 24 px radius, translucent panel blur, a soft
+shadow and no decorative notch or gradient fill.
+
+### Navigation rail and auth shell
+
+The rail is a `.glass-bar` with circular chrome buttons and rounded-xl rows.
+The active destination uses a blue-tinted capsule (`bg-accent/12 text-accent`);
+inactive items are secondary text with a soft glass hover. The auth shell is a
+centered glass card with an app-icon tile, app name and descriptor above the
+form, matching an iOS sign-in sheet; on narrow screens it keeps the same
+centered stack. The login keeps the heading `Agentic Platform` and the
+`Iniciar sesión` form label.
 
 ### Modals and dialogs
 
-Use `Modal` with `sm`/`md`/`lg`/`xl`. The modal traps focus, makes the background
-inert, locks body scroll, restores focus to the trigger and closes with Escape,
-the backdrop or the close control. It scrolls only its body (`data-modal-body`):
+Use `Modal` with `sm`/`md`/`lg`/`xl`. On desktop it is a translucent glass
+card with 28 px radius; below 640 px it is an iOS-style bottom sheet with a
+centered grabber pill, rounded top corners and a blurred dark backdrop. The
+modal traps focus, makes the background inert, locks body scroll, restores
+focus to the trigger and closes with Escape, the backdrop or the close control.
+It scrolls only its body (`data-modal-body`):
 the header and the sticky footer stay fixed, and a `pre` inside the body scrolls
 horizontally rather than in its own vertical box. The one exception is the
 picker's list, whose listbox is a capped scroll region (`max-h-80` with

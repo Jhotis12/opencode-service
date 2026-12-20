@@ -217,7 +217,6 @@ export function IntegrationEditor({
         <label key={field.key} className="flex-row items-center gap-2">
           <input
             type="checkbox"
-            className="w-auto"
             checked={value === true}
             onChange={(event) => setField(field, event.target.checked)}
           />
@@ -400,7 +399,6 @@ export function IntegrationEditor({
                 <label key={event} className="flex-row items-center gap-2">
                   <input
                     type="checkbox"
-                    className="w-auto"
                     checked={selected.includes(event)}
                     onChange={(changeEvent) => {
                       const next = changeEvent.target.checked

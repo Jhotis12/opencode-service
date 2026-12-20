@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { buttonGhost, focusRing } from "../ui.ts";
+import { buttonGhost, focusRing, menuItem, menuItemDanger, menuSurface } from "../ui.ts";
 
 export type OverflowMenuItem = {
   readonly id: string;
@@ -8,12 +8,9 @@ export type OverflowMenuItem = {
   onSelect(): void;
 };
 
-const ITEM_CLASS =
-  "rounded-lg px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-panel-2 focus:bg-panel-2 " + focusRing;
-const ITEM_DANGER_CLASS =
-  "rounded-lg px-3 py-2 text-left text-sm text-danger transition hover:bg-danger/10 focus:bg-danger/10 " + focusRing;
-const PANEL_CLASS =
-  "absolute right-0 top-full z-50 mt-2 flex min-w-[210px] flex-col gap-1 rounded-xl border border-line bg-panel p-1.5 shadow-2xl";
+const ITEM_CLASS = `${menuItem} ${focusRing}`;
+const ITEM_DANGER_CLASS = `${menuItemDanger} ${focusRing}`;
+const PANEL_CLASS = `${menuSurface} absolute right-0 top-full z-50 mt-2 flex min-w-[210px] flex-col gap-1 p-1.5 shadow-2xl`;
 
 export function OverflowMenu({
   label,
@@ -97,7 +94,11 @@ export function OverflowMenu({
           focusItem(event.key === "ArrowDown" ? "first" : "last");
         }}
       >
-        ...
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="12" r="1.8" />
+          <circle cx="12" cy="12" r="1.8" />
+          <circle cx="19" cy="12" r="1.8" />
+        </svg>
       </button>
       {open && (
         <div role="menu" aria-label={label} className={PANEL_CLASS} onKeyDown={onMenuKeyDown}>

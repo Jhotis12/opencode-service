@@ -169,7 +169,7 @@ function toForm(agent?: SubagentProfile): AgentFormState {
 }
 
 const effectPill =
-  "flex cursor-pointer items-center rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-xs text-slate-300 transition hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:checked]:font-medium has-[:checked]:text-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent";
+  "flex cursor-pointer items-center rounded-xl border border-transparent bg-well px-3 py-1.5 text-ios font-medium text-muted transition-colors hover:text-slate-100 has-[:checked]:bg-accent has-[:checked]:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent";
 
 export function AgentEditorModal({
   projectSlug,

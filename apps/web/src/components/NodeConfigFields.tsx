@@ -91,7 +91,6 @@ function InputFieldsEditor({ fields, onChange }: { fields: InputField[]; onChang
           <label className="flex-row items-center gap-1 text-[11px]">
             <input
               type="checkbox"
-              className="w-auto"
               checked={field.required}
               onChange={(event) =>
                 onChange(fields.map((item, i) => (i === index ? { ...item, required: event.target.checked } : item)))
@@ -140,7 +139,6 @@ function ValidateRulesEditor({ rules, onChange }: { rules: ValidateRule[]; onCha
             <label className="flex-row items-center gap-1 text-[11px]">
               <input
                 type="checkbox"
-                className="w-auto"
                 checked={rule.required}
                 onChange={(event) =>
                   onChange(rules.map((item, i) => (i === index ? { ...item, required: event.target.checked } : item)))
@@ -425,7 +423,6 @@ export function NodeConfigFields({
                 <label key={kind} className="flex-row items-center gap-2">
                   <input
                     type="checkbox"
-                    className="w-auto"
                     checked={selected.includes(kind)}
                     onChange={(event) => {
                       const next = event.target.checked ? [...selected, kind] : selected.filter((item) => item !== kind);
@@ -578,7 +575,6 @@ export function NodeConfigFields({
         <label key={field.key} className="flex-row items-center gap-2">
           <input
             type="checkbox"
-            className="w-auto"
             checked={value === true}
             onChange={(event) => set(field, event.target.checked)}
           />

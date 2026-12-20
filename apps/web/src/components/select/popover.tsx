@@ -18,8 +18,7 @@ const FLIP_SPACE = 240;
 const MAX_HEIGHT = 360;
 const Z_INDEX = 60;
 
-const PANEL_CLASS =
-  "flex flex-col overflow-y-auto rounded-xl border border-line bg-panel p-1.5 shadow-2xl";
+const PANEL_CLASS = "menu-surface flex flex-col overflow-y-auto p-1.5";
 
 const SCROLL_OPTIONS: AddEventListenerOptions = { capture: true, passive: true };
 

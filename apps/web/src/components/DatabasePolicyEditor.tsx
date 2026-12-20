@@ -61,7 +61,7 @@ export function DatabasePolicyEditor({
         />
       </label>
       <label className="flex-row items-center gap-2 text-[11px] text-muted">
-        <input type="checkbox" className="w-auto" checked={allowDdl} onChange={(event) => setAllowDdl(event.target.checked)} />
+        <input type="checkbox" checked={allowDdl} onChange={(event) => setAllowDdl(event.target.checked)} />
         Permitir DDL
       </label>
       <button className={buttonGhost} disabled={save.isPending} onClick={() => save.mutate()}>

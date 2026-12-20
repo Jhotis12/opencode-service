@@ -7,7 +7,7 @@ import { SqliteStore } from "../src/infrastructure/out/persistence/sqlite-store.
 import { Aes256GcmVaultAdapter } from "../src/infrastructure/out/vault/aes-vault.ts";
 import { FakeAgentRuntime } from "../src/infrastructure/out/opencode/fake-runtime.ts";
 import { SafeFsWorkspaceAdapter } from "../src/infrastructure/out/workspace-fs/safe-workspace.ts";
-import { SendExternalChatMessageUseCase, signWebhook } from "../src/application/use-cases/external-chat.ts";
+import { SendExternalChatMessageUseCase, deliverWebhook, signWebhook } from "../src/application/use-cases/external-chat.ts";
 import { ManageIntegrationsUseCase, verifyIntegrationKey } from "../src/application/use-cases/manage-integrations.ts";
 import { createExternalChatRoutes } from "../src/infrastructure/in/http/external-chat-routes.ts";
 import type { IntegrationManagerPort } from "../src/application/ports/integrations.ts";
@@ -49,7 +49,7 @@ const fakeManager: IntegrationManagerPort = {
   },
 };
 
-async function setup() {
+async function setup(options: { webhookValidator?: (url: string) => Promise<unknown> } = {}) {
   const dir = await mkdtemp(join(tmpdir(), "platform-chat-"));
   cleanups.push(dir);
   const store = new SqliteStore(":memory:");
@@ -103,6 +103,7 @@ async function setup() {
     return new Response("{}", { status: 200 });
   }) as typeof fetch;
   const executor = { execute: async () => ({ id: "r1", status: "succeeded", output: "workflow-reply" }) };
+  const webhookValidator = options.webhookValidator ?? (async () => undefined);
   const send = new SendExternalChatMessageUseCase({
     store,
     vault,
@@ -111,7 +112,7 @@ async function setup() {
     executor: executor as never,
     controlDirectory: dir,
     fetchImpl,
-    webhookValidator: async () => undefined,
+    webhookValidator,
   });
   const app = new Hono();
   app.route(
@@ -124,7 +125,7 @@ async function setup() {
       executor: executor as never,
       controlDirectory: dir,
       fetchImpl,
-      webhookValidator: async () => undefined,
+      webhookValidator,
     }),
   );
   return { dir, store, vault, agent, workspace, created, send, app, sentWebhooks };
@@ -196,6 +197,50 @@ describe("external chat integration", () => {
     const body = sentWebhooks[0]!.body;
     expect(sentWebhooks[0]!.signature).toBe(`sha256=${signWebhook(created.webhookSecret!, body)}`);
     expect(sentWebhooks[0]!.url).toBe("https://example.com/hook");
+    await cleanup();
+  });
+
+  it("validates stored webhook URLs before delivery", async () => {
+    const { created, store, send } = await setup({
+      webhookValidator: async () => {
+        throw new Error("unsafe stored webhook URL");
+      },
+    });
+    const integration = store.integrations.findById(created.integration.id)!;
+    store.integrations.update(integration.id, {
+      config: { ...integration.config, webhookUrl: "http://127.0.0.1/internal" },
+    });
+    await expect(
+      send.execute({
+        integrationId: created.integration.id,
+        apiKey: created.apiKey!,
+        threadId: "cliente-1",
+        message: "hola",
+      }),
+    ).rejects.toThrow(/unsafe stored webhook URL/);
+    await cleanup();
+  });
+
+  it("rejects redirecting webhooks", async () => {
+    await expect(
+      deliverWebhook(
+        "https://example.com/hook",
+        "secret",
+        { ok: true },
+        (async () => new Response(null, { status: 302, headers: { location: "http://127.0.0.1/" } })) as unknown as typeof fetch,
+      ),
+    ).rejects.toThrow(/redirect not allowed/);
+  });
+
+  it("rejects oversized external chat payloads", async () => {
+    const { app, created } = await setup();
+    const path = `/api/v1/integrations/${created.integration.id}/messages`;
+    const response = await app.request(path, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-integration-key": created.apiKey! },
+      body: JSON.stringify({ threadId: "big", message: "x".repeat(1024 * 1024 + 10) }),
+    });
+    expect(response.status).toBe(413);
     await cleanup();
   });
 

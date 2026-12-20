@@ -1,7 +1,7 @@
 import { SpeakNodeConfigSchema, TranscribeNodeConfigSchema, integrationEvents, type WorkflowGraph } from "@platform/shared";
 import type { Store } from "../ports/store.ts";
 import type { WorkspacePort } from "../ports/workspace.ts";
-import { WorkflowValidationError } from "../../domain/workflow/graph.ts";
+import { WorkflowValidationError, isSafeWorkflowCodeFile } from "../../domain/workflow/graph.ts";
 
 /**
  * Validates that every resource referenced by a workflow exists and belongs to
@@ -17,6 +17,9 @@ export async function validateWorkflowResources(
 ): Promise<void> {
   const issues: string[] = [];
   for (const node of graph.nodes) {
+    if (node.codeFile && !isSafeWorkflowCodeFile(node.codeFile)) {
+      issues.push(`node ${node.id} references an unsafe codeFile: ${node.codeFile}`);
+    }
     if (node.type === "trigger" && node.config.kind === "integration") {
       const integrationId = String(node.config.integrationId ?? "");
       const integration = integrationId ? store.integrations.findById(integrationId) : undefined;

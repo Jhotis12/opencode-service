@@ -65,9 +65,25 @@ Relevant tests:
 - `apps/server/test/legacy-migration.test.ts` — backup creation and explicit resource mapping.
 - `apps/web/test/chat.test.tsx` — Markdown rendering and unsafe HTML handling.
 
+## Security hardening (current)
+
+- Initial admin password is mandatory in production first boot; no default password is shipped in `docker-compose.yml`.
+- Session tokens are revoked on logout and password rotation; password rotation issues a fresh cookie for the current tab.
+- Session signing uses a key derived from the master key (not the vault key itself).
+- Login rate limiting keys on the socket address, ignores spoofable `X-Forwarded-For` unless `TRUST_PROXY` is enabled, and bounds its in-memory key map.
+- Global service credentials are read-only outside the explicit knowledge-search POST; project credentials cannot read diagnostics, platform events, or other projects' effective config.
+- SQL `WITH`, `PRAGMA`, `EXPLAIN` and multi-statement inputs are not classified as read-only; read-mode SQLite transactions open read-only.
+- Node file paths reject `..`; workflow `codeFile` must resolve under `nodes/*.ts`.
+- HTTP nodes and worker `ctx.http` reject private/loopback targets via `assertSafeUrl` and do not follow redirects.
+- Stored external-chat webhook URLs are re-validated before every delivery; webhook redirects are rejected.
+- Baseline security headers (`nosniff`, `X-Frame-Options`, referrer, permissions, COOP), cross-origin cookie-mutation checks and body limits on public endpoints.
+- Integration key comparison uses constant-time equality.
+
 ## Residual risks
 
 - Shell commands inside the container remain a trusted capability; strong isolation requires a container/sandbox per project.
+- Project service tokens are still shared (`PLATFORM_SERVICE_TOKEN`) and runtime env isolation needs per-project credentials before running mutually untrusted projects in one container.
+- A project agent executing arbitrary code in a worker can still call global `fetch`; the SSRF guard covers workflow HTTP nodes and `ctx.http`, not arbitrary in-process code.
 - Email is a future adapter; inbound email content must be treated as untrusted and attachments must be size/type limited when implemented.
 - WhatsApp Baileys is an unofficial transport; account risk and rate limiting are operational concerns.
 - The migration script requires an explicit mapping for legacy resources; unassignable resources are reported and never guessed.

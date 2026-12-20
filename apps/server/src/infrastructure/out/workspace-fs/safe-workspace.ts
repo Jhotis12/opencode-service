@@ -47,6 +47,9 @@ export class SafeFsWorkspaceAdapter implements WorkspacePort {
   private async safePath(slug: string, relativePath: string): Promise<string> {
     this.assertSlug(slug);
     if (isAbsolute(relativePath)) throw new WorkspaceError("FORBIDDEN_PATH", "absolute paths are not allowed");
+    if (relativePath.split(/[\\/]+/).includes("..")) {
+      throw new WorkspaceError("FORBIDDEN_PATH", `path traversal is not allowed: ${relativePath}`);
+    }
     const projectRoot = resolve(this.rootDir, slug);
     const candidate = resolve(projectRoot, normalize(relativePath));
     const relation = relative(projectRoot, candidate);
@@ -373,6 +376,9 @@ export class SafeFsWorkspaceAdapter implements WorkspacePort {
   }
 
   async readNode(slug: string, file: string): Promise<string> {
+    if (!file.startsWith("nodes/") || !file.endsWith(".ts")) {
+      throw new WorkspaceError("FORBIDDEN_PATH", "node files must live under nodes/ and end with .ts");
+    }
     const path = await this.safePath(slug, file);
     return readFile(path, "utf8").catch(() => {
       throw new WorkspaceError("NOT_FOUND", `node not found: ${file}`);
@@ -380,7 +386,7 @@ export class SafeFsWorkspaceAdapter implements WorkspacePort {
   }
 
   async writeNode(slug: string, file: string, code: string): Promise<void> {
-    if (!file.startsWith("nodes/") || !file.endsWith(".ts")) {
+    if (!file.startsWith("nodes/") || !file.endsWith(".ts") || file.split(/[\\/]+/).includes("..")) {
       throw new WorkspaceError("FORBIDDEN_PATH", "node files must live under nodes/ and end with .ts");
     }
     const path = await this.safePath(slug, file);

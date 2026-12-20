@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { IntegrationCapability, IntegrationKind, IntegrationScope } from "@platform/shared";
 import type { Store } from "../ports/store.ts";
 import type { SecretVault } from "../ports/security.ts";
@@ -43,7 +43,7 @@ export function verifyIntegrationKey(key: string, expectedHash: string | undefin
   if (!expectedHash) return false;
   const actual = Buffer.from(hashIntegrationKey(key));
   const expected = Buffer.from(expectedHash);
-  return actual.length === expected.length && actual.equals(expected);
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
 export class ManageIntegrationsUseCase {

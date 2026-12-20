@@ -24,6 +24,22 @@ export interface ChatMessage {
 
 type ChatSurface = "docked" | "minimized";
 
+function readChatSurface(storageKey: string): string | null {
+  try {
+    return localStorage.getItem(`chat-surface:${storageKey}`);
+  } catch {
+    return null;
+  }
+}
+
+function saveChatSurface(storageKey: string, surface: ChatSurface) {
+  try {
+    localStorage.setItem(`chat-surface:${storageKey}`, surface);
+  } catch {
+    // Storage can be unavailable in private browsing; the surface still works for the session.
+  }
+}
+
 /**
  * The minimised restore control is fixed to the viewport, so it must clear the bottom gesture
  * bar: `viewport-fit=cover` (index.html) makes `env(safe-area-inset-bottom)` real, and a bare
@@ -230,7 +246,7 @@ export function ChatPanel({
   const [activities, setActivities] = useState<ChatActivity[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [surface, setSurface] = useState<ChatSurface>(() => {
-    const saved = localStorage.getItem(`chat-surface:${storageKey}`);
+    const saved = readChatSurface(storageKey);
     if (saved === "minimized" && !onMinimize) return "minimized";
     return "docked";
   });
@@ -276,7 +292,7 @@ export function ChatPanel({
   }, [initialMessages, welcome]);
 
   useEffect(() => {
-    localStorage.setItem(`chat-surface:${storageKey}`, surface);
+    saveChatSurface(storageKey, surface);
   }, [surface, storageKey]);
 
   useEffect(() => {
@@ -320,6 +336,7 @@ export function ChatPanel({
     endRef.current.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "end" });
   }
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: messages, busy, draft and activities are the scroll triggers; scrollToLatest is recreated per render
   useEffect(() => {
     if (surface === "minimized" || !atBottom) return;
     scrollToLatest();
@@ -327,6 +344,7 @@ export function ChatPanel({
 
   // Primary surface: the message list does not scroll, so follow the real
   // scroller (page, or the orchestrator aside on wide screens) instead.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: normalizedQuery re-arms the observer after the visible message set changes
   useEffect(() => {
     if (!primarySurface || !hasJumpTarget) {
       setAtBottom(true);
@@ -675,8 +693,10 @@ export function ChatPanel({
               type="button"
               className={buttonGhost}
               onClick={() => {
+                const turnId = turn.turnId;
+                if (!turnId) return;
                 void (async () => {
-                  const result = await onRetryTurn(turn.turnId!);
+                  const result = await onRetryTurn(turnId);
                   setBusy(true);
                   onBusyChange?.(true);
                   const attached = await turn.reconnect(result.turn.id);
@@ -708,6 +728,7 @@ export function ChatPanel({
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder="Pídele un flujo, una corrección o un reporte…"
+          aria-label="Mensaje para el agente"
           rows={3}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey) {
@@ -716,7 +737,7 @@ export function ChatPanel({
             }
           }}
         />
-        <button className={buttonPrimary} disabled={busy || disabled || !input.trim()}>
+        <button type="submit" className={buttonPrimary} disabled={busy || disabled || !input.trim()}>
           Enviar
         </button>
       </form>

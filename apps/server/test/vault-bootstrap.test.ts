@@ -129,6 +129,21 @@ describe("first boot bootstrap", () => {
     store.close();
   });
 
+  it("requires an explicit initial password in production", async () => {
+    const dataDir = await tempDir();
+    const store = new SqliteStore(join(dataDir, "db", "platform.sqlite"));
+    await expect(
+      new BootstrapSystemUseCase({
+        dataDir,
+        store,
+        passwordHasher: new BunPasswordHasher(),
+        requireInitialPassword: true,
+      }).execute(),
+    ).rejects.toThrow(/INITIAL_ADMIN_PASSWORD/);
+    expect(store.users.count()).toBe(0);
+    store.close();
+  });
+
   it("does not overwrite the admin or key on restart", async () => {
     const dataDir = await tempDir();
     const store = new SqliteStore(join(dataDir, "db", "platform.sqlite"));

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "../src/components/Layout.tsx";
@@ -54,10 +54,34 @@ describe("Layout", () => {
 
   it("opens and closes the narrow-viewport drawer", async () => {
     renderLayout();
-    await userEvent.click(screen.getByRole("button", { name: "Abrir navegación" }));
-    expect(screen.getByLabelText("Navegación lateral").className).toContain("translate-x-0");
-    await userEvent.click(screen.getByRole("button", { name: "Cerrar navegación" }));
+    const trigger = screen.getByRole("button", { name: "Abrir navegación" });
+    expect(trigger).toHaveAttribute("aria-controls", "app-navigation");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    const drawer = screen.getByLabelText("Navegación lateral");
+    expect(drawer.className).toContain("translate-x-0");
+    expect(drawer).toHaveAttribute("role", "dialog");
+    expect(drawer).toHaveAttribute("aria-modal", "true");
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("app-main")).toHaveAttribute("inert");
+    expect(screen.getByRole("banner")).toHaveAttribute("inert");
+    const close = screen.getByRole("button", { name: "Cerrar navegación" });
+    await waitFor(() => expect(close).toHaveFocus());
+    await userEvent.click(close);
     expect(screen.getByLabelText("Navegación lateral").className).toContain("-translate-x-full");
+    expect(screen.getByTestId("app-main")).not.toHaveAttribute("inert");
+    expect(screen.getByRole("banner")).not.toHaveAttribute("inert");
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("closes the drawer on Escape and returns focus to the trigger", async () => {
+    renderLayout();
+    const trigger = screen.getByRole("button", { name: "Abrir navegación" });
+    await userEvent.click(trigger);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Cerrar navegación" })).toHaveFocus());
+    await userEvent.keyboard("{Escape}");
+    expect(screen.getByLabelText("Navegación lateral").className).toContain("-translate-x-full");
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 
   it("makes the closed mobile drawer inert", () => {

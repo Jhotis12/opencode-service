@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.tsx";
 import { buttonGhost } from "../ui.ts";
@@ -62,10 +62,26 @@ export function Layout() {
   const isMobileNav = useMediaQuery("(max-width: 1023px)");
   const navInert = isMobileNav && !mobileOpen;
   const fluid = location.pathname.startsWith("/projects/");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasMobileOpenRef = useRef(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: close the mobile drawer after every route change
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      wasMobileOpenRef.current = true;
+      closeButtonRef.current?.focus();
+      return;
+    }
+    if (wasMobileOpenRef.current) {
+      wasMobileOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -87,15 +103,22 @@ export function Layout() {
     <div className={`app-shell min-h-dvh lg:grid ${collapsed ? "lg:grid-cols-[64px_1fr]" : "lg:grid-cols-[240px_1fr]"}`}>
       <a
         href="#main-content"
+        inert={mobileOpen}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:border focus:border-line focus:bg-panel focus:px-4 focus:py-2 focus:text-sm focus:text-slate-100"
       >
         Saltar al contenido
       </a>
-      <header className="sticky top-0 z-40 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center gap-3 border-b border-line bg-ink/95 px-4 pt-[env(safe-area-inset-top)] lg:hidden">
+      <header
+        inert={mobileOpen}
+        className="sticky top-0 z-40 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center gap-3 border-b border-line bg-ink/95 px-4 pt-[env(safe-area-inset-top)] lg:hidden"
+      >
         <button
+          ref={menuButtonRef}
           type="button"
           className={buttonGhost}
           aria-label="Abrir navegación"
+          aria-controls="app-navigation"
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(true)}
         >
           <NavIcon name="menu" />
@@ -117,6 +140,7 @@ export function Layout() {
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } ${collapsed ? "lg:gap-4 lg:p-3" : "lg:p-5"}`}
         aria-label="Navegación lateral"
+        {...(mobileOpen ? { role: "dialog", "aria-modal": true } : {})}
         inert={navInert}
         aria-hidden={navInert || undefined}
       >
@@ -145,6 +169,7 @@ export function Layout() {
             <NavIcon name={collapsed ? "expand" : "collapse"} />
           </button>
           <button
+            ref={closeButtonRef}
             type="button"
             className={`${buttonGhost} ml-auto !px-2 lg:hidden`}
             aria-label="Cerrar navegación"
@@ -192,6 +217,7 @@ export function Layout() {
             {user?.username}
           </span>
           <button
+            type="button"
             className={`${buttonGhost} justify-start ${collapsed ? "lg:justify-center lg:gap-0 lg:!px-2" : ""}`}
             aria-label="Salir"
             title={collapsed ? "Salir" : undefined}
@@ -215,6 +241,7 @@ export function Layout() {
       <main
         id="main-content"
         tabIndex={-1}
+        inert={mobileOpen}
         data-testid="app-main"
         className={
           fluid

@@ -81,10 +81,11 @@ beforeAll(async () => {
     body: JSON.stringify({ username: "admin", password: "admin123!" }),
   });
   cookie = login.headers.get("set-cookie")?.split(";")[0] ?? "";
-  await json("/api/auth/change-password", {
+  const rotated = await json("/api/auth/change-password", {
     method: "POST",
     body: JSON.stringify({ currentPassword: "admin123!", newPassword: "plataforma-segura-2026" }),
   });
+  cookie = rotated.headers.get("set-cookie")?.split(";")[0] ?? cookie;
 });
 
 afterAll(async () => {
@@ -938,6 +939,70 @@ describe("application HTTP surface", () => {
       body: JSON.stringify(wf),
     });
     expect(allowedPrimary.status).toBe(200);
+  });
+
+  it("fails closed for headerless project-token mutations to workflow and agents", async () => {
+    const wf = (await (await json("/api/projects/ventas-bot/workflow")).json()) as WorkflowGraph;
+    const headerless = await app.request("/api/projects/ventas-bot/workflow", {
+      method: "PUT",
+      headers: {
+        "content-type": "application/json",
+        "x-platform-token": serviceToken,
+        "x-platform-project": "ventas-bot",
+      },
+      body: JSON.stringify(wf),
+    });
+    expect(headerless.status).toBe(403);
+  });
+
+  it("sets baseline security headers and rejects cross-origin cookie mutations", async () => {
+    const probe = await app.request("/api/auth/me");
+    expect(probe.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(probe.headers.get("x-frame-options")).toBe("DENY");
+    expect(probe.headers.get("referrer-policy")).toBe("no-referrer");
+    expect(probe.headers.get("permissions-policy")).toContain("camera=()");
+
+    const crossOrigin = await app.request("/api/projects", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        cookie,
+        host: "localhost",
+        origin: "https://evil.example",
+      },
+      body: JSON.stringify({ slug: "csrf-bot", name: "CSRF Bot" }),
+    });
+    expect(crossOrigin.status).toBe(403);
+  });
+
+  it("limits project-scope and global-scope credentials to their contracts", async () => {
+    const projectHeaders = { "x-platform-token": serviceToken, "x-platform-project": "ventas-bot" };
+    const errors = await app.request("/api/system/errors", { headers: projectHeaders });
+    expect(errors.status).toBe(403);
+    const events = await app.request("/api/events", { headers: projectHeaders });
+    expect(events.status).toBe(403);
+    const foreignConfig = await app.request("/api/config/effective?project=otro-bot", { headers: projectHeaders });
+    expect(foreignConfig.status).toBe(403);
+    const ownConfig = await app.request("/api/config/effective?project=ventas-bot", { headers: projectHeaders });
+    expect(ownConfig.status).toBe(200);
+
+    const globalHeaders = {
+      "content-type": "application/json",
+      "x-platform-token": globalServiceToken,
+      "x-platform-scope": "global",
+    };
+    const globalCreate = await app.request("/api/projects", {
+      method: "POST",
+      headers: globalHeaders,
+      body: JSON.stringify({ slug: "global-created", name: "Nope" }),
+    });
+    expect(globalCreate.status).toBe(403);
+    const globalVault = await app.request("/api/vault/secrets", {
+      method: "POST",
+      headers: globalHeaders,
+      body: JSON.stringify({ alias: "nope", value: "x" }),
+    });
+    expect(globalVault.status).toBe(403);
   });
 
   it("streams control-chat progress and a non-empty reply", async () => {

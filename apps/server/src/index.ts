@@ -2,6 +2,7 @@ import { createApplication } from "./app.ts";
 
 const dataDir = process.env.DATA_DIR ?? "./data";
 const port = Number(process.env.PORT ?? 3000);
+const cookieSecureOverride = process.env.COOKIE_SECURE;
 
 const application = await createApplication({
   dataDir,
@@ -10,7 +11,10 @@ const application = await createApplication({
   serviceToken: process.env.PLATFORM_SERVICE_TOKEN,
   globalServiceToken: process.env.PLATFORM_GLOBAL_TOKEN,
   sentryDsn: process.env.SENTRY_DSN,
-  secureCookies: process.env.NODE_ENV === "production",
+  secureCookies:
+    cookieSecureOverride !== undefined
+      ? cookieSecureOverride === "1" || cookieSecureOverride === "true"
+      : process.env.NODE_ENV === "production",
   env: process.env,
 });
 

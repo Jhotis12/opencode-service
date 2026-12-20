@@ -37,10 +37,12 @@ import {
   RunInFlightError,
   computeGraphHash,
   computePayloadHash,
+  isSafeWorkflowCodeFile,
   nextEdge,
   startNode,
   validateWorkflowGraph,
 } from "../../domain/workflow/graph.ts";
+import { assertSafeUrl } from "../../domain/knowledge/url-safety.ts";
 import { renderParams, renderTemplate, resolvePath } from "../../domain/workflow/template.ts";
 import { collectMedia, readMedia, toAttachmentFiles } from "../../domain/media.ts";
 import {
@@ -71,6 +73,8 @@ export interface ExecutorDeps {
   knowledgeContext?: (projectSlug: string, notebookIds: string[], query: unknown, strictGrounding: boolean) => Promise<string>;
   defaultModel?: () => string | undefined;
   projectDefaultModel?: (projectSlug: string) => string | undefined;
+  /** Injectable URL safety check for HTTP nodes; defaults to assertSafeUrl. */
+  httpUrlValidator?: (url: string) => Promise<unknown>;
 }
 
 export interface ExecuteRunInput {
@@ -553,8 +557,11 @@ export class ExecuteWorkflowRunUseCase {
           try {
 
         const runWorkerNode = async () => {
-          const diskCodePath = join(projectDirectory, current.codeFile!);
-          const snapshotCode = state.codeBundle?.[current.codeFile!];
+          if (!current.codeFile || !isSafeWorkflowCodeFile(current.codeFile)) {
+            throw new Error(`unsafe codeFile: ${current.codeFile ?? "(missing)"}`);
+          }
+          const diskCodePath = join(projectDirectory, current.codeFile);
+          const snapshotCode = state.codeBundle?.[current.codeFile];
           let tempSnapshotPath: string | undefined;
           let codePath = diskCodePath;
           if (snapshotCode !== undefined) {
@@ -598,6 +605,7 @@ export class ExecuteWorkflowRunUseCase {
             projectSlug: state.run.projectSlug,
             store,
             vault,
+            urlValidator: this.deps.httpUrlValidator,
           });
         } else if (current.type === "database") {
           if (!this.deps.databaseAction) throw new Error("database action is not configured");
@@ -1286,7 +1294,12 @@ export function executeTransform(node: NodeSpec, input: unknown): unknown {
 export async function executeHttpNode(
   node: NodeSpec,
   input: unknown,
-  context?: { projectSlug: string; store: Store; vault?: SecretVault },
+  context?: {
+    projectSlug: string;
+    store: Store;
+    vault?: SecretVault;
+    urlValidator?: (url: string) => Promise<unknown>;
+  },
 ): Promise<unknown> {
   const method = String(node.config.method ?? "GET").toUpperCase();
   let url = String(node.config.url ?? "");
@@ -1343,10 +1356,13 @@ export async function executeHttpNode(
         : rawBody === undefined
           ? JSON.stringify(input)
           : JSON.stringify(resolveSecrets(rawBody));
+  const validateUrl = context?.urlValidator ?? assertSafeUrl;
+  await validateUrl(url);
   const response = await fetch(url, {
     method,
     headers: resolvedHeaders,
     body,
+    redirect: "manual",
     signal: AbortSignal.timeout(node.timeoutMs),
   });
   const text = await response.text();

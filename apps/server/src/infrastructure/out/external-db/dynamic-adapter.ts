@@ -5,11 +5,12 @@ import type {
   ExternalDatabaseStatementResult,
   ExternalDbConfig,
 } from "../../../application/ports/runtime.ts";
+import { classifySql } from "../../../domain/integrations/sql.ts";
 
 const TIMEOUT_MS = 5000;
 
 function isReadStatement(sql: string): boolean {
-  return /^\s*(select|with|pragma|explain)\b/i.test(sql);
+  return classifySql(sql) === "read";
 }
 
 function sqliteStatement(
@@ -108,7 +109,8 @@ export class DynamicDatabaseClientAdapter implements ExternalDatabaseAdapter {
     statements: ExternalDatabaseStatement[],
   ): ExternalDatabaseStatementResult[] {
     if (!config.filename) throw new Error("sqlite connection requires filename");
-    const db = new Database(config.filename, { readonly: false });
+    const allRead = statements.every((statement) => isReadStatement(statement.sql));
+    const db = new Database(config.filename, { readonly: allRead });
     try {
       const run = db.transaction(() => statements.map((statement) => sqliteStatement(db, statement)));
       return run();

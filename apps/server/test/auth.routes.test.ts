@@ -85,9 +85,14 @@ describe("auth routes", () => {
       body: JSON.stringify({ currentPassword: DEFAULT_PASSWORD, newPassword: STRONG_PASSWORD }),
     });
     expect(changed.status).toBe(200);
+    expect((await changed.json()).mustChangePassword).toBe(false);
     expect(store.users.findByUsername("admin")!.mustChangePassword).toBe(false);
+    const rotatedCookie = cookieFrom(changed);
 
-    const allowed = await app.request("/api/private/ping", { headers: { cookie } });
+    const oldSession = await app.request("/api/private/ping", { headers: { cookie } });
+    expect(oldSession.status).toBe(401);
+
+    const allowed = await app.request("/api/private/ping", { headers: { cookie: rotatedCookie } });
     expect(allowed.status).toBe(200);
   });
 
@@ -107,11 +112,29 @@ describe("auth routes", () => {
     expect(blocked.status).toBe(429);
   });
 
-  it("clears the session on logout", async () => {
+  it("ignores client-supplied X-Forwarded-For when no trusted proxy is configured", async () => {
+    for (let i = 0; i < 10; i += 1) {
+      await app.request("/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": `203.0.113.${i}` },
+        body: JSON.stringify({ username: "admin", password: "incorrecta" }),
+      });
+    }
+    const blocked = await app.request("/api/auth/login", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.200" },
+      body: JSON.stringify({ username: "admin", password: "incorrecta" }),
+    });
+    expect(blocked.status).toBe(429);
+  });
+
+  it("clears the session on logout and revokes the token", async () => {
     const cookie = cookieFrom(await login(app));
     const logout = await app.request("/api/auth/logout", { method: "POST", headers: { cookie } });
     expect(logout.status).toBe(200);
     expect(logout.headers.get("set-cookie")).toContain("platform_session=");
+    const reused = await app.request("/api/private/ping", { headers: { cookie } });
+    expect(reused.status).toBe(401);
   });
 
   it("rejects expired or forged tokens", async () => {

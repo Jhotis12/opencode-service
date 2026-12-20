@@ -77,10 +77,10 @@ async function expectInsideViewport(page: Page, locator: Locator, label: string)
   const viewport = page.viewportSize();
   if (!viewport) throw new Error("the page has no viewport");
   const box = await locator.boundingBox();
-  expect(box, `${label} has a box`).not.toBeNull();
-  expect(box!.x, `${label} starts inside the viewport`).toBeGreaterThanOrEqual(0);
-  expect(box!.x + box!.width, `${label} ends inside the viewport`).toBeLessThanOrEqual(viewport.width);
-  expect(box!.y + box!.height, `${label} ends inside the viewport`).toBeGreaterThan(0);
+  if (!box) throw new Error(`${label} has a box`);
+  expect(box.x, `${label} starts inside the viewport`).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width, `${label} ends inside the viewport`).toBeLessThanOrEqual(viewport.width);
+  expect(box.y + box.height, `${label} ends inside the viewport`).toBeGreaterThan(0);
 }
 
 /**
@@ -123,16 +123,16 @@ async function expectBottomSheet(
   }
 
   const box = await dialog.boundingBox();
-  expect(box, `${label} has a box`).not.toBeNull();
-  const topGap = box!.y;
-  const gapBelow = viewport.height - (box!.y + box!.height);
+  if (!box) throw new Error(`${label} has a box`);
+  const topGap = box.y;
+  const gapBelow = viewport.height - (box.y + box.height);
   expect(
     topGap,
     `${label} keeps the free space above, not a centred pair (top ${topGap}, bottom ${gapBelow})`,
   ).toBeGreaterThan(gapBelow);
-  expect(box!.height, `${label} never exceeds its 92dvh cap`).toBeLessThanOrEqual(cap + 1);
+  expect(box.height, `${label} never exceeds its 92dvh cap`).toBeLessThanOrEqual(cap + 1);
   if (fillsHeight) {
-    expect(box!.height, `${label} fills the 92dvh sheet cap`).toBeGreaterThanOrEqual(cap - 8);
+    expect(box.height, `${label} fills the 92dvh sheet cap`).toBeGreaterThanOrEqual(cap - 8);
   }
   const radius = await dialog.evaluate((element) => {
     const style = getComputedStyle(element);
@@ -163,6 +163,33 @@ async function expectSheetBody(dialog: Locator, label: string) {
 
 test.describe("phone at 390x844", () => {
   test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the mobile navigation drawer moves focus, inerts the page and restores focus", async ({ page }) => {
+    await authenticate(page);
+    await page.goto("/projects");
+
+    const trigger = page.getByRole("button", { name: "Abrir navegación" });
+    await trigger.click();
+
+    const drawer = page.getByRole("dialog", { name: "Navegación lateral" });
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toHaveAttribute("aria-modal", "true");
+    await expect(page.getByRole("button", { name: "Cerrar navegación" })).toBeFocused();
+    expect(await page.getByTestId("app-main").evaluate((element) => (element as HTMLElement).inert)).toBe(true);
+    expect(await page.locator(".app-shell > header").evaluate((element) => (element as HTMLElement).inert)).toBe(
+      true,
+    );
+    const drawerTransition = await page
+      .locator("#app-navigation")
+      .evaluate((element) => getComputedStyle(element).transitionProperty);
+    expect(drawerTransition).toContain("translate");
+
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Navegación lateral" })).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(await page.getByTestId("app-main").evaluate((element) => (element as HTMLElement).inert)).toBe(false);
+  });
 
   test("the flow keeps its action cluster, canvas sheet and picker within the phone width", async ({ page }) => {
     await authenticate(page);
@@ -221,6 +248,10 @@ test.describe("phone at 390x844", () => {
     await page.getByRole("button", { name: "Agente", exact: true }).click();
     const chatRegion = page.getByRole("region", { name: "Chat con Agente principal" });
     await expect(chatRegion).toBeVisible();
+    const chatTransition = await page
+      .locator("[data-chat-drawer]")
+      .evaluate((element) => getComputedStyle(element).transitionProperty);
+    expect(chatTransition).toContain("translate");
     await page.getByRole("button", { name: "Cerrar chat" }).click();
     await expect(chatRegion).toHaveCount(0);
 
@@ -317,19 +348,20 @@ test.describe("phone at 320x568", () => {
     await menuTrigger.click();
     const menu = page.getByRole("menu", { name: "Más acciones del flujo" });
     await expect(menu).toBeVisible();
-    const viewport = page.viewportSize()!;
+    const viewport = page.viewportSize();
+    if (!viewport) throw new Error("the page has no viewport");
     const menuBox = await menu.boundingBox();
-    expect(menuBox).not.toBeNull();
-    expect(menuBox!.x, "the overflow panel keeps an 8 px left margin").toBeGreaterThanOrEqual(8);
-    expect(menuBox!.x + menuBox!.width, "the overflow panel stays inside 312 px").toBeLessThanOrEqual(
+    if (!menuBox) throw new Error("the overflow panel has a box");
+    expect(menuBox.x, "the overflow panel keeps an 8 px left margin").toBeGreaterThanOrEqual(8);
+    expect(menuBox.x + menuBox.width, "the overflow panel stays inside 312 px").toBeLessThanOrEqual(
       viewport.width - 8,
     );
     for (const item of await menu.getByRole("menuitem").all()) {
-      const label = await item.innerText();
+      const label = (await item.textContent()) ?? "";
       const box = await item.boundingBox();
-      expect(box, `${label} has a box`).not.toBeNull();
-      expect(box!.x, `${label} starts inside the viewport`).toBeGreaterThanOrEqual(0);
-      expect(box!.x + box!.width, `${label} ends inside the viewport`).toBeLessThanOrEqual(viewport.width);
+      if (!box) throw new Error(`${label} has a box`);
+      expect(box.x, `${label} starts inside the viewport`).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, `${label} ends inside the viewport`).toBeLessThanOrEqual(viewport.width);
     }
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { Hono } from "hono";
 import { serveStatic } from "hono/bun";
+import { bodyLimit } from "hono/body-limit";
 import { streamSSE } from "hono/streaming";
 import { z } from "zod";
 import {
@@ -216,6 +217,7 @@ export async function createApplication(config: AppConfig): Promise<Application>
     store,
     passwordHasher: hasher,
     initialPassword: config.initialAdminPassword,
+    requireInitialPassword: env.NODE_ENV === "production",
     defaultModel: modelDefault,
     orchestratorModel: env.ORCHESTRATOR_MODEL,
     logger,
@@ -288,7 +290,8 @@ export async function createApplication(config: AppConfig): Promise<Application>
   const sessionTtlHours = Number(env.SESSION_TTL_HOURS ?? 168);
   const sessionTtlSeconds =
     Number.isFinite(sessionTtlHours) && sessionTtlHours > 0 ? sessionTtlHours * 3600 : 7 * 24 * 60 * 60;
-  const codec = new SessionCodec(masterKey.toString("base64"), sessionTtlSeconds);
+  const sessionKey = createHmac("sha256", masterKey).update("platform.session.v1").digest();
+  const codec = new SessionCodec(sessionKey.toString("base64"), sessionTtlSeconds);
   const egress = new IntegrationEgressRouter();
   const externalDb = new DynamicDatabaseClientAdapter();
   const transcription = new OpenAiCompatibleTranscriptionService({ store, vault, fetchImpl: fetch });
@@ -459,6 +462,11 @@ export async function createApplication(config: AppConfig): Promise<Application>
     const requestId = crypto.randomUUID();
     c.set("requestId", requestId);
     c.header("x-request-id", requestId);
+    c.header("x-content-type-options", "nosniff");
+    c.header("x-frame-options", "DENY");
+    c.header("referrer-policy", "no-referrer");
+    c.header("permissions-policy", "camera=(), microphone=(), geolocation=()");
+    c.header("cross-origin-opener-policy", "same-origin");
     const started = Date.now();
     await next();
     metrics.recordRequest(c.req.path, c.res.status, Date.now() - started);
@@ -468,6 +476,18 @@ export async function createApplication(config: AppConfig): Promise<Application>
     const path = c.req.path;
     if (path === "/api/auth/login" || path === "/api/auth/logout" || path === "/api/auth/me") return next();
     if (path.startsWith("/api/v1/integrations/") || path.startsWith("/api/v1/webhooks/")) return next();
+    const method = c.req.method.toUpperCase();
+    const origin = c.req.header("origin");
+    if (origin && !["GET", "HEAD", "OPTIONS"].includes(method) && !c.req.header("x-platform-token")) {
+      const expectedHost = c.req.header("x-forwarded-host") ?? c.req.header("host");
+      try {
+        if (!expectedHost || new URL(origin).host !== expectedHost) {
+          return c.json(apiError("FORBIDDEN", "cross-origin request rejected"), 403);
+        }
+      } catch {
+        return c.json(apiError("FORBIDDEN", "invalid origin"), 403);
+      }
+    }
     const token = c.req.header("x-platform-token");
     if (token) {
       const scopeHeader = c.req.header("x-platform-scope");
@@ -496,6 +516,44 @@ export async function createApplication(config: AppConfig): Promise<Application>
     return authMiddleware(store, codec)(c, next);
   });
 
+  const globalReadOnlyPostPaths = new Set(["/api/control/knowledge/search"]);
+  const globalRequestAllowed = (method: string, path: string): boolean =>
+    ["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase()) || globalReadOnlyPostPaths.has(path);
+  app.use("/api/*", async (c, next) => {
+    if (c.get("serviceScope") === "global" && !globalRequestAllowed(c.req.method, c.req.path)) {
+      logger.warn(
+        {
+          event: "global_mutation_rejected",
+          entryPoint: "global_orchestrator",
+          method: c.req.method,
+          path: c.req.path,
+        },
+        "global orchestrator attempted a mutating request",
+      );
+      return c.json(apiError("FORBIDDEN", "global credential is read-only"), 403);
+    }
+    await next();
+  });
+
+  app.use("/api/system/errors", async (c, next) => {
+    if (c.get("serviceScope") === "project") {
+      return c.json(apiError("FORBIDDEN", "project scope cannot read platform diagnostics"), 403);
+    }
+    await next();
+  });
+  app.use("/api/events", async (c, next) => {
+    if (c.get("serviceScope") === "project") {
+      return c.json(apiError("FORBIDDEN", "project scope cannot subscribe to platform events"), 403);
+    }
+    await next();
+  });
+  app.use("/api/config/effective", async (c, next) => {
+    if (c.get("serviceScope") === "project" && c.req.query("project") !== c.get("serviceProject")) {
+      return c.json(apiError("FORBIDDEN", "project scope mismatch"), 403);
+    }
+    await next();
+  });
+
   app.use("/api/projects/:slug/*", async (c, next) => {
     const scope = c.get("serviceScope");
     const slug = c.req.param("slug");
@@ -508,9 +566,12 @@ export async function createApplication(config: AppConfig): Promise<Application>
       const agentHeader = session?.agentId ?? c.req.header("x-platform-agent")?.trim();
       const headerContext = c.req.header("x-platform-context")?.trim() as AgentExecutionContext | undefined;
       const contextHeader: AgentExecutionContext =
-        session?.context ?? (sessionId && !session ? "external_channel" : (headerContext ?? "chat"));
+        session?.context ??
+        (sessionId && !session
+          ? "external_channel"
+          : (headerContext ?? (agentHeader || sessionId ? "chat" : "external_channel")));
       const toolName = resolveProjectRouteTool(c.req.method, c.req.path);
-      if (toolName && (agentHeader || contextHeader !== "chat" || sessionId)) {
+      if (toolName) {
         let permissions: Array<{ action: string; resource: string; effect: "allow" | "deny" | "ask" }> | undefined;
         if (agentHeader && agentHeader.includes("/")) {
           const [category, role] = agentHeader.split("/");
@@ -676,7 +737,17 @@ export async function createApplication(config: AppConfig): Promise<Application>
 
   app.route(
     "/api/auth",
-    createAuthRoutes({ store, hasher, codec, secureCookies: config.secureCookies ?? env.NODE_ENV === "production" }),
+    createAuthRoutes({
+      store,
+      hasher,
+      codec,
+      secureCookies:
+        config.secureCookies ??
+        (env.COOKIE_SECURE !== undefined
+          ? env.COOKIE_SECURE === "1" || env.COOKIE_SECURE === "true"
+          : env.NODE_ENV === "production"),
+      trustProxy: env.TRUST_PROXY === "1" || env.TRUST_PROXY === "true",
+    }),
   );
   app.route(
     "/api",
@@ -693,7 +764,13 @@ export async function createApplication(config: AppConfig): Promise<Application>
     }),
   );
 
-  app.post("/api/v1/webhooks/:projectSlug/:nodeId", async (c) => {
+  app.post(
+    "/api/v1/webhooks/:projectSlug/:nodeId",
+    bodyLimit({
+      maxSize: 256 * 1024,
+      onError: (c) => c.json(apiError("PAYLOAD_TOO_LARGE", "webhook payload too large"), 413),
+    }),
+    async (c) => {
     const projectSlug = c.req.param("projectSlug");
     const nodeId = c.req.param("nodeId");
     const rawBody = await c.req.text();
@@ -823,6 +900,11 @@ export async function createApplication(config: AppConfig): Promise<Application>
     }
   });
   app.get("/api/projects/:slug/integrations/:id/qr", (c) => {
+    try {
+      integrations.get(c.req.param("id"), { scope: "project", projectSlug: c.req.param("slug") });
+    } catch (error) {
+      return integrationError(c, error);
+    }
     const qr = integrationManager.qr(c.req.param("id"));
     return qr ? c.json({ qr }) : c.json(apiError("NOT_FOUND", "no QR available"), 404);
   });
@@ -926,6 +1008,11 @@ export async function createApplication(config: AppConfig): Promise<Application>
     }
   });
   app.get("/api/control/integrations/:id/qr", (c) => {
+    try {
+      integrations.get(c.req.param("id"), { scope: "global" });
+    } catch (error) {
+      return integrationError(c, error);
+    }
     const qr = integrationManager.qr(c.req.param("id"));
     return qr ? c.json({ qr }) : c.json(apiError("NOT_FOUND", "no QR available"), 404);
   });

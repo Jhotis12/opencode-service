@@ -37,6 +37,8 @@
   --text-page--line-height: 2rem;
   --text-display: 1.875rem;
   --text-display--line-height: 2.25rem;
+  --default-transition-duration: 140ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root {
@@ -112,8 +114,10 @@
   border-bottom: 1px solid var(--color-line) !important;
 }
 
-.react-flow__controls-button:hover {
-  background: var(--color-line) !important;
+@media (hover: hover) and (pointer: fine) {
+  .react-flow__controls-button:hover {
+    background: var(--color-line) !important;
+  }
 }
 
 .react-flow__controls-button svg {
@@ -143,7 +147,7 @@
 }
 
 .chat-drawer {
-  transition: transform var(--motion-duration-drawer) var(--motion-ease-drawer);
+  transition: translate var(--motion-duration-drawer) var(--motion-ease-drawer);
 }
 
 .agent-status-pill {
@@ -207,7 +211,7 @@
 
 .nav-drawer {
   transition:
-    transform var(--motion-duration-drawer) var(--motion-ease-drawer),
+    translate var(--motion-duration-drawer) var(--motion-ease-drawer),
     padding var(--motion-duration-base) var(--motion-ease-in-out),
     gap var(--motion-duration-base) var(--motion-ease-in-out);
 }
@@ -274,5 +278,6 @@
   button:active,
   a:active {
     transform: none !important;
+    scale: 1 !important;
   }
 }

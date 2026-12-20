@@ -13,6 +13,8 @@ export interface BootstrapOptions {
   store: Store;
   passwordHasher: PasswordHasher;
   initialPassword?: string;
+  /** Refuse to seed the well-known default password (production first boot). */
+  requireInitialPassword?: boolean;
   /** Modelo por defecto para instalaciones nuevas (env DEFAULT_MODEL o el id de DeepSeek). */
   defaultModel?: string;
   /** ORCHESTRATOR_MODEL explícito: conserva la precedencia del entorno y no se siembra en base. */
@@ -100,8 +102,12 @@ export class BootstrapSystemUseCase {
       return { createdAdmin: false, dataDir: this.options.dataDir, directories };
     }
 
-    const password = this.options.initialPassword?.trim() || DEFAULT_ADMIN_PASSWORD;
-    const passwordHash = await this.options.passwordHasher.hash(password);
+    const password = this.options.initialPassword?.trim();
+    if (this.options.requireInitialPassword && !password) {
+      throw new Error("INITIAL_ADMIN_PASSWORD is required to create the first administrator in production");
+    }
+    const resolvedPassword = password || DEFAULT_ADMIN_PASSWORD;
+    const passwordHash = await this.options.passwordHasher.hash(resolvedPassword);
     this.options.store.users.create({
       id: crypto.randomUUID(),
       username: DEFAULT_ADMIN_USERNAME,

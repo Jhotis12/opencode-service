@@ -42,6 +42,15 @@ describe("bun worker pool", () => {
     expect(result.logs[0]).toEqual({ message: "hola", fields: { step: 1 } });
   });
 
+  it("blocks code nodes from requesting private ctx.http URLs", async () => {
+    const path = await nodeFile(
+      `export default async function run(_input: unknown, ctx: any) { return await ctx.http("http://127.0.0.1:1/"); }`,
+    );
+    await expect(
+      pool.execute({ nodeId: "ssrf", projectSlug: "ventas", codePath: path, input: null, timeoutMs: 5000 }),
+    ).rejects.toThrow(/not public/);
+  });
+
   it("proxies db calls to the parent without exposing secrets", async () => {
     const path = await nodeFile(
       `export default async function run(_input: unknown, ctx: any) { return await ctx.db("crm", "SELECT 1", []); }`,

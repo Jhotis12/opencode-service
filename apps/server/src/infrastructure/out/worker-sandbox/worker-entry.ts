@@ -22,10 +22,13 @@ const ctx = {
     self.postMessage({ type: "log", message, fields: fields ?? {} });
   },
   async http(url: string, init?: { method?: string; headers?: Record<string, string>; body?: string }) {
+    const { assertSafeUrl } = await import("../../../domain/knowledge/url-safety.ts");
+    await assertSafeUrl(url);
     const response = await fetch(url, {
       method: init?.method ?? "GET",
       headers: init?.headers,
       body: init?.body,
+      redirect: "manual",
       signal: AbortSignal.timeout(15_000),
     });
     const headers: Record<string, string> = {};

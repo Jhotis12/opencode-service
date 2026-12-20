@@ -57,6 +57,14 @@ describe("database action use case", () => {
     expect(classifySql("VACUUM")).toBeUndefined();
   });
 
+  it("rejects multi-statement, CTE and side-effectful SQL in read classification", () => {
+    expect(classifySql("SELECT ';' AS semi")).toBe("read");
+    expect(classifySql("WITH x AS (SELECT 1) DELETE FROM t")).toBe("write");
+    expect(classifySql("PRAGMA writable_schema = ON")).toBeUndefined();
+    expect(classifySql("EXPLAIN DELETE FROM t")).toBeUndefined();
+    expect(classifySql("SELECT 1; DELETE FROM t")).toBeUndefined();
+  });
+
   it("reads rows and rejects writes in read mode", async () => {
     const { store, useCase } = await setup();
     const result = await useCase.execute({

@@ -7,13 +7,13 @@ Construida con **Bun + Hono** (arquitectura hexagonal), **React + Vite** (React 
 ## Inicio rápido (Docker)
 
 ```bash
-docker compose up --build -d
+INITIAL_ADMIN_PASSWORD='elige-una-clave-inicial-larga' docker compose up --build -d
 ```
 
 Abre `http://localhost:3001` (el contenedor escucha en `3000`; el host usa `3001` para no chocar con Supabase/Next). Si `3001` también está ocupado: `HOST_PORT=3002 docker compose up -d`.
 
 - Usuario inicial: `admin`
-- Contraseña inicial: `admin123!` (o `INITIAL_ADMIN_PASSWORD`)
+- Contraseña inicial: el valor de `INITIAL_ADMIN_PASSWORD`, obligatorio en el primer arranque en producción (el contenedor rehúsa usar una contraseña por defecto). También puedes declararlo en `.env`.
 - En el primer ingreso la app obliga a cambiarla (mínimo 12 caracteres).
 - Todos los datos viven en el volumen `platform-data` montado en `/data`:
   `db/`, `workspaces/`, `knowledge/`, `channels/`, `opencode/`, `control/`, `master.key`.
@@ -24,7 +24,9 @@ Abre `http://localhost:3001` (el contenedor escucha en `3000`; el host usa `3001
 
 | Variable | Uso |
 |---|---|
-| `INITIAL_ADMIN_PASSWORD` | Contraseña inicial del administrador. |
+| `INITIAL_ADMIN_PASSWORD` | Contraseña inicial del administrador (obligatoria en el primer arranque con `NODE_ENV=production`). |
+| `COOKIE_SECURE` | Fuerza `Secure`/no `Secure` en la cookie de sesión; por defecto `true` con `NODE_ENV=production`. |
+| `TRUST_PROXY` | `1`/`true` para confiar en `X-Forwarded-For` solo detrás de un proxy que lo sobrescriba. |
 | `SENTRY_DSN` | Sentry / GlitchTip. También se puede guardar desde Ajustes; se aplica en el siguiente arranque. |
 | `SESSION_TTL_HOURS` | Vigencia de la sesión web en horas (168 por defecto). |
 | `OPENCODE_BASE_URL` / `OPENCODE_SERVICE_FILE` | Conexión a un servicio OpenCode externo cuando `OPENCODE_MODE=service`. |

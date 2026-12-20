@@ -30,15 +30,19 @@ export async function deliverWebhook(
   fetchImpl: typeof fetch = fetch,
 ): Promise<void> {
   const body = JSON.stringify(payload);
-  await fetchImpl(url, {
+  const response = await fetchImpl(url, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       "x-platform-signature": `sha256=${signWebhook(secret, body)}`,
     },
     body,
+    redirect: "manual",
     signal: AbortSignal.timeout(15_000),
   });
+  if (response.status >= 300 && response.status < 400) {
+    throw new Error(`webhook redirect not allowed (${response.status})`);
+  }
 }
 
 export class SendExternalChatMessageUseCase {
@@ -197,6 +201,8 @@ export class SendExternalChatMessageUseCase {
     const url = webhookUrl ?? (typeof integration.config.webhookUrl === "string" ? integration.config.webhookUrl : undefined);
     const alias = integration.secretRefs.webhookSecret;
     if (!url || !alias) return;
+    const validator = this.deps.webhookValidator ?? ((candidate: string) => assertSafeUrl(candidate));
+    await validator(url);
     const secret = this.deps.store.vault.findByAlias({
       scope: integration.scope,
       projectSlug: integration.projectSlug,

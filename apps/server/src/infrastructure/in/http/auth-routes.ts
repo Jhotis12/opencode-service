@@ -1,5 +1,6 @@
 import { Hono } from "hono";
-import { deleteCookie, setCookie } from "hono/cookie";
+import { getConnInfo } from "hono/bun";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { apiError, type User } from "@platform/shared";
 import type { Store } from "../../../application/ports/store.ts";
 import type { PasswordHasher } from "../../../application/ports/security.ts";
@@ -18,7 +19,33 @@ export interface AuthRouteDeps {
   hasher: PasswordHasher;
   codec: SessionCodec;
   secureCookies?: boolean;
+  /** Trust the first X-Forwarded-For hop; only enable behind a proxy that overwrites it. */
+  trustProxy?: boolean;
   loginLimiter?: RateLimiter;
+}
+
+function sessionCookieOptions(secure: boolean) {
+  return {
+    httpOnly: true,
+    sameSite: "Lax" as const,
+    secure,
+    path: "/",
+    maxAge: 7 * 24 * 60 * 60,
+  };
+}
+
+function loginClientKey(c: Parameters<typeof getConnInfo>[0], trustProxy: boolean): string {
+  if (trustProxy) {
+    const forwarded = c.req.header("x-forwarded-for")?.split(",")[0]?.trim();
+    if (forwarded) return forwarded;
+  }
+  try {
+    const address = getConnInfo(c).remote.address;
+    if (address) return address;
+  } catch {
+    // In-process tests (app.request) have no Bun server to read a socket from.
+  }
+  return "local";
 }
 
 function toUser(user: { id: string; username: string; mustChangePassword: boolean; createdAt: string }): User {
@@ -37,7 +64,7 @@ export function createAuthRoutes(deps: AuthRouteDeps): Hono<{ Variables: AuthVar
   const limiter = deps.loginLimiter ?? new RateLimiter(10, 15 * 60 * 1000);
 
   app.post("/login", async (c) => {
-    const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+    const ip = loginClientKey(c, deps.trustProxy ?? false);
     if (!limiter.allow(ip)) {
       return c.json(apiError("RATE_LIMITED", "too many login attempts, try again later"), 429);
     }
@@ -53,13 +80,7 @@ export function createAuthRoutes(deps: AuthRouteDeps): Hono<{ Variables: AuthVar
     try {
       const user = await login.execute(body.username, body.password);
       const token = deps.codec.sign(user.id);
-      setCookie(c, SESSION_COOKIE, token, {
-        httpOnly: true,
-        sameSite: "Lax",
-        secure: deps.secureCookies ?? false,
-        path: "/",
-        maxAge: 7 * 24 * 60 * 60,
-      });
+      setCookie(c, SESSION_COOKIE, token, sessionCookieOptions(deps.secureCookies ?? false));
       return c.json({ user: toUser(user), mustChangePassword: user.mustChangePassword });
     } catch (error) {
       if (error instanceof InvalidCredentialsError) {
@@ -70,6 +91,7 @@ export function createAuthRoutes(deps: AuthRouteDeps): Hono<{ Variables: AuthVar
   });
 
   app.post("/logout", (c) => {
+    deps.codec.revoke(getCookie(c, SESSION_COOKIE));
     deleteCookie(c, SESSION_COOKIE, { path: "/" });
     return c.json({ ok: true });
   });
@@ -93,6 +115,9 @@ export function createAuthRoutes(deps: AuthRouteDeps): Hono<{ Variables: AuthVar
     }
     try {
       const user = await changePassword.execute(c.get("user").id, body.currentPassword, body.newPassword);
+      deps.codec.revokeAllForUser(user.id);
+      const token = deps.codec.sign(user.id);
+      setCookie(c, SESSION_COOKIE, token, sessionCookieOptions(deps.secureCookies ?? false));
       return c.json({ user: toUser(user), mustChangePassword: false });
     } catch (error) {
       if (error instanceof PasswordPolicyError) {

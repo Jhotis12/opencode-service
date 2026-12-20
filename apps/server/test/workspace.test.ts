@@ -55,6 +55,28 @@ describe("safe filesystem workspace", () => {
     await expect(ws.readNode("p1", "/etc/passwd")).rejects.toMatchObject({ code: "FORBIDDEN_PATH" });
     await expect(ws.writeNode("p1", "nodes/../../escape.ts", "x")).rejects.toMatchObject({ code: "FORBIDDEN_PATH" });
     await expect(ws.readNode("p1", "nodes/../../secret.txt")).rejects.toMatchObject({ code: "FORBIDDEN_PATH" });
+    await expect(ws.writeNode("p1", "nodes/../.opencode/plugins/evil.ts", "x")).rejects.toMatchObject({
+      code: "FORBIDDEN_PATH",
+    });
+    await expect(ws.readNode("p1", "nodes/../workflow.json")).rejects.toMatchObject({ code: "FORBIDDEN_PATH" });
+  });
+
+  it("rejects workflows whose codeFile escapes nodes/", async () => {
+    const { ws } = await workspace();
+    await ws.createProject({ slug: "p1", name: "P1" });
+    const graph = await ws.readWorkflow("p1");
+    graph.nodes.push({
+      id: "evil",
+      type: "code",
+      codeFile: "../other-project/nodes/handler.ts",
+      position: { x: 200, y: 0 },
+      config: {},
+      notebookIds: [],
+      timeoutMs: 30_000,
+      retryPolicy: { maxRetries: 0 },
+    });
+    graph.edges.push({ id: "e1", source: "start", target: "evil" });
+    await expect(ws.writeWorkflow("p1", graph)).rejects.toBeInstanceOf(WorkflowValidationError);
   });
 
   it("rejects symlinks that escape the project root", async () => {

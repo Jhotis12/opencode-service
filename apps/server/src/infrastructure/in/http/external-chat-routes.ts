@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { streamSSE } from "hono/streaming";
 import { ChatMessageRequestSchema, apiError } from "@platform/shared";
 import type { Store } from "../../../application/ports/store.ts";
@@ -31,8 +32,14 @@ export function createExternalChatRoutes(deps: ExternalChatRouteDeps): Hono {
   const app = new Hono();
   const send = new SendExternalChatMessageUseCase(deps);
 
-  app.post("/v1/integrations/:integrationId/messages", async (c) => {
-    const apiKey = c.req.header("x-integration-key") ?? "";
+  app.post(
+    "/v1/integrations/:integrationId/messages",
+    bodyLimit({
+      maxSize: 1024 * 1024,
+      onError: (c) => c.json(apiError("PAYLOAD_TOO_LARGE", "message payload too large"), 413),
+    }),
+    async (c) => {
+      const apiKey = c.req.header("x-integration-key") ?? "";
     let body: unknown;
     try {
       body = await c.req.json();
@@ -104,7 +111,8 @@ export function createExternalChatRoutes(deps: ExternalChatRouteDeps): Hono {
       if (error instanceof ChannelAuthError) return c.json(apiError("UNAUTHORIZED", "invalid integration key"), 401);
       throw error;
     }
-  });
+    },
+  );
 
   return app;
 }

@@ -16,6 +16,13 @@ export class WorkflowValidationError extends Error {
   }
 }
 
+const SAFE_CODE_FILE = /^nodes\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.ts$/;
+
+/** Code nodes may only reference TypeScript files under the project's nodes/ directory. */
+export function isSafeWorkflowCodeFile(file: string): boolean {
+  return SAFE_CODE_FILE.test(file) && !file.includes("\\") && !file.split("/").includes("..");
+}
+
 export function normalizeNodeConfig(node: NodeSpec): void {
   if (node.type !== "trigger") return;
   const kind = String(node.config.kind ?? "manual");
@@ -116,6 +123,9 @@ export function validateWorkflowGraph(graph: WorkflowGraph, options: { strictEve
   const issues: string[] = [];
   for (const node of graph.nodes) {
     normalizeNodeConfig(node);
+    if (node.codeFile && !isSafeWorkflowCodeFile(node.codeFile)) {
+      issues.push(`node ${node.id} has an unsafe codeFile: ${node.codeFile}`);
+    }
     const parsed = validateNodeConfig(node.type, node.config);
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {

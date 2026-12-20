@@ -378,7 +378,7 @@ describe("workflow execution", () => {
       edges: [{ id: "e1", source: "start", target: "http" }],
       updatedAt: new Date().toISOString(),
     };
-    const { executor, store } = await setup(graph, {});
+    const { executor, store } = await setup(graph, {}, { httpUrlValidator: async () => undefined });
     const originalFetch = globalThis.fetch;
     let calls = 0;
     globalThis.fetch = (async () => {
@@ -451,7 +451,7 @@ describe("workflow execution", () => {
       ],
       updatedAt: now,
     };
-    const { executor, store } = await setup(continueGraph, {});
+    const { executor, store } = await setup(continueGraph, {}, { httpUrlValidator: async () => undefined });
     const originalFetch = globalThis.fetch;
     globalThis.fetch = (async () => new Response("down", { status: 500 })) as unknown as typeof fetch;
     try {
@@ -549,7 +549,7 @@ describe("workflow execution", () => {
           retryPolicy: { maxRetries: 0 },
         },
         {},
-        { projectSlug: "p1", store, vault },
+        { projectSlug: "p1", store, vault, urlValidator: async () => undefined },
       );
       expect(result).toEqual({ ok: true });
       expect(requests[0]?.url).toBe("https://api.example.com/v1/leads");
@@ -991,7 +991,7 @@ describe("workflow execution", () => {
         codeFile: undefined,
         config: { method: "GET", url: `http://127.0.0.1:${server.port}/data` },
       };
-      const { executor, store } = await setup(graph, {});
+      const { executor, store } = await setup(graph, {}, { httpUrlValidator: async () => undefined });
       const run = await executor.execute({ projectSlug: "p1", graph, payload: { q: 1 }, entryPoint: "web_ui" });
       expect(run.status).toBe("succeeded");
       expect(run.output).toEqual({ ok: true, id: 7 });
@@ -999,6 +999,20 @@ describe("workflow execution", () => {
     } finally {
       server.stop();
     }
+  });
+
+  it("rejects HTTP nodes targeting private addresses by default", async () => {
+    const graph = baseGraph();
+    graph.nodes[1] = {
+      ...graph.nodes[1]!,
+      type: "http",
+      codeFile: undefined,
+      config: { method: "GET", url: "http://127.0.0.1:1/internal" },
+    };
+    const { executor } = await setup(graph, {});
+    const run = await executor.execute({ projectSlug: "p1", graph, payload: {}, entryPoint: "web_ui" });
+    expect(run.status).toBe("failed");
+    expect(run.error).toContain("not public");
   });
 
   it("executes delay nodes without losing the payload", async () => {

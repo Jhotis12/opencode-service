@@ -28,7 +28,13 @@ await rm(dataDir, { recursive: true, force: true });
 
 const application = await createApplication({
   dataDir,
-  env: { ...process.env, OPENCODE_MODE: "fake", ORCHESTRATOR_MODEL: "opencode-go/fast", SENTRY_DSN: "" },
+  env: {
+    ...process.env,
+    INITIAL_ADMIN_PASSWORD: process.env.INITIAL_ADMIN_PASSWORD ?? "admin123!",
+    OPENCODE_MODE: "fake",
+    ORCHESTRATOR_MODEL: "opencode-go/fast",
+    SENTRY_DSN: "",
+  },
   webDist: join(import.meta.dir, "..", "apps", "web", "dist"),
   telegramTransportFactory: fakeTelegramTransport,
 });

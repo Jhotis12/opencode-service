@@ -84,6 +84,25 @@ describe("ChatPanel", () => {
     expect(screen.queryByRole("button", { name: "Expandir chat" })).not.toBeInTheDocument();
   });
 
+  it("renders when browser storage is unavailable and labels the composer", async () => {
+    const getItem = vi.spyOn(localStorage, "getItem").mockImplementation(() => {
+      throw new Error("storage blocked");
+    });
+    const setItem = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("storage blocked");
+    });
+    try {
+      renderWithProviders(<ChatPanel storageKey="blocked-storage" onSend={async () => "ok"} />);
+      expect(screen.getByTestId("chat-panel")).toBeInTheDocument();
+      expect(screen.getByLabelText("Mensaje para el agente")).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Minimizar chat" }));
+      expect(screen.getByRole("button", { name: "Restaurar chat del agente" })).toBeInTheDocument();
+    } finally {
+      getItem.mockRestore();
+      setItem.mockRestore();
+    }
+  });
+
   it("offers the jump on the page surface only while the latest message is out of view", async () => {
     const scrollIntoView = vi.fn();
     const originalScrollIntoView = Element.prototype.scrollIntoView;

@@ -56,8 +56,8 @@ Defined in `apps/web/src/index.css`:
 - The aside's padding and gap use the same 200 ms curve.
 - Labels and the wordmark transition `max-width` over 200 ms and `opacity`
   over 140 ms. The wordmark stays mounted and is clipped by the rail.
-- The narrow-viewport drawer keeps its existing 320 ms transform with
-  `--motion-ease-drawer`.
+- The narrow-viewport drawer keeps its existing 320 ms `translate` transition
+  with `--motion-ease-drawer`.
 - `prefers-reduced-motion: reduce` switches the rail and labels in 1 ms with no
   visible movement.
 
@@ -109,6 +109,6 @@ keeps the short opacity transition.
   inline icons scale with the button, layout does not move.
 - Keyboard focus uses a 2 px accent outline with 2 px offset. Inputs keep their
   accent ring; buttons, links, tabs and icon-only controls use the outline.
-- `prefers-reduced-motion: reduce` removes the press transform and smooth scroll
-  while keeping opacity and colour changes.
+- `prefers-reduced-motion: reduce` removes the press transform and scale and
+  smooth scroll while keeping opacity and colour changes.
 - The full visual standard lives in `docs/design-standard.md`.
